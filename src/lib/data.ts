@@ -1,4 +1,4 @@
-import type { Pooja, Festival, Mantra, Temple, Category, SubCategory } from './types';
+import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory } from './types';
 import { 
   Sparkles, 
   ShoppingBasket, 
@@ -38,6 +38,17 @@ import {
   UserCheck,
   Bot,
   Shirt,
+  Sunrise,
+  Sunset,
+  Shield,
+  Home,
+  Heart,
+  Briefcase,
+  GraduationCap,
+  Building2,
+  HandCoins,
+  PartyPopper,
+  Zap,
 } from 'lucide-react';
 
 export const dailyPoojas: Pooja[] = [
@@ -212,4 +223,37 @@ export const SUB_CATEGORIES: Record<string, SubCategory[]> = {
     { id: 'virtual-priest', title: 'Virtual Priest', icon: UserCheck },
     { id: 'ai-assistant', title: 'AI Vidhi Assistant', icon: Bot },
   ],
+};
+
+export const SUB_SUB_CATEGORIES: Record<string, Record<string, SubSubCategory[]>> = {
+  rituals: {
+    daily: [
+      { id: 'morning-aarti', title: 'Morning Aarti', icon: Sunrise },
+      { id: 'evening-aarti', title: 'Evening Aarti', icon: Sunset },
+      { id: 'hanuman-chalisa', title: 'Hanuman Chalisa', icon: Shield },
+      { id: 'shiv-abhishek', title: 'Shiv Abhishek', icon: Flame },
+      { id: 'vishnu-sahasranama', title: 'Vishnu Sahasranama', icon: BookOpen },
+    ],
+    festival: [
+      { id: 'diwali-laxmi', title: 'Diwali Laxmi Pooja', icon: HandCoins },
+      { id: 'navratri-durga', title: 'Navratri Durga Pooja', icon: Crown },
+      { id: 'ganesh-chaturthi', title: 'Ganesh Chaturthi Pooja', icon: Smile },
+      { id: 'janmashtami', title: 'Janmashtami Pooja', icon: Gift },
+      { id: 'holi', title: 'Holi Pooja', icon: PartyPopper },
+    ],
+    special: [
+      { id: 'grih-pravesh', title: 'Grih Pravesh', icon: Home },
+      { id: 'marriage', title: 'Marriage Rituals', icon: Heart },
+      { id: 'navagraha-shanti', title: 'Navagraha Shanti', icon: Star },
+      { id: 'rudrabhishek', title: 'Rudrabhishek', icon: Zap },
+      { id: 'vastu-shanti', title: 'Vastu Shanti', icon: Building2 },
+    ],
+    personal: [
+      { id: 'birthday', title: 'Birthday Pooja', icon: Gift },
+      { id: 'career', title: 'Career Success Pooja', icon: Briefcase },
+      { id: 'health', title: 'Health & Healing Pooja', icon: Heart },
+      { id: 'education', title: 'Education Pooja', icon: GraduationCap },
+      { id: 'business', title: 'Business Prosperity Pooja', icon: Building2 },
+    ],
+  },
 };

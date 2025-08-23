@@ -50,3 +50,11 @@ export interface SubCategory {
   title: string;
   icon: LucideIcon;
 }
+
+export interface SubSubCategory {
+  id: string;
+  title: string;
+  icon: LucideIcon;
+  description?: string;
+  price?: string;
+}

@@ -45,12 +45,14 @@ export default function CategoryPage({ params }: CategoryPageProps) {
         <div className="container py-6 space-y-6">
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
             {subCategories.map((subCategory) => (
-              <Card key={subCategory.id} className="text-center hover:shadow-lg transition-shadow cursor-pointer">
-                <CardContent className="p-4 flex flex-col items-center justify-center gap-2 aspect-square">
-                  <subCategory.icon className="h-10 w-10 text-primary" />
-                  <span className="text-sm font-medium text-center">{subCategory.title}</span>
-                </CardContent>
-              </Card>
+              <Link href={`/category/${slug}/${subCategory.id}`} key={subCategory.id}>
+                <Card className="text-center hover:shadow-lg transition-shadow cursor-pointer h-full">
+                  <CardContent className="p-4 flex flex-col items-center justify-center gap-2 aspect-square">
+                    <subCategory.icon className="h-10 w-10 text-primary" />
+                    <span className="text-sm font-medium text-center">{subCategory.title}</span>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
         </div>
