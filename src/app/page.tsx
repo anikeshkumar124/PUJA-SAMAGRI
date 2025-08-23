@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import type { ComponentType } from 'react';
 import Link from 'next/link';
 import { 
@@ -18,6 +18,7 @@ import {
   ShoppingBasket,
   BookUser,
   Play,
+  Pause,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -55,11 +56,32 @@ const mantraOfTheDay = mantras[0]; // Using the first mantra as the mantra of th
 
 export default function PujaConnectApp() {
   const [activeNav, setActiveNav] = useState<NavID>('home');
-  const audioRef = useState(typeof Audio !== 'undefined' ? new Audio(mantraOfTheDay.audioUrl) : undefined);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  const playMantra = () => {
-    if(audioRef[0]) {
-      audioRef[0].play();
+  useEffect(() => {
+    if (typeof Audio !== 'undefined') {
+      audioRef.current = new Audio(mantraOfTheDay.audioUrl);
+      
+      const audio = audioRef.current;
+      const handleAudioEnd = () => setIsPlaying(false);
+      audio.addEventListener('ended', handleAudioEnd);
+
+      return () => {
+        audio.removeEventListener('ended', handleAudioEnd);
+        audio.pause();
+      };
+    }
+  }, []);
+
+  const toggleMantra = () => {
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.pause();
+      } else {
+        audioRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
     }
   };
 
@@ -145,9 +167,9 @@ export default function PujaConnectApp() {
               <CardContent>
                 <div className="flex items-center justify-between">
                   <p className="italic text-primary">{mantraOfTheDay.mantra}</p>
-                  <Button variant="outline" size="icon" onClick={playMantra}>
-                    <Play className="h-4 w-4" />
-                    <span className="sr-only">Play Mantra</span>
+                  <Button variant="outline" size="icon" onClick={toggleMantra}>
+                    {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                    <span className="sr-only">{isPlaying ? 'Pause Mantra' : 'Play Mantra'}</span>
                   </Button>
                 </div>
               </CardContent>
