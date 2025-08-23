@@ -1,4 +1,44 @@
-import type { Pooja, Festival, Mantra, Temple } from './types';
+import type { Pooja, Festival, Mantra, Temple, Category, SubCategory } from './types';
+import { 
+  Sparkles, 
+  ShoppingBasket, 
+  BookUser, 
+  HeartHandshake, 
+  BookOpen, 
+  CalendarDays, 
+  Users, 
+  ShoppingBag, 
+  Gem,
+  Sun,
+  Flame,
+  Star,
+  Gift,
+  Webhook,
+  Flower,
+  Leaf,
+  Recycle,
+  Repeat,
+  CalendarCheck,
+  Clapperboard,
+  Book,
+  Pen,
+  MessageSquare,
+  Video,
+  Smile,
+  Calendar,
+  Clock,
+  Bell,
+  Ticket,
+  Users2,
+  HelpCircle,
+  VideoIcon,
+  BookCopy,
+  GanttChartSquare,
+  Sparkle,
+  Crown,
+  UserCheck,
+  Bot,
+} from 'lucide-react';
 
 export const dailyPoojas: Pooja[] = [
   {
@@ -101,3 +141,73 @@ export const temples: Temple[] = [
     imageUrl: 'https://placehold.co/600x400.png',
   },
 ];
+
+
+export const CATEGORIES: Category[] = [
+  { id: 'rituals', title: 'Pooja & Rituals', icon: Sparkles },
+  { id: 'samagri', title: 'Samagri & Kits', icon: ShoppingBasket },
+  { id: 'priests', title: 'Priests & Experts', icon: BookUser },
+  { id: 'donations', title: 'Donations & Temple Services', icon: HeartHandshake },
+  { id: 'learning', title: 'Learning & Content', icon: BookOpen },
+  { id: 'festivals', title: 'Festivals & Calendar', icon: CalendarDays },
+  { id: 'community', title: 'Community & Social', icon: Users },
+  { id: 'ecommerce', title: 'E-commerce Add-ons', icon: ShoppingBag },
+  { id: 'premium', title: 'Premium Features', icon: Gem },
+];
+
+export const SUB_CATEGORIES: Record<string, SubCategory[]> = {
+  rituals: [
+    { id: 'daily', title: 'Daily Poojas', icon: Sun },
+    { id: 'festival', title: 'Festival Poojas', icon: Flame },
+    { id: 'special', title: 'Special Poojas', icon: Star },
+    { id: 'personal', title: 'Personal Poojas', icon: Gift },
+  ],
+  samagri: [
+    { id: 'kits', title: 'Pooja Kits', icon: Webhook },
+    { id: 'items', title: 'Individual Items', icon: Flower },
+    { id: 'eco', title: 'Eco-Friendly', icon: Leaf },
+    { id: 'subs', title: 'Subscriptions', icon: Repeat },
+  ],
+  priests: [
+    { id: 'booking', title: 'Pandit Booking', icon: CalendarCheck },
+    { id: 'astrology', title: 'Astrology', icon: Clapperboard },
+    { id: 'vastu', title: 'Vastu', icon: Book },
+    { id: 'guidance', title: 'Online Guidance', icon: Video },
+  ],
+  donations: [
+    { id: 'temple', title: 'Temple Donations', icon: HeartHandshake },
+    { id: 'annadanam', title: 'Annadanam', icon: Pen },
+    { id: 'gau-seva', title: 'Gau Seva', icon: MessageSquare },
+    { id: 'prasad', title: 'Prasad Delivery', icon: GanttChartSquare },
+  ],
+  learning: [
+    { id: 'guides', title: 'Vidhi Guides', icon: BookOpen },
+    { id: 'mantras', title: 'Mantras', icon: Sparkle },
+    { id: 'blogs', title: 'Blogs', icon: Pen },
+    { id: 'videos', title: 'Video Classes', icon: Video },
+    { id: 'kids', title: 'Kids\' Corner', icon: Smile },
+  ],
+  festivals: [
+    { id: 'panchang', title: 'Panchang', icon: Calendar },
+    { id: 'muhurat', title: 'Muhurat', icon: Clock },
+    { id: 'reminders', title: 'Reminders', icon: Bell },
+    { id: 'notifications', title: 'Notifications', icon: Ticket },
+  ],
+  community: [
+    { id: 'forums', title: 'Forums', icon: Users2 },
+    { id: 'qa', title: 'Q&A with Priests', icon: HelpCircle },
+    { id: 'group-pooja', title: 'Group Pooja', icon: Users },
+    { id: 'darshan', title: 'Live Darshan', icon: VideoIcon },
+  ],
+  ecommerce: [
+    { id: 'books', title: 'Books', icon: BookCopy },
+    { id: 'idols', title: 'Idols', icon: GanttChartSquare },
+    { id: 'yantras', title: 'Yantras', icon: Sparkle },
+    { id: 'ayurveda', title: 'Ayurveda', icon: Leaf },
+  ],
+  premium: [
+    { id: 'family', title: 'Family Plan', icon: Users },
+    { id: 'virtual-priest', title: 'Virtual Priest', icon: UserCheck },
+    { id: 'ai-assistant', title: 'AI Vidhi Assistant', icon: Bot },
+  ],
+};

@@ -1,3 +1,5 @@
+import { type LucideIcon } from 'lucide-react';
+
 export interface Pooja {
   id: string;
   name: string;
@@ -35,4 +37,16 @@ export interface Favorites {
   mantras: string[];
   festivals: string[];
   temples: string[];
+}
+
+export interface Category {
+  id: string;
+  title: string;
+  icon: LucideIcon;
+}
+
+export interface SubCategory {
+  id: string;
+  title: string;
+  icon: LucideIcon;
 }

@@ -3,6 +3,7 @@
 
 import { useState } from 'react';
 import type { ComponentType } from 'react';
+import Link from 'next/link';
 import { 
   Home, 
   Search, 
@@ -26,7 +27,7 @@ import { Badge } from '@/components/ui/badge';
 import MainNav from '@/components/main-nav';
 import { Icons } from "@/components/icons";
 import { Button } from '@/components/ui/button';
-import { mantras } from '@/lib/data';
+import { mantras, CATEGORIES } from '@/lib/data';
 
 export type NavID = 'home' | 'book-pooja' | 'donate' | 'shop' | 'profile';
 
@@ -42,24 +43,6 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'donate', label: 'Donate', icon: HeartHandshake },
   { id: 'shop', label: 'Shop', icon: ShoppingBag },
   { id: 'profile', label: 'Profile', icon: User },
-];
-
-interface Category {
-  id: string;
-  title: string;
-  icon: ComponentType<{ className?: string }>;
-}
-
-const CATEGORIES: Category[] = [
-  { id: 'rituals', title: 'Pooja & Rituals', icon: Sparkles },
-  { id: 'samagri', title: 'Samagri & Kits', icon: ShoppingBasket },
-  { id: 'priests', title: 'Priests & Experts', icon: BookUser },
-  { id: 'donations', title: 'Donations & Temple Services', icon: HeartHandshake },
-  { id: 'learning', title: 'Learning & Content', icon: BookOpen },
-  { id: 'festivals', title: 'Festivals & Calendar', icon: CalendarDays },
-  { id: 'community', title: 'Community & Social', icon: Users },
-  { id: 'ecommerce', title: 'E-commerce Add-ons', icon: ShoppingBag },
-  { id: 'premium', title: 'Premium Features', icon: Gem },
 ];
 
 const festivalBanners = [
@@ -130,12 +113,14 @@ export default function PujaConnectApp() {
           {/* Category Grid */}
           <div className="grid grid-cols-3 gap-4 md:grid-cols-4 lg:grid-cols-5">
             {CATEGORIES.map((category) => (
-              <Card key={category.id} className="text-center hover:shadow-lg transition-shadow cursor-pointer">
-                <CardContent className="p-4 flex flex-col items-center justify-center gap-2">
-                  <category.icon className="h-8 w-8 text-primary" />
-                  <span className="text-xs font-medium text-center">{category.title}</span>
-                </CardContent>
-              </Card>
+              <Link href={`/category/${category.id}`} key={category.id}>
+                <Card className="text-center hover:shadow-lg transition-shadow cursor-pointer h-full">
+                  <CardContent className="p-4 flex flex-col items-center justify-center gap-2 aspect-square">
+                    <category.icon className="h-8 w-8 text-primary" />
+                    <span className="text-xs font-medium text-center">{category.title}</span>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
 
@@ -175,5 +160,3 @@ export default function PujaConnectApp() {
     </div>
   );
 }
-
-    
