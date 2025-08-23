@@ -50,7 +50,6 @@ import {
   PartyPopper,
   Zap,
   Package,
-  CandleStick,
   Paintbrush,
   Sprout,
   Box,
@@ -270,7 +269,7 @@ export const SUB_SUB_CATEGORIES: Record<string, Record<string, SubSubCategory[]>
       { id: 'ganesh-kit', title: 'Ganesh Chaturthi Kit', icon: Package, description: 'Everything for Ganesh Pooja.', price: '₹1199', imageUrl: 'https://placehold.co/400x400', imageHint: 'ganesh chaturthi' },
     ],
     items: [
-      { id: 'diya', title: 'Diya (Clay/Brass)', icon: CandleStick, description: 'Set of 12 clay diyas.', price: '₹199', imageUrl: 'https://placehold.co/400x400', imageHint: 'clay diya' },
+      { id: 'diya', title: 'Diya (Clay/Brass)', icon: Flame, description: 'Set of 12 clay diyas.', price: '₹199', imageUrl: 'https://placehold.co/400x400', imageHint: 'clay diya' },
       { id: 'incense', title: 'Incense Sticks', icon: Flame, description: 'Pack of 100 assorted fragrances.', price: '₹249', imageUrl: 'https://placehold.co/400x400', imageHint: 'incense sticks' },
       { id: 'kumkum', title: 'Kumkum / Haldi', icon: Paintbrush, description: 'Organic kumkum and haldi powder.', price: '₹149', imageUrl: 'https://placehold.co/400x400', imageHint: 'kumkum powder' },
       { id: 'ghee', title: 'Cow Ghee', icon: Gift, description: 'Pure cow ghee for pooja.', price: '₹499', imageUrl: 'https://placehold.co/400x400', imageHint: 'ghee jar' },
