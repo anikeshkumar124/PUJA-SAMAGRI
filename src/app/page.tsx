@@ -47,9 +47,9 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 const festivalBanners = [
-  { id: 'banner-1', title: 'Ganesh Chaturthi Special Pooja Kits Available', imageUrl: 'https://placehold.co/600x400.png', hint: 'festival hindu' },
-  { id: 'banner-2', title: 'Book Navratri Pandit Now', imageUrl: 'https://placehold.co/600x400.png', hint: 'celebration india' },
-  { id: 'banner-3', title: 'Diwali Lakshmi Pooja', imageUrl: 'https://placehold.co/600x400.png', hint: 'diwali lights' },
+  { id: 'banner-1', title: 'Ganesh Chaturthi Special Pooja Kits Available', imageUrl: 'https://placehold.co/600x400', hint: 'festival hindu' },
+  { id: 'banner-2', title: 'Book Navratri Pandit Now', imageUrl: 'https://placehold.co/600x400', hint: 'celebration india' },
+  { id: 'banner-3', title: 'Diwali Lakshmi Pooja', imageUrl: 'https://placehold.co/600x400', hint: 'diwali lights' },
 ];
 
 const mantraOfTheDay = mantras[0]; // Using the first mantra as the mantra of the day

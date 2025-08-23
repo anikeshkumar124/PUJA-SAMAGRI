@@ -124,21 +124,21 @@ export const temples: Temple[] = [
     name: 'Kashi Vishwanath Temple, Varanasi',
     location: 'Varanasi, Uttar Pradesh',
     description: 'One of the most famous Hindu temples dedicated to Lord Shiva, located on the western bank of the holy river Ganga.',
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://placehold.co/600x400',
   },
   {
     id: 'temple-2',
     name: 'Vaishno Devi Temple, Katra',
     location: 'Katra, Jammu and Kashmir',
     description: 'A holy pilgrimage destination nestled in the Trikuta Mountains, dedicated to the Goddess Vaishno Devi.',
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://placehold.co/600x400',
   },
   {
     id: 'temple-3',
     name: 'Tirupati Balaji Temple, Tirumala',
     location: 'Tirumala, Andhra Pradesh',
     description: 'A landmark Vaishnavite temple dedicated to Venkateswara, a form of Vishnu, who is believed to have appeared here to save mankind.',
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://placehold.co/600x400',
   },
 ];
 
