@@ -16,14 +16,17 @@ import {
   User,
   ShoppingBasket,
   BookUser,
+  Play,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import MainNav from '@/components/main-nav';
 import { Icons } from "@/components/icons";
+import { Button } from '@/components/ui/button';
+import { mantras } from '@/lib/data';
 
 export type NavID = 'home' | 'book-pooja' | 'donate' | 'shop' | 'profile';
 
@@ -60,13 +63,22 @@ const CATEGORIES: Category[] = [
 ];
 
 const festivalBanners = [
-  { id: 'banner-1', title: 'Ganesh Chaturthi Special Pooja', imageUrl: 'https://placehold.co/600x400.png', hint: 'festival hindu' },
-  { id: 'banner-2', title: 'Navratri Fasting Guide', imageUrl: 'https://placehold.co/600x400.png', hint: 'celebration india' },
+  { id: 'banner-1', title: 'Ganesh Chaturthi Special Pooja Kits Available', imageUrl: 'https://placehold.co/600x400.png', hint: 'festival hindu' },
+  { id: 'banner-2', title: 'Book Navratri Pandit Now', imageUrl: 'https://placehold.co/600x400.png', hint: 'celebration india' },
   { id: 'banner-3', title: 'Diwali Lakshmi Pooja', imageUrl: 'https://placehold.co/600x400.png', hint: 'diwali lights' },
 ];
 
+const mantraOfTheDay = mantras[0]; // Using the first mantra as the mantra of the day
+
 export default function PujaConnectApp() {
   const [activeNav, setActiveNav] = useState<NavID>('home');
+  const audioRef = useState(typeof Audio !== 'undefined' ? new Audio(mantraOfTheDay.audioUrl) : undefined);
+
+  const playMantra = () => {
+    if(audioRef[0]) {
+      audioRef[0].play();
+    }
+  };
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -115,17 +127,6 @@ export default function PujaConnectApp() {
             <CarouselNext className="right-2" />
           </Carousel>
           
-          {/* Quick Notification Section */}
-          <Card>
-            <CardContent className="p-4 flex justify-between items-center text-sm">
-              <div>
-                <p className="font-bold text-primary">Today's Tithi: Shukla Paksha, Ekadashi</p>
-                <p className="text-muted-foreground">Mantra of the Day: Om Namo Bhagavate Vasudevaya</p>
-              </div>
-              <Badge>Auspicious Day</Badge>
-            </CardContent>
-          </Card>
-
           {/* Category Grid */}
           <div className="grid grid-cols-3 gap-4 md:grid-cols-4 lg:grid-cols-5">
             {CATEGORIES.map((category) => (
@@ -137,6 +138,36 @@ export default function PujaConnectApp() {
               </Card>
             ))}
           </div>
+
+          {/* Daily Spiritual Snippet */}
+          <div className="space-y-4">
+            <h2 className="text-2xl font-headline font-bold">Today's Spiritual Snippet</h2>
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-headline text-lg">Today's Panchang</CardTitle>
+                <CardDescription>Shukla Paksha, Ekadashi</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Badge>Auspicious Day</Badge>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-headline text-lg">Mantra of the Day</CardTitle>
+                <CardDescription>{mantraOfTheDay.name}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center justify-between">
+                  <p className="italic text-primary">{mantraOfTheDay.mantra}</p>
+                  <Button variant="outline" size="icon" onClick={playMantra}>
+                    <Play className="h-4 w-4" />
+                    <span className="sr-only">Play Mantra</span>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </main>
 
@@ -144,3 +175,5 @@ export default function PujaConnectApp() {
     </div>
   );
 }
+
+    
