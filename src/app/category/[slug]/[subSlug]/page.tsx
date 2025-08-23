@@ -1,9 +1,10 @@
 import { SUB_CATEGORIES, SUB_SUB_CATEGORIES } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, BookOpen } from 'lucide-react';
+import { ArrowLeft, BookOpen, ShoppingCart } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import Image from 'next/image';
 
 interface SubCategoryPageProps {
   params: {
@@ -20,6 +21,8 @@ export default function SubCategoryPage({ params }: SubCategoryPageProps) {
   if (!subCategory) {
     notFound();
   }
+
+  const isSamagri = slug === 'samagri';
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -46,8 +49,19 @@ export default function SubCategoryPage({ params }: SubCategoryPageProps) {
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {items.map((item) => (
                 <Card key={item.id} className="flex flex-col">
+                  {isSamagri && item.imageUrl && (
+                    <div className="relative aspect-square w-full overflow-hidden rounded-t-lg">
+                      <Image 
+                        src={item.imageUrl} 
+                        alt={item.title} 
+                        fill 
+                        className="object-cover"
+                        data-ai-hint={item.imageHint}
+                      />
+                    </div>
+                  )}
                    <CardHeader className="flex-row items-center gap-4 space-y-0">
-                      <item.icon className="h-10 w-10 text-primary" />
+                      {!isSamagri && <item.icon className="h-10 w-10 text-primary" />}
                       <div>
                         <CardTitle className="font-headline text-lg">{item.title}</CardTitle>
                         {item.description && <CardDescription>{item.description}</CardDescription>}
@@ -59,8 +73,12 @@ export default function SubCategoryPage({ params }: SubCategoryPageProps) {
                    <CardFooter className="flex justify-between items-center">
                     <span className="text-lg font-bold text-primary">{item.price ?? 'Contact for price'}</span>
                      <Button variant="outline">
-                        <BookOpen className="mr-2 h-4 w-4" />
-                        Book Now
+                        {isSamagri ? (
+                          <ShoppingCart className="mr-2 h-4 w-4" />
+                        ) : (
+                          <BookOpen className="mr-2 h-4 w-4" />
+                        )}
+                        {isSamagri ? 'Add to Cart' : 'Book Now'}
                      </Button>
                    </CardFooter>
                 </Card>

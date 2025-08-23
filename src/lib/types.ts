@@ -57,4 +57,6 @@ export interface SubSubCategory {
   icon: LucideIcon;
   description?: string;
   price?: string;
+  imageUrl?: string;
+  imageHint?: string;
 }

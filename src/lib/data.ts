@@ -49,6 +49,11 @@ import {
   HandCoins,
   PartyPopper,
   Zap,
+  Package,
+  Candle,
+  Paintbrush,
+  Sprout,
+  Box,
 } from 'lucide-react';
 
 export const dailyPoojas: Pooja[] = [
@@ -228,32 +233,56 @@ export const SUB_CATEGORIES: Record<string, SubCategory[]> = {
 export const SUB_SUB_CATEGORIES: Record<string, Record<string, SubSubCategory[]>> = {
   rituals: {
     daily: [
-      { id: 'morning-aarti', title: 'Morning Aarti', icon: Sunrise },
-      { id: 'evening-aarti', title: 'Evening Aarti', icon: Sunset },
-      { id: 'hanuman-chalisa', title: 'Hanuman Chalisa', icon: Shield },
-      { id: 'shiv-abhishek', title: 'Shiv Abhishek', icon: Flame },
-      { id: 'vishnu-sahasranama', title: 'Vishnu Sahasranama', icon: BookOpen },
+      { id: 'morning-aarti', title: 'Morning Aarti', icon: Sunrise, price: '₹501' },
+      { id: 'evening-aarti', title: 'Evening Aarti', icon: Sunset, price: '₹501' },
+      { id: 'hanuman-chalisa', title: 'Hanuman Chalisa', icon: Shield, price: '₹1100' },
+      { id: 'shiv-abhishek', title: 'Shiv Abhishek', icon: Flame, price: '₹2100' },
+      { id: 'vishnu-sahasranama', title: 'Vishnu Sahasranama', icon: BookOpen, price: '₹1500' },
     ],
     festival: [
-      { id: 'diwali-laxmi', title: 'Diwali Laxmi Pooja', icon: HandCoins },
-      { id: 'navratri-durga', title: 'Navratri Durga Pooja', icon: Crown },
-      { id: 'ganesh-chaturthi', title: 'Ganesh Chaturthi Pooja', icon: Smile },
-      { id: 'janmashtami', title: 'Janmashtami Pooja', icon: Gift },
-      { id: 'holi', title: 'Holi Pooja', icon: PartyPopper },
+      { id: 'diwali-laxmi', title: 'Diwali Laxmi Pooja', icon: HandCoins, price: '₹5100' },
+      { id: 'navratri-durga', title: 'Navratri Durga Pooja', icon: Crown, price: '₹7100' },
+      { id: 'ganesh-chaturthi', title: 'Ganesh Chaturthi Pooja', icon: Smile, price: '₹3100' },
+      { id: 'janmashtami', title: 'Janmashtami Pooja', icon: Gift, price: '₹2500' },
+      { id: 'holi', title: 'Holi Pooja', icon: PartyPopper, price: '₹2100' },
     ],
     special: [
-      { id: 'grih-pravesh', title: 'Grih Pravesh', icon: Home },
-      { id: 'marriage', title: 'Marriage Rituals', icon: Heart },
-      { id: 'navagraha-shanti', title: 'Navagraha Shanti', icon: Star },
-      { id: 'rudrabhishek', title: 'Rudrabhishek', icon: Zap },
-      { id: 'vastu-shanti', title: 'Vastu Shanti', icon: Building2 },
+      { id: 'grih-pravesh', title: 'Grih Pravesh', icon: Home, price: '₹8100' },
+      { id: 'marriage', title: 'Marriage Rituals', icon: Heart, price: '₹15001' },
+      { id: 'navagraha-shanti', title: 'Navagraha Shanti', icon: Star, price: '₹11000' },
+      { id: 'rudrabhishek', title: 'Rudrabhishek', icon: Zap, price: '₹5100' },
+      { id: 'vastu-shanti', title: 'Vastu Shanti', icon: Building2, price: '₹7500' },
     ],
     personal: [
-      { id: 'birthday', title: 'Birthday Pooja', icon: Gift },
-      { id: 'career', title: 'Career Success Pooja', icon: Briefcase },
-      { id: 'health', title: 'Health & Healing Pooja', icon: Heart },
-      { id: 'education', title: 'Education Pooja', icon: GraduationCap },
-      { id: 'business', title: 'Business Prosperity Pooja', icon: Building2 },
+      { id: 'birthday', title: 'Birthday Pooja', icon: Gift, price: '₹2100' },
+      { id: 'career', title: 'Career Success Pooja', icon: Briefcase, price: '₹3100' },
+      { id: 'health', title: 'Health & Healing Pooja', icon: Heart, price: '₹4100' },
+      { id: 'education', title: 'Education Pooja', icon: GraduationCap, price: '₹2500' },
+      { id: 'business', title: 'Business Prosperity Pooja', icon: Building2, price: '₹5100' },
     ],
   },
+  samagri: {
+    kits: [
+      { id: 'diwali-kit', title: 'Diwali Pooja Kit', icon: Package, description: 'Complete kit for Laxmi Pooja.', price: '₹1299', imageUrl: 'https://placehold.co/400x400', imageHint: 'diwali kit' },
+      { id: 'navratri-kit', title: 'Navratri Pooja Kit', icon: Package, description: 'All essentials for 9 days of Navratri.', price: '₹1999', imageUrl: 'https://placehold.co/400x400', imageHint: 'navratri items' },
+      { id: 'satyanarayan-kit', title: 'Satyanarayan Pooja Kit', icon: Package, description: 'Kit for Satyanarayan Katha.', price: '₹999', imageUrl: 'https://placehold.co/400x400', imageHint: 'pooja items' },
+      { id: 'ganesh-kit', title: 'Ganesh Chaturthi Kit', icon: Package, description: 'Everything for Ganesh Pooja.', price: '₹1199', imageUrl: 'https://placehold.co/400x400', imageHint: 'ganesh chaturthi' },
+    ],
+    items: [
+      { id: 'diya', title: 'Diya (Clay/Brass)', icon: Candle, description: 'Set of 12 clay diyas.', price: '₹199', imageUrl: 'https://placehold.co/400x400', imageHint: 'clay diya' },
+      { id: 'incense', title: 'Incense Sticks', icon: Flame, description: 'Pack of 100 assorted fragrances.', price: '₹249', imageUrl: 'https://placehold.co/400x400', imageHint: 'incense sticks' },
+      { id: 'kumkum', title: 'Kumkum / Haldi', icon: Paintbrush, description: 'Organic kumkum and haldi powder.', price: '₹149', imageUrl: 'https://placehold.co/400x400', imageHint: 'kumkum powder' },
+      { id: 'ghee', title: 'Cow Ghee', icon: Gift, description: 'Pure cow ghee for pooja.', price: '₹499', imageUrl: 'https://placehold.co/400x400', imageHint: 'ghee jar' },
+      { id: 'coconut', title: 'Pooja Coconut', icon: Gem, description: 'Fresh pooja coconut.', price: '₹50', imageUrl: 'https://placehold.co/400x400', imageHint: 'coconut' },
+    ],
+    eco: [
+      { id: 'eco-diya', title: 'Biodegradable Diyas', icon: Sprout, description: 'Diyas made from cow dung.', price: '₹299', imageUrl: 'https://placehold.co/400x400', imageHint: 'eco friendly diya' },
+      { id: 'eco-incense', title: 'Organic Incense', icon: Leaf, description: 'Charcoal-free and natural incense.', price: '₹349', imageUrl: 'https://placehold.co/400x400', imageHint: 'organic incense' },
+      { id: 'eco-plates', title: 'Recyclable Pooja Plates', icon: Circle, description: 'Plates made from banana leaves.', price: '₹199', imageUrl: 'https://placehold.co/400x400', imageHint: 'leaf plate' },
+    ],
+    subs: [
+      { id: 'monthly-box', title: 'Monthly Pooja Box', icon: Box, description: 'Essentials for daily pooja delivered monthly.', price: '₹799/month', imageUrl: 'https://placehold.co/400x400', imageHint: 'subscription box' },
+      { id: 'festival-box', title: 'Seasonal Festival Box', icon: Box, description: 'Special items for upcoming festivals.', price: '₹1499/quarter', imageUrl: 'https://placehold.co/400x400', imageHint: 'festival box' },
+    ]
+  }
 };
