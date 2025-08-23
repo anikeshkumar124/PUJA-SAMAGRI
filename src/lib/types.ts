@@ -1,0 +1,38 @@
+export interface Pooja {
+  id: string;
+  name: string;
+  time: string;
+  description: string;
+}
+
+export interface Festival {
+  id: string;
+  name: string;
+  date: string;
+  description: string;
+}
+
+export interface Mantra {
+  id: string;
+  name: string;
+  translation: string;
+  mantra: string;
+  audioUrl: string;
+}
+
+export interface Temple {
+  id: string;
+  name: string;
+  location: string;
+  description: string;
+  imageUrl: string;
+}
+
+export type FavoriteItemType = 'poojas' | 'mantras' | 'festivals' | 'temples';
+
+export interface Favorites {
+  poojas: string[];
+  mantras: string[];
+  festivals: string[];
+  temples: string[];
+}
