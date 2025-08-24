@@ -14,8 +14,13 @@ interface MainNavProps {
 export default function MainNav({ items }: MainNavProps) {
   const pathname = usePathname();
 
+  const isReelsPage = pathname === '/reels';
+
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t bg-background/95 backdrop-blur-sm">
+    <nav className={cn(
+        "fixed bottom-0 left-0 right-0 z-50 border-t bg-background/95 backdrop-blur-sm",
+        isReelsPage && "bg-black/80 border-t-white/20"
+    )}>
       <div className="container grid h-16 grid-cols-5 items-center justify-items-center gap-1 md:h-20">
         {items.map((item) => {
           const isActive = item.href ? pathname === item.href : false;
@@ -27,8 +32,9 @@ export default function MainNav({ items }: MainNavProps) {
               key={item.id}
               variant="ghost"
               className={cn(
-                'flex h-auto flex-col items-center justify-center gap-1 p-2 text-muted-foreground transition-colors hover:bg-transparent hover:text-primary w-full',
-                isActive && 'text-primary'
+                'flex h-auto flex-col items-center justify-center gap-1 p-2 text-muted-foreground transition-colors hover:bg-transparent w-full',
+                isReelsPage ? "text-gray-400 hover:text-white" : "hover:text-primary",
+                isActive && (isReelsPage ? "text-white" : "text-primary")
               )}
               aria-label={item.label}
               asChild

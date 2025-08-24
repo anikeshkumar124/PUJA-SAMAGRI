@@ -14,6 +14,7 @@ import {
   HeartHandshake, 
   Play,
   Pause,
+  Video,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -26,7 +27,7 @@ import { Button } from '@/components/ui/button';
 import { mantras, CATEGORIES } from '@/lib/data';
 import AIPoojaAssistant from '@/components/ai-pooja-assistant';
 
-export type NavID = 'home' | 'book-pooja' | 'donate' | 'shop' | 'profile';
+export type NavID = 'home' | 'book-pooja' | 'reels' | 'shop' | 'profile';
 
 export interface NavItem {
   id: NavID;
@@ -38,7 +39,7 @@ export interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home', icon: Home, href: '/' },
   { id: 'book-pooja', label: 'Book Pooja', icon: Sparkles, href: '/book-puja' },
-  { id: 'donate', label: 'Donate', icon: HeartHandshake },
+  { id: 'reels', label: 'Reels', icon: Video, href: '/reels' },
   { id: 'shop', label: 'Shop', icon: ShoppingBag },
   { id: 'profile', label: 'Profile', icon: User },
 ];
