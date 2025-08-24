@@ -65,10 +65,12 @@ function SearchResults() {
                         </CardHeader>
                         <CardFooter className="flex justify-between items-center mt-auto">
                           <span className="text-lg font-bold text-primary">{item.price ?? 'Contact for price'}</span>
-                          <Button variant="outline">
-                            <BookOpen className="mr-2 h-4 w-4" />
-                            Book Now
-                          </Button>
+                           <Button asChild variant="outline">
+                             <Link href={`/booking/${item.id}`}>
+                               <BookOpen className="mr-2 h-4 w-4" />
+                               Book Now
+                             </Link>
+                           </Button>
                         </CardFooter>
                       </Card>
                     ))}

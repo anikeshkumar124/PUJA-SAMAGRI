@@ -1,3 +1,4 @@
+
 import { SUB_CATEGORIES, SUB_SUB_CATEGORIES } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { notFound } from 'next/navigation';
@@ -23,6 +24,7 @@ export default function SubCategoryPage({ params }: SubCategoryPageProps) {
   }
 
   const isSamagri = slug === 'samagri';
+  const isRitual = slug === 'rituals';
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -72,13 +74,22 @@ export default function SubCategoryPage({ params }: SubCategoryPageProps) {
                    </CardContent>
                    <CardFooter className="flex justify-between items-center">
                     <span className="text-lg font-bold text-primary">{item.price ?? 'Contact for price'}</span>
-                     <Button variant="outline">
-                        {isSamagri ? (
-                          <ShoppingCart className="mr-2 h-4 w-4" />
-                        ) : (
-                          <BookOpen className="mr-2 h-4 w-4" />
-                        )}
-                        {isSamagri ? 'Add to Cart' : 'Book Now'}
+                     <Button asChild={isRitual} variant="outline">
+                       {isRitual ? (
+                         <Link href={`/booking/${item.id}`}>
+                           <BookOpen className="mr-2 h-4 w-4" />
+                           Book Now
+                         </Link>
+                       ) : (
+                         <>
+                           {isSamagri ? (
+                             <ShoppingCart className="mr-2 h-4 w-4" />
+                           ) : (
+                             <BookOpen className="mr-2 h-4 w-4" />
+                           )}
+                           {isSamagri ? 'Add to Cart' : 'Book Now'}
+                         </>
+                       )}
                      </Button>
                    </CardFooter>
                 </Card>
