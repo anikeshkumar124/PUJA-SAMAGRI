@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { ArrowLeft, BookOpen, Minus, Plus, ShoppingCart, Star } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -42,9 +42,6 @@ const SamagriCard = ({ item }: { item: SubSubCategory }) => {
             });
         }
         
-        // In a real app, subtotal calculation would be more robust.
-        // For now, we'll omit it from the client-side cart object.
-
         localStorage.setItem('cart', JSON.stringify(cart));
         
         toast({
@@ -103,8 +100,7 @@ const SamagriCard = ({ item }: { item: SubSubCategory }) => {
 }
 
 
-export default function SubCategoryPage({ params }: SubCategoryPageProps) {
-  const { slug, subSlug } = params;
+export default function SubCategoryPage({ params: { slug, subSlug } }: SubCategoryPageProps) {
   const subCategory = SUB_CATEGORIES[slug]?.find((sc) => sc.id === subSlug);
   const items = SUB_SUB_CATEGORIES[slug]?.[subSlug] ?? [];
 

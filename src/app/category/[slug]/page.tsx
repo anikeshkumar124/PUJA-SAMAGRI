@@ -13,8 +13,7 @@ interface CategoryPageProps {
   };
 }
 
-export default function CategoryPage({ params }: CategoryPageProps) {
-  const { slug } = params;
+export default function CategoryPage({ params: { slug } }: CategoryPageProps) {
   const category = CATEGORIES.find((c) => c.id === slug);
   const subCategories = SUB_CATEGORIES[slug];
 
