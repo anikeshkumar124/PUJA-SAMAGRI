@@ -50,7 +50,7 @@ export default function BookingPage() {
   const allRituals = Object.values(SUB_SUB_CATEGORIES.rituals || {}).flat();
   const pooja = allRituals.find((p) => p.id === id);
 
-  const [date, setDate] = useState<Date | undefined>();
+  const [date, setDate] = useState<Date>();
   const [location, setLocation] = useState<'home' | 'online' | 'temple'>('home');
   const [isBooked, setIsBooked] = useState(false);
 
@@ -71,6 +71,13 @@ export default function BookingPage() {
         description: `Your ${pooja.title} is scheduled for ${date ? format(date, "PPP") : ''}.`,
     });
     setIsBooked(true);
+  }
+
+  const handleAddKit = () => {
+    toast({
+        title: "Pooja Kit Added!",
+        description: "The Special Pooja Kit has been added to your booking.",
+    });
   }
 
   if (isBooked) {
@@ -145,7 +152,7 @@ export default function BookingPage() {
                              <div className="flex flex-wrap gap-2">
                                 {details.samagri.map((item: string) => <Badge key={item} variant="secondary">{item}</Badge>)}
                             </div>
-                            <Button variant="outline" className="w-full mt-2">
+                            <Button variant="outline" className="w-full mt-2" onClick={handleAddKit}>
                                 <Sparkles className="mr-2 h-4 w-4"/>
                                 Upsell: Add Special Pooja Kit
                             </Button>
