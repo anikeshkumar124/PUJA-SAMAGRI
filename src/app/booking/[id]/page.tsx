@@ -175,7 +175,7 @@ export default function BookingPage() {
                                         <span>Loading items...</span>
                                     </div>
                                 ) : (
-                                    samagri.map((item: string) => <Badge key={item} variant="secondary">{item}</Badge>)
+                                    samagri.map((item: string, index: number) => <Badge key={`${item}-${index}`} variant="secondary">{item}</Badge>)
                                 )}
                             </div>
                             <Button variant="outline" className="w-full mt-2" onClick={handleAddKit}>
