@@ -1,4 +1,5 @@
-import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory } from './types';
+
+import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala } from './types';
 import { 
   Sparkles, 
   ShoppingBasket, 
@@ -158,6 +159,25 @@ export const temples: Temple[] = [
   },
 ];
 
+export const goshalas: Goshala[] = [
+    {
+        id: 'goshala-1',
+        name: 'Vrindavan Gau Dham',
+        location: 'Vrindavan, Uttar Pradesh',
+        description: 'A sanctuary dedicated to the rescue, rehabilitation, and care of sick, injured, and abandoned cows.',
+        imageUrl: 'https://placehold.co/600x400.png',
+        cows: 500,
+    },
+    {
+        id: 'goshala-2',
+        name: 'Panchavati Goshala',
+        location: 'Bengaluru, Karnataka',
+        description: 'Focused on preserving native Indian cow breeds and promoting organic farming through cow-based products.',
+        imageUrl: 'https://placehold.co/600x400.png',
+        cows: 300,
+    },
+];
+
 
 export const CATEGORIES: Category[] = [
   { id: 'rituals', title: 'Pooja & Rituals', icon: Sparkles },
@@ -193,7 +213,7 @@ export const SUB_CATEGORIES: Record<string, SubCategory[]> = {
   donations: [
     { id: 'temple', title: 'Donate to Temples', icon: HeartHandshake },
     { id: 'annadanam', title: 'Annadanam', icon: Pen },
-    { id: 'gau-seva', title: 'Gau Seva', icon: MessageSquare },
+    { id: 'gau-seva', title: 'Gau Seva', icon: Heart },
     { id: 'hundi', title: 'Hundi/Offerings', icon: Gem },
     { id: 'prasad', title: 'Prasad Delivery', icon: GanttChartSquare },
   ],

@@ -1,3 +1,4 @@
+
 import { type LucideIcon } from 'lucide-react';
 
 export interface Pooja {
@@ -28,6 +29,15 @@ export interface Temple {
   location: string;
   description: string;
   imageUrl: string;
+}
+
+export interface Goshala {
+  id: string;
+  name: string;
+  location: string;
+  description: string;
+  imageUrl: string;
+  cows: number;
 }
 
 export type FavoriteItemType = 'poojas' | 'mantras' | 'festivals' | 'temples';
