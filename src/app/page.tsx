@@ -1,9 +1,10 @@
 
 "use client";
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, FormEvent } from 'react';
 import type { ComponentType } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { 
   Home, 
   Search, 
@@ -41,9 +42,9 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 const festivalBanners = [
-  { id: 'banner-1', title: 'Ganesh Chaturthi Special Pooja Kits Available', imageUrl: 'https://images.unsplash.com/photo-1565863110729-1a7f72236814?q=80&w=600', hint: 'festival hindu' },
-  { id: 'banner-2', title: 'Book Navratri Pandit Now', imageUrl: 'https://images.unsplash.com/photo-1609121590217-1e551d7c4c1a?q=80&w=600', hint: 'celebration india' },
-  { id: 'banner-3', title: 'Diwali Lakshmi Pooja', imageUrl: 'https://images.unsplash.com/photo-1574108843391-7d17b8979b2a?q=80&w=600', hint: 'diwali lights' },
+  { id: 'banner-1', title: 'Ganesh Chaturthi Special Pooja Kits Available', imageUrl: 'https://placehold.co/600x400.png', hint: 'festival hindu' },
+  { id: 'banner-2', title: 'Book Navratri Pandit Now', imageUrl: 'https://placehold.co/600x400.png', hint: 'celebration india' },
+  { id: 'banner-3', title: 'Diwali Lakshmi Pooja', imageUrl: 'https://placehold.co/600x400.png', hint: 'diwali lights' },
 ];
 
 const mantraOfTheDay = mantras[0]; // Using the first mantra as the mantra of the day
@@ -52,6 +53,8 @@ export default function PujaConnectApp() {
   const [activeNav, setActiveNav] = useState<NavID>('home');
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const router = useRouter();
 
   useEffect(() => {
     if (typeof Audio !== 'undefined') {
@@ -79,6 +82,13 @@ export default function PujaConnectApp() {
     }
   };
 
+  const handleSearch = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
+    }
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-b from-primary/10 via-background to-background">
       <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur-sm">
@@ -93,13 +103,15 @@ export default function PujaConnectApp() {
       <main className="flex-1 pb-24">
         <div className="container py-6 space-y-8">
           {/* Search Bar */}
-          <div className="relative">
+          <form onSubmit={handleSearch} className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             <Input
               placeholder="Search Pooja, Pandit, Temple, Samagri..."
               className="pl-10 bg-white/80"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
             />
-          </div>
+          </form>
 
           {/* Festival Banner Slider */}
           <Carousel className="w-full" opts={{ loop: true }}>
