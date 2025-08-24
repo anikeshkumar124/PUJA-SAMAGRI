@@ -145,7 +145,7 @@ export default function SubCategoryPage() {
                    </CardContent>
                    <CardFooter className="flex justify-between items-center">
                     <span className="text-lg font-bold text-primary">{item.price ?? 'Contact for price'}</span>
-                     <Button asChild={isRitual} variant="outline">
+                     <Button asChild variant="outline">
                        {isRitual ? (
                          <Link href={`/booking/${item.id}`}>
                            <BookOpen className="mr-2 h-4 w-4" />

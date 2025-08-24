@@ -45,7 +45,7 @@ export default function BookingPage() {
   const allRituals = Object.values(SUB_SUB_CATEGORIES.rituals || {}).flat();
   const pooja = allRituals.find((p) => p.id === id);
 
-  const [date, setDate] = useState<Date>();
+  const [date, setDate] = useState<Date | undefined>(undefined);
   const [location, setLocation] = useState<'home' | 'online' | 'temple'>('home');
   const [isBooked, setIsBooked] = useState(false);
   const [samagri, setSamagri] = useState<string[]>([]);
