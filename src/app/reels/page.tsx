@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { reels } from '@/lib/data';
 import ReelCard from '@/components/reel-card';
 import MainNav from '@/components/main-nav';
-import { NAV_ITEMS } from '@/app/page';
+import { NAV_ITEMS } from '@/lib/nav';
 
 export default function ReelsPage() {
   return (

@@ -25,25 +25,9 @@ import MainNav from '@/components/main-nav';
 import { Icons } from "@/components/icons";
 import { Button } from '@/components/ui/button';
 import { mantras, CATEGORIES, reels } from '@/lib/data';
+import { NAV_ITEMS } from '@/lib/nav';
 import AIPoojaAssistant from '@/components/ai-pooja-assistant';
 import ReelPreviewCard from '@/components/reel-preview-card';
-
-export type NavID = 'home' | 'book-pooja' | 'reels' | 'shop' | 'profile';
-
-export interface NavItem {
-  id: NavID;
-  label: string;
-  icon: ComponentType<{ className?: string }>;
-  href?: string;
-}
-
-const NAV_ITEMS: NavItem[] = [
-  { id: 'home', label: 'Home', icon: Home, href: '/' },
-  { id: 'book-pooja', label: 'Book Pooja', icon: Sparkles, href: '/book-puja' },
-  { id: 'reels', label: 'Reels', icon: Video, href: '/reels' },
-  { id: 'shop', label: 'Shop', icon: ShoppingBag },
-  { id: 'profile', label: 'Profile', icon: User },
-];
 
 const festivalBanners = [
   { id: 'banner-1', title: 'Ganesh Chaturthi Special Pooja Kits Available', imageUrl: 'https://placehold.co/600x400.png', hint: 'festival hindu' },
