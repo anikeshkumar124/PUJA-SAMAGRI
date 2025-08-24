@@ -1,5 +1,5 @@
 
-import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer } from './types';
+import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide } from './types';
 import { 
   Sparkles, 
   ShoppingBasket, 
@@ -55,6 +55,7 @@ import {
   Sprout,
   Box,
   Circle,
+  PlayCircle,
 } from 'lucide-react';
 
 export const dailyPoojas: Pooja[] = [
@@ -230,6 +231,80 @@ export const astrologers: Astrologer[] = [
   },
 ];
 
+export const guides: Guide[] = [
+    {
+      guideId: "priest_102",
+      name: "Acharya Rajesh Sharma",
+      languages: ["Hindi", "English", "Sanskrit"],
+      tradition: "Shaiva",
+      experience: 12,
+      specialization: ["Vidhi Guidance", "Festival Prep"],
+      rating: 4.7,
+      reviews: 210,
+      fees: { "15": 199, "30": 399, "60": 699 },
+      online: true,
+      imageUrl: 'https://placehold.co/400x400.png',
+    },
+    {
+      guideId: "priest_103",
+      name: "Pandit Suresh Joshi",
+      languages: ["Hindi", "Gujarati"],
+      tradition: "Vaishnava",
+      experience: 25,
+      specialization: ["Pooja Walkthrough", "Mantra Help"],
+      rating: 4.9,
+      reviews: 530,
+      fees: { "15": 249, "30": 499, "60": 899 },
+      online: false,
+      imageUrl: 'https://placehold.co/400x400.png',
+    },
+     {
+      guideId: "priest_104",
+      name: "Vidushi Meena Iyer",
+      languages: ["Tamil", "English"],
+      tradition: "Shakta",
+      experience: 8,
+      specialization: ["General Q&A", "Festival Prep"],
+      rating: 4.8,
+      reviews: 150,
+      fees: { "15": 180, "30": 350, "60": 650 },
+      online: true,
+      imageUrl: 'https://placehold.co/400x400.png',
+    },
+];
+
+export const guidanceServices = [
+    {
+        id: 'pooja-walkthrough',
+        icon: PlayCircle,
+        title: "Pooja Walkthrough",
+        description: "Live, step-by-step guidance."
+    },
+    {
+        id: 'vidhi-doubts',
+        icon: HelpCircle,
+        title: "Vidhi Doubts",
+        description: "Clarify rituals & mantras."
+    },
+    {
+        id: 'festival-prep',
+        icon: PartyPopper,
+        title: "Festival Preparation",
+        description: "Prepare for special occasions."
+    },
+    {
+        id: 'mantra-help',
+        icon: BookOpen,
+        title: "Scripture & Mantra Help",
+        description: "Recitation and meaning."
+    },
+    {
+        id: 'general-qa',
+        icon: MessageSquare,
+        title: "General Spiritual Q&A",
+        description: "Seek guidance on any topic."
+    }
+];
 
 export const CATEGORIES: Category[] = [
   { id: 'rituals', title: 'Pooja & Rituals', icon: Sparkles },

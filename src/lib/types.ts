@@ -63,6 +63,20 @@ export interface Astrologer {
   imageUrl: string;
 }
 
+export interface Guide {
+  guideId: string;
+  name: string;
+  languages: string[];
+  tradition: string;
+  experience: number;
+  specialization: string[];
+  rating: number;
+  reviews: number;
+  fees: Record<"15" | "30" | "60", number>;
+  online: boolean;
+  imageUrl: string;
+}
+
 
 export type FavoriteItemType = 'poojas' | 'mantras' | 'festivals' | 'temples';
 

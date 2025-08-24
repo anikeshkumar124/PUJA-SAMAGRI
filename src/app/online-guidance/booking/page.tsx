@@ -3,7 +3,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Check, User, Clock, Calendar as CalendarIcon, CreditCard, Sparkles, HelpCircle, PlayCircle, PartyPopper, BookOpen, MessagesSquare } from 'lucide-react';
+import { ArrowLeft, Check, User, Clock, Calendar as CalendarIcon, CreditCard, Sparkles, HelpCircle, PlayCircle, PartyPopper, BookOpen, MessagesSquare, Star, Search } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,39 +11,12 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
-
-const guidanceServices = [
-    {
-        id: 'pooja-walkthrough',
-        icon: PlayCircle,
-        title: "Pooja Walkthrough",
-        description: "Live, step-by-step guidance."
-    },
-    {
-        id: 'vidhi-doubts',
-        icon: HelpCircle,
-        title: "Vidhi Doubts",
-        description: "Clarify rituals & mantras."
-    },
-    {
-        id: 'festival-prep',
-        icon: PartyPopper,
-        title: "Festival Preparation",
-        description: "Prepare for special occasions."
-    },
-    {
-        id: 'mantra-help',
-        icon: BookOpen,
-        title: "Scripture & Mantra Help",
-        description: "Recitation and meaning."
-    },
-    {
-        id: 'general-qa',
-        icon: MessagesSquare,
-        title: "General Spiritual Q&A",
-        description: "Seek guidance on any topic."
-    }
-];
+import { guidanceServices, guides } from '@/lib/data';
+import type { Guide } from '@/lib/types';
+import Image from 'next/image';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const steps = [
   { id: 'type', title: 'Type', icon: Sparkles },
@@ -53,12 +26,64 @@ const steps = [
   { id: 'confirm', title: 'Confirm', icon: Check },
 ];
 
+const GuideCard = ({ guide, onSelect, isSelected }: { guide: Guide, onSelect: (id: string) => void, isSelected: boolean }) => (
+    <Card className={cn("transition-all", isSelected ? "border-primary ring-2 ring-primary" : "hover:shadow-md")}>
+        <CardHeader className="flex-row items-start gap-4 space-y-0">
+             <Image 
+                src={guide.imageUrl}
+                alt={guide.name}
+                width={80}
+                height={80}
+                className="rounded-full object-cover aspect-square border-2 border-muted"
+                data-ai-hint="portrait priest"
+            />
+            <div className="flex-1 space-y-1">
+                <CardTitle className="font-headline text-lg">{guide.name}</CardTitle>
+                <CardDescription>{guide.tradition}</CardDescription>
+                <div className="flex items-center gap-1 text-sm">
+                    <Star className="w-4 h-4 text-accent fill-accent" />
+                    <span className="font-bold">{guide.rating.toFixed(1)}</span>
+                    <span className="text-xs text-muted-foreground">({guide.reviews} reviews)</span>
+                </div>
+            </div>
+            {guide.online && (
+                 <Badge variant="outline" className="text-green-600 border-green-600">
+                    <span className="relative flex h-2 w-2 mr-1.5">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </span>
+                    Online
+                </Badge>
+            )}
+        </CardHeader>
+        <CardContent className="space-y-3">
+             <div className="flex flex-wrap gap-1 text-xs">
+                {guide.specialization.map(s => <Badge key={s} variant="secondary">{s}</Badge>)}
+             </div>
+             <p className="text-xs text-muted-foreground">Languages: {guide.languages.join(', ')}</p>
+             <div className="border-t pt-3">
+                 <p className="text-sm font-semibold">Session Fees:</p>
+                 <ul className="text-xs text-muted-foreground list-disc list-inside">
+                     <li>15 mins: ₹{guide.fees["15"]}</li>
+                     <li>30 mins: ₹{guide.fees["30"]}</li>
+                     <li>60 mins: ₹{guide.fees["60"]}</li>
+                 </ul>
+             </div>
+             <Button onClick={() => onSelect(guide.guideId)} className={cn("w-full mt-2", isSelected && "bg-accent text-accent-foreground hover:bg-accent/90")}>
+                {isSelected ? <><Check className="mr-2"/> Selected</> : 'Select Guide'}
+             </Button>
+        </CardContent>
+    </Card>
+);
+
 export default function OnlineGuidanceBookingPage() {
   const [currentStep, setCurrentStep] = useState(1);
   const [selectedType, setSelectedType] = useState('');
   const [description, setDescription] = useState('');
+  const [selectedGuide, setSelectedGuide] = useState<string | null>(null);
 
   const isStep1Valid = selectedType && description.length >= 10;
+  const isStep2Valid = selectedGuide !== null;
 
   const renderStepContent = () => {
     switch (currentStep) {
@@ -99,8 +124,46 @@ export default function OnlineGuidanceBookingPage() {
           </Card>
         );
       case 2:
-        return <Card><CardHeader><CardTitle>Step 2: Select Guide</CardTitle></CardHeader><CardContent><p>Guide selection UI will be here.</p></CardContent></Card>;
-      // Add other cases for future steps
+        return (
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline">Step 2: Select a Guide</CardTitle>
+                    <CardDescription>Choose an expert for your session.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    {/* Filters and Search */}
+                     <div className="flex flex-col md:flex-row gap-4">
+                        <div className="relative flex-1">
+                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                            <Input placeholder="Search by name or language..." className="pl-10"/>
+                        </div>
+                         <Select defaultValue="rating">
+                            <SelectTrigger className="w-full md:w-[180px]">
+                                <SelectValue placeholder="Sort by" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="rating">Sort by: Rating</SelectItem>
+                                <SelectItem value="price-asc">Sort by: Price (Low to High)</SelectItem>
+                                <SelectItem value="price-desc">Sort by: Price (High to Low)</SelectItem>
+                                <SelectItem value="exp-desc">Sort by: Experience</SelectItem>
+                            </SelectContent>
+                        </Select>
+                     </div>
+
+                    {/* Guide List */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {guides.map(guide => (
+                            <GuideCard 
+                                key={guide.guideId} 
+                                guide={guide} 
+                                onSelect={setSelectedGuide} 
+                                isSelected={selectedGuide === guide.guideId}
+                            />
+                        ))}
+                    </div>
+                </CardContent>
+            </Card>
+        )
       default:
         return <Card><CardHeader><CardTitle>Coming Soon</CardTitle></CardHeader><CardContent><p>This step is under construction.</p></CardContent></Card>;
     }
@@ -116,6 +179,12 @@ export default function OnlineGuidanceBookingPage() {
     if (currentStep > 1) {
         setCurrentStep(currentStep - 1);
     }
+  }
+  
+  const isContinueDisabled = () => {
+    if (currentStep === 1 && !isStep1Valid) return true;
+    if (currentStep === 2 && !isStep2Valid) return true;
+    return false;
   }
 
   return (
@@ -134,7 +203,7 @@ export default function OnlineGuidanceBookingPage() {
         </div>
       </header>
       <main className="flex-1 p-4">
-        <div className="container py-6 max-w-2xl mx-auto space-y-8">
+        <div className="container py-6 max-w-4xl mx-auto space-y-8">
             {/* Stepper */}
             <div className="flex items-center justify-between">
                 {steps.map((step, index) => (
@@ -148,7 +217,7 @@ export default function OnlineGuidanceBookingPage() {
                                 {index + 1 < currentStep ? <Check className="h-5 w-5 text-primary" /> : <step.icon className="h-5 w-5" />}
                             </div>
                             <p className={cn(
-                                "text-xs mt-2",
+                                "text-xs mt-2 text-center",
                                 index + 1 === currentStep ? "font-bold text-primary" : "text-muted-foreground"
                             )}>{step.title}</p>
                         </div>
@@ -170,7 +239,7 @@ export default function OnlineGuidanceBookingPage() {
                 ) : <div />}
                 
                 {currentStep < steps.length ? (
-                    <Button onClick={handleNext} disabled={currentStep === 1 && !isStep1Valid}>
+                    <Button onClick={handleNext} disabled={isContinueDisabled()}>
                         Continue
                     </Button>
                 ) : (
