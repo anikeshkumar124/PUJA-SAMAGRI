@@ -41,9 +41,9 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 const festivalBanners = [
-  { id: 'banner-1', title: 'Ganesh Chaturthi Special Pooja Kits Available', imageUrl: 'https://placehold.co/600x400', hint: 'festival hindu' },
-  { id: 'banner-2', title: 'Book Navratri Pandit Now', imageUrl: 'https://placehold.co/600x400', hint: 'celebration india' },
-  { id: 'banner-3', title: 'Diwali Lakshmi Pooja', imageUrl: 'https://placehold.co/600x400', hint: 'diwali lights' },
+  { id: 'banner-1', title: 'Ganesh Chaturthi Special Pooja Kits Available', imageUrl: 'https://images.unsplash.com/photo-1565863110729-1a7f72236814?q=80&w=600', hint: 'festival hindu' },
+  { id: 'banner-2', title: 'Book Navratri Pandit Now', imageUrl: 'https://images.unsplash.com/photo-1609121590217-1e551d7c4c1a?q=80&w=600', hint: 'celebration india' },
+  { id: 'banner-3', title: 'Diwali Lakshmi Pooja', imageUrl: 'https://images.unsplash.com/photo-1574108843391-7d17b8979b2a?q=80&w=600', hint: 'diwali lights' },
 ];
 
 const mantraOfTheDay = mantras[0]; // Using the first mantra as the mantra of the day
