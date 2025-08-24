@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { notFound, useParams } from 'next/navigation';
-import { ArrowLeft, Calendar as CalendarIcon, CheckCircle, Flame, Home, Video, Shield, Building, Info, Package, Sparkles } from 'lucide-react';
+import { ArrowLeft, Calendar as CalendarIcon, CheckCircle, Flame, Home, Video, Shield, Building, Info, Package, Sparkles, Loader2 } from 'lucide-react';
 import { format } from "date-fns";
 
 import { SUB_SUB_CATEGORIES } from '@/lib/data';
@@ -22,22 +22,20 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import { samagriAssistant } from '@/app/actions';
 
 // Mock data for a single pooja's details
 const poojaDetailsData: { [key: string]: any } = {
     'shiv-abhishek': { 
         benefits: ['Removes negative energies', 'Brings peace and prosperity', 'Fulfills wishes'],
-        samagri: ['Milk', 'Water', 'Honey', 'Curd', 'Ghee', 'Bael Patra', 'Flowers'],
         duration: 'Approx. 1.5 hours'
     },
     'morning-aarti': { 
         benefits: ['Starts day with positivity', 'Invokes divine blessings', 'Cleanses the environment'],
-        samagri: ['Diya', 'Ghee', 'Camphor', 'Incense Sticks', 'Flowers'],
         duration: 'Approx. 20 mins'
     },
     'hanuman-chalisa': { 
         benefits: ['Gives strength and courage', 'Protects from evil spirits', 'Removes obstacles'],
-        samagri: ['Hanuman Chalisa book', 'Red cloth', 'Sindoor', 'Flowers'],
         duration: 'Approx. 45 mins'
     }
 };
@@ -53,17 +51,38 @@ export default function BookingPage() {
   const [date, setDate] = useState<Date>();
   const [location, setLocation] = useState<'home' | 'online' | 'temple'>('home');
   const [isBooked, setIsBooked] = useState(false);
+  const [samagri, setSamagri] = useState<string[]>([]);
+  const [loadingSamagri, setLoadingSamagri] = useState(true);
 
   useEffect(() => {
     // Set the initial date only on the client-side to avoid hydration mismatch
     setDate(new Date());
-  }, []);
+
+    if (pooja) {
+      setLoadingSamagri(true);
+      samagriAssistant({ ritualName: pooja.title })
+        .then(response => {
+          setSamagri(response.samagri);
+        })
+        .catch(error => {
+          console.error("Error fetching samagri:", error);
+          toast({
+            variant: "destructive",
+            title: "Error",
+            description: "Could not load the required items for this pooja.",
+          });
+        })
+        .finally(() => {
+          setLoadingSamagri(false);
+        });
+    }
+  }, [pooja?.title, toast]);
 
   if (!pooja) {
     notFound();
   }
   
-  const details = poojaDetailsData[id] ?? { benefits: [], samagri: [], duration: 'N/A' };
+  const details = poojaDetailsData[id] ?? { benefits: [], duration: 'N/A' };
 
   const handleBooking = () => {
     toast({
@@ -150,7 +169,14 @@ export default function BookingPage() {
                         <CardContent className="space-y-4">
                              <p className="text-muted-foreground">The following items are required for the pooja. Our priest will bring all necessary samagri.</p>
                              <div className="flex flex-wrap gap-2">
-                                {details.samagri.map((item: string) => <Badge key={item} variant="secondary">{item}</Badge>)}
+                                {loadingSamagri ? (
+                                    <div className="flex items-center gap-2 text-muted-foreground">
+                                        <Loader2 className="h-4 w-4 animate-spin"/>
+                                        <span>Loading items...</span>
+                                    </div>
+                                ) : (
+                                    samagri.map((item: string) => <Badge key={item} variant="secondary">{item}</Badge>)
+                                )}
                             </div>
                             <Button variant="outline" className="w-full mt-2" onClick={handleAddKit}>
                                 <Sparkles className="mr-2 h-4 w-4"/>

@@ -24,6 +24,7 @@ const AIRitualAssistantOutputSchema = z.object({
       instruction: z.string().describe('The instruction for this step.'),
     })
   ).describe('A list of steps to perform the ritual.'),
+  samagri: z.array(z.string()).describe('A list of items (samagri) required for the ritual.'),
   mantra: z.string().optional().describe('A relevant mantra for the ritual, if applicable.'),
   additionalNotes: z.string().optional().describe('Any additional notes or considerations for the user.'),
 });
@@ -44,7 +45,7 @@ You will provide step-by-step instructions for the user to correctly perform the
 Ritual Name: {{{ritualName}}}
 User Context: {{{userContext}}}
 
-Provide a numbered list of steps, a relevant mantra (if applicable), and any additional notes for the user to consider.
+Provide a numbered list of steps, a list of required items (samagri), a relevant mantra (if applicable), and any additional notes for the user to consider.
 
 Make sure you output valid JSON. Do not include any intro or closing text outside of the JSON.`,
 });
