@@ -3,7 +3,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Check, User, Clock, Calendar as CalendarIcon, CreditCard, Sparkles, HelpCircle, PlayCircle, PartyPopper, BookOpen, MessagesSquare, Star, Search, Wallet, Landmark } from 'lucide-react';
+import { ArrowLeft, Check, User, Clock, Calendar as CalendarIcon, CreditCard, Sparkles, HelpCircle, PlayCircle, PartyPopper, BookOpen, MessagesSquare, Star, Search, Wallet, Landmark, CheckCircle, Share2, CalendarPlus } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -20,6 +20,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Separator } from '@/components/ui/separator';
+import { useRouter } from 'next/navigation';
 
 const steps = [
   { id: 'type', title: 'Type', icon: Sparkles },
@@ -85,6 +86,7 @@ export default function OnlineGuidanceBookingPage() {
   const [description, setDescription] = useState('');
   const [selectedGuideId, setSelectedGuideId] = useState<string | null>(null);
   const [termsAccepted, setTermsAccepted] = useState(false);
+  const router = useRouter();
 
   const selectedGuide = guides.find(g => g.guideId === selectedGuideId);
   const selectedService = guidanceServices.find(s => s.id === selectedType);
@@ -249,6 +251,61 @@ export default function OnlineGuidanceBookingPage() {
                     </Card>
                 </div>
             );
+        case 5:
+            if (!selectedGuide || !selectedService) {
+                // Fallback
+                return <Card><CardHeader><CardTitle>Error</CardTitle></CardHeader><CardContent><p>Please go back and select a service and a guide.</p></CardContent></Card>;
+            }
+            return (
+                <div className="text-center">
+                    <Card>
+                        <CardHeader className="items-center">
+                            <div className="p-4 bg-green-100 rounded-full">
+                                <CheckCircle className="h-12 w-12 text-green-600" />
+                            </div>
+                            <CardTitle className="text-3xl font-headline mt-4">Booking Confirmed!</CardTitle>
+                            <CardDescription>Your Online Guidance session has been successfully booked.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                            <Card className="text-left">
+                                 <CardHeader className="flex-row items-center gap-4">
+                                    <Image src={selectedGuide.imageUrl} alt={selectedGuide.name} width={60} height={60} className="rounded-full" data-ai-hint="portrait priest"/>
+                                    <div>
+                                        <p className="text-sm text-muted-foreground">You will be speaking with</p>
+                                        <CardTitle className="font-headline text-lg">{selectedGuide.name}</CardTitle>
+                                        <CardDescription>{selectedService.title} - 30 mins</CardDescription>
+                                    </div>
+                                </CardHeader>
+                                <CardContent className="space-y-2 text-sm">
+                                    <Separator />
+                                    <div className="flex justify-between items-center pt-2">
+                                        <span className="text-muted-foreground">Date & Time</span>
+                                        <span className="font-bold">28th August, 2024 at 7:30 PM (IST)</span>
+                                    </div>
+                                    <div className="flex justify-between items-center">
+                                        <span className="text-muted-foreground">Booking ID</span>
+                                        <span>#PC12345</span>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                             <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                                <Button className="w-full sm:w-auto"><PlayCircle className="mr-2"/>Join Session</Button>
+                                <Button variant="outline" className="w-full sm:w-auto"><CalendarPlus className="mr-2"/>Add to Calendar</Button>
+                                <Button variant="outline" className="w-full sm:w-auto"><Share2 className="mr-2"/>Share</Button>
+                            </div>
+                            <Separator />
+                             <div>
+                                <h3 className="font-headline text-lg mb-2">Next Steps</h3>
+                                <ul className="text-sm text-muted-foreground list-disc list-inside text-left max-w-md mx-auto">
+                                    <li>Ensure you have a stable internet connection.</li>
+                                    <li>Find a quiet, well-lit space for your session.</li>
+                                    <li>Have any necessary pooja items or questions ready.</li>
+                                </ul>
+                            </div>
+                        </CardContent>
+                    </Card>
+                </div>
+            )
       default:
         return <Card><CardHeader><CardTitle>Coming Soon</CardTitle></CardHeader><CardContent><p>This step is under construction.</p></CardContent></Card>;
     }
@@ -257,6 +314,8 @@ export default function OnlineGuidanceBookingPage() {
   const handleNext = () => {
     if(currentStep < steps.length) {
         setCurrentStep(currentStep + 1);
+    } else {
+        router.push('/');
     }
   }
 
@@ -321,17 +380,14 @@ export default function OnlineGuidanceBookingPage() {
 
             {/* Navigation */}
             <div className="flex justify-between">
-                {currentStep > 1 ? (
+                {currentStep > 1 && currentStep < steps.length ? (
                     <Button variant="outline" onClick={handleBack}>Back</Button>
                 ) : <div />}
                 
-                {currentStep < steps.length ? (
-                    <Button onClick={handleNext} disabled={isContinueDisabled()}>
-                        {currentStep === 4 ? 'Confirm & Pay' : 'Continue'}
-                    </Button>
-                ) : (
-                    <Button>Finish Booking</Button>
-                )}
+                <Button onClick={handleNext} disabled={isContinueDisabled()}>
+                    {currentStep === steps.length ? 'Finish' :
+                     currentStep === 4 ? 'Confirm & Pay' : 'Continue'}
+                </Button>
             </div>
         </div>
       </main>
