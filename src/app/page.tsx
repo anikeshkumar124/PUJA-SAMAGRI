@@ -24,8 +24,9 @@ import { Badge } from '@/components/ui/badge';
 import MainNav from '@/components/main-nav';
 import { Icons } from "@/components/icons";
 import { Button } from '@/components/ui/button';
-import { mantras, CATEGORIES } from '@/lib/data';
+import { mantras, CATEGORIES, reels } from '@/lib/data';
 import AIPoojaAssistant from '@/components/ai-pooja-assistant';
+import ReelPreviewCard from '@/components/reel-preview-card';
 
 export type NavID = 'home' | 'book-pooja' | 'reels' | 'shop' | 'profile';
 
@@ -173,6 +174,24 @@ export default function PujaConnectApp() {
                 </CardContent>
               </Card>
             </div>
+          </div>
+          
+          {/* Trending Reels Section */}
+          <div className="space-y-4">
+            <h2 className="text-2xl font-headline font-bold">Trending Reels</h2>
+            <Carousel className="w-full" opts={{ align: "start" }}>
+              <CarouselContent className="-ml-2">
+                {reels.map((reel) => (
+                  <CarouselItem key={reel.reelId} className="pl-2 basis-1/2 md:basis-1/3">
+                    <Link href="/reels">
+                        <ReelPreviewCard reel={reel} />
+                    </Link>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious className="left-2" />
+              <CarouselNext className="right-2" />
+            </Carousel>
           </div>
 
           {/* Category Grid */}
