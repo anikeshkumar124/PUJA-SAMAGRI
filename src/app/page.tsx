@@ -24,6 +24,7 @@ import MainNav from '@/components/main-nav';
 import { Icons } from "@/components/icons";
 import { Button } from '@/components/ui/button';
 import { mantras, CATEGORIES } from '@/lib/data';
+import AIPoojaAssistant from '@/components/ai-pooja-assistant';
 
 export type NavID = 'home' | 'book-pooja' | 'donate' | 'shop' | 'profile';
 
@@ -137,6 +138,9 @@ export default function PujaConnectApp() {
             <CarouselPrevious className="left-2" />
             <CarouselNext className="right-2" />
           </Carousel>
+
+          {/* AI Pooja Assistant Section */}
+          <AIPoojaAssistant />
           
            {/* Daily Spiritual Snippet */}
           <div className="space-y-4">
