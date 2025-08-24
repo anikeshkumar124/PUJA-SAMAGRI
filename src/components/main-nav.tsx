@@ -20,6 +20,7 @@ export default function MainNav({ items }: MainNavProps) {
         {items.map((item) => {
           const isActive = item.href ? pathname === item.href : false;
           const Comp = item.href ? Link : 'button';
+          const compProps = item.href ? { href: item.href } : {};
           
           return (
             <Button
@@ -32,7 +33,7 @@ export default function MainNav({ items }: MainNavProps) {
               aria-label={item.label}
               asChild
             >
-              <Comp href={item.href || ''}>
+              <Comp {...compProps}>
                 <item.icon className="h-6 w-6" />
                 <span className="text-xs font-medium">{item.label}</span>
               </Comp>
