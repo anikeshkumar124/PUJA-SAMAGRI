@@ -139,12 +139,12 @@ export default function DonatePage() {
                             ₹{amount}
                         </Label>
                     ))}
-                </RadioGroup>
-                <div className="mt-4">
-                     <Label htmlFor="custom-amount" className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-3 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer">
+                    <Label htmlFor="custom-amount" className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-3 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer">
                         <RadioGroupItem value="custom" id="custom-amount" className="peer sr-only" />
                         Custom Amount
                     </Label>
+                </RadioGroup>
+                <div className="mt-4">
                     {donationAmount === 'custom' && (
                         <Input 
                             type="number" 
