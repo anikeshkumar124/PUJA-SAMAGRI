@@ -1,5 +1,5 @@
 
-import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad } from './types';
+import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer } from './types';
 import { 
   Sparkles, 
   ShoppingBasket, 
@@ -189,6 +189,45 @@ export const goshalas: Goshala[] = [
         imageUrl: 'https://placehold.co/600x400.png',
         cows: 300,
     },
+];
+
+export const astrologers: Astrologer[] = [
+  {
+    id: 'astro_204',
+    name: 'Acharya Meera',
+    langs: ['Hindi', 'English', 'Marathi'],
+    expertise: ['Vedic', 'KP', 'Matchmaking'],
+    experience: 12,
+    pricePerMin: 35,
+    rating: 4.8,
+    reviews: 1240,
+    online: true,
+    imageUrl: 'https://placehold.co/400x400.png',
+  },
+  {
+    id: 'astro_205',
+    name: 'Pandit Rajesh',
+    langs: ['Hindi', 'Sanskrit'],
+    expertise: ['Parashari', 'Vastu'],
+    experience: 20,
+    pricePerMin: 45,
+    rating: 4.9,
+    reviews: 2100,
+    online: true,
+    imageUrl: 'https://placehold.co/400x400.png',
+  },
+  {
+    id: 'astro_206',
+    name: 'Vidushi Priya',
+    langs: ['English', 'Tamil'],
+    expertise: ['Nadi', 'Career'],
+    experience: 8,
+    pricePerMin: 30,
+    rating: 4.7,
+    reviews: 850,
+    online: false,
+    imageUrl: 'https://placehold.co/400x400.png',
+  },
 ];
 
 

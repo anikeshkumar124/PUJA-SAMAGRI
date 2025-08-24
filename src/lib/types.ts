@@ -50,6 +50,20 @@ export interface Goshala {
   cows: number;
 }
 
+export interface Astrologer {
+  id: string;
+  name: string;
+  langs: string[];
+  expertise: string[];
+  experience: number;
+  pricePerMin: number;
+  rating: number;
+  reviews: number;
+  online: boolean;
+  imageUrl: string;
+}
+
+
 export type FavoriteItemType = 'poojas' | 'mantras' | 'festivals' | 'temples';
 
 export interface Favorites {
