@@ -82,8 +82,8 @@ export default function VastuPage() {
             </div>
 
             <div className="text-center pt-4">
-                <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                    Book a Consultation
+                <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90" asChild>
+                    <Link href="/vastu/booking">Book a Consultation</Link>
                 </Button>
             </div>
         </div>

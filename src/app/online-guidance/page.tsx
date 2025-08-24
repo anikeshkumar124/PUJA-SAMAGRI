@@ -82,8 +82,8 @@ export default function OnlineGuidancePage() {
             </div>
 
             <div className="text-center pt-4">
-                <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                    Find a Guide & Book a Session
+                <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90" asChild>
+                    <Link href="/online-guidance/booking">Find a Guide & Book a Session</Link>
                 </Button>
             </div>
         </div>
