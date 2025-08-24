@@ -16,6 +16,13 @@ const customLinks: Record<string, Record<string, string>> = {
     vastu: '/vastu',
     guidance: '/online-guidance',
   },
+  donations: {
+    temple: '/donate',
+    annadanam: '/annadanam',
+    'gau-seva': '/gau-seva',
+    hundi: '/hundi',
+    prasad: '/prasad-delivery',
+  }
 };
 
 
