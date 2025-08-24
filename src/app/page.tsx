@@ -32,11 +32,12 @@ export interface NavItem {
   id: NavID;
   label: string;
   icon: ComponentType<{ className?: string }>;
+  href?: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'home', label: 'Home', icon: Home },
-  { id: 'book-pooja', label: 'Book Pooja', icon: Sparkles },
+  { id: 'home', label: 'Home', icon: Home, href: '/' },
+  { id: 'book-pooja', label: 'Book Pooja', icon: Sparkles, href: '/book-puja' },
   { id: 'donate', label: 'Donate', icon: HeartHandshake },
   { id: 'shop', label: 'Shop', icon: ShoppingBag },
   { id: 'profile', label: 'Profile', icon: User },
@@ -56,6 +57,11 @@ export default function PujaConnectApp() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const router = useRouter();
+
+  useEffect(() => {
+    // This effect can be removed if activeNav is no longer used to switch tabs on this page
+  }, [activeNav]);
+
 
   useEffect(() => {
     if (typeof Audio !== 'undefined') {
@@ -193,7 +199,7 @@ export default function PujaConnectApp() {
         </div>
       </main>
 
-      <MainNav items={NAV_ITEMS} activeItem={activeNav} setActiveItem={setActiveNav} />
+      <MainNav items={NAV_ITEMS} />
     </div>
   );
 }
