@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { notFound, useParams } from 'next/navigation';
 import { ArrowLeft, Calendar as CalendarIcon, CheckCircle, Flame, Home, Video, Shield, Building, Info, Package, Sparkles } from 'lucide-react';
 import { format } from "date-fns";
@@ -50,9 +50,14 @@ export default function BookingPage() {
   const allRituals = Object.values(SUB_SUB_CATEGORIES.rituals || {}).flat();
   const pooja = allRituals.find((p) => p.id === id);
 
-  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [date, setDate] = useState<Date | undefined>();
   const [location, setLocation] = useState<'home' | 'online' | 'temple'>('home');
   const [isBooked, setIsBooked] = useState(false);
+
+  useEffect(() => {
+    // Set the initial date only on the client-side to avoid hydration mismatch
+    setDate(new Date());
+  }, []);
 
   if (!pooja) {
     notFound();
@@ -237,4 +242,3 @@ export default function BookingPage() {
     </div>
   );
 }
-
