@@ -3,7 +3,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Check, User, Clock, Calendar as CalendarIcon, CreditCard, Sparkles, HelpCircle, PlayCircle, PartyPopper, BookOpen, MessagesSquare, Star, Search } from 'lucide-react';
+import { ArrowLeft, Check, User, Clock, Calendar as CalendarIcon, CreditCard, Sparkles, HelpCircle, PlayCircle, PartyPopper, BookOpen, MessagesSquare, Star, Search, Wallet, Landmark } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -17,6 +17,9 @@ import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Separator } from '@/components/ui/separator';
 
 const steps = [
   { id: 'type', title: 'Type', icon: Sparkles },
@@ -80,10 +83,17 @@ export default function OnlineGuidanceBookingPage() {
   const [currentStep, setCurrentStep] = useState(1);
   const [selectedType, setSelectedType] = useState('');
   const [description, setDescription] = useState('');
-  const [selectedGuide, setSelectedGuide] = useState<string | null>(null);
+  const [selectedGuideId, setSelectedGuideId] = useState<string | null>(null);
+  const [termsAccepted, setTermsAccepted] = useState(false);
+
+  const selectedGuide = guides.find(g => g.guideId === selectedGuideId);
+  const selectedService = guidanceServices.find(s => s.id === selectedType);
 
   const isStep1Valid = selectedType && description.length >= 10;
-  const isStep2Valid = selectedGuide !== null;
+  const isStep2Valid = selectedGuideId !== null;
+  // Placeholder, will be updated in next steps
+  const isStep3Valid = true; 
+  const isStep4Valid = termsAccepted;
 
   const renderStepContent = () => {
     switch (currentStep) {
@@ -96,7 +106,7 @@ export default function OnlineGuidanceBookingPage() {
             </CardHeader>
             <CardContent className="space-y-6">
                 <RadioGroup value={selectedType} onValueChange={setSelectedType}>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
                     {guidanceServices.map((service) => (
                          <Label
                             key={service.id}
@@ -156,14 +166,89 @@ export default function OnlineGuidanceBookingPage() {
                             <GuideCard 
                                 key={guide.guideId} 
                                 guide={guide} 
-                                onSelect={setSelectedGuide} 
-                                isSelected={selectedGuide === guide.guideId}
+                                onSelect={setSelectedGuideId} 
+                                isSelected={selectedGuideId === guide.guideId}
                             />
                         ))}
                     </div>
                 </CardContent>
             </Card>
-        )
+        );
+        case 4:
+            if (!selectedGuide || !selectedService) {
+                // Should not happen if steps are followed, but a good fallback
+                return <Card><CardHeader><CardTitle>Error</CardTitle></CardHeader><CardContent><p>Please go back and select a service and a guide.</p></CardContent></Card>;
+            }
+            const baseFee = selectedGuide.fees["30"]; // Example: assuming 30 min session for now
+            const platformFee = 30;
+            const gst = Math.round(baseFee * 0.18);
+            const total = baseFee + platformFee + gst;
+
+            return (
+                <div className="space-y-6">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline">Step 4: Confirm & Pay</CardTitle>
+                            <CardDescription>Review your booking details and proceed to payment.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Card>
+                                <CardHeader className="flex-row items-center gap-4">
+                                    <Image src={selectedGuide.imageUrl} alt={selectedGuide.name} width={60} height={60} className="rounded-full" data-ai-hint="portrait priest"/>
+                                    <div>
+                                        <CardTitle className="font-headline text-lg">{selectedGuide.name}</CardTitle>
+                                        <CardDescription>{selectedService.title} - 30 mins</CardDescription>
+                                    </div>
+                                </CardHeader>
+                                <CardContent className="space-y-2 text-sm">
+                                    <Separator />
+                                    <div className="flex justify-between pt-2"><span>Base Fee</span><span>₹{baseFee}</span></div>
+                                    <div className="flex justify-between text-muted-foreground"><span>Platform Fee</span><span>₹{platformFee}</span></div>
+                                    <div className="flex justify-between text-muted-foreground"><span>GST (18%)</span><span>₹{gst}</span></div>
+                                    <Separator />
+                                    <div className="flex justify-between font-bold text-base pt-1"><span>Total Amount</span><span>₹{total}</span></div>
+                                </CardContent>
+                            </Card>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline">Select Payment Method</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                             <Accordion type="single" collapsible className="w-full">
+                                <AccordionItem value="upi">
+                                    <AccordionTrigger className="font-semibold"><Wallet className="mr-2"/> UPI</AccordionTrigger>
+                                    <AccordionContent className="text-center text-muted-foreground py-4">
+                                        UPI payment options (GPay, PhonePe, etc.) will be shown here.
+                                    </AccordionContent>
+                                </AccordionItem>
+                                <AccordionItem value="cards">
+                                    <AccordionTrigger className="font-semibold"><CreditCard className="mr-2"/> Credit/Debit Card</AccordionTrigger>
+                                    <AccordionContent className="text-center text-muted-foreground py-4">
+                                        Card payment form will be shown here.
+                                    </AccordionContent>
+                                </AccordionItem>
+                                 <AccordionItem value="netbanking">
+                                    <AccordionTrigger className="font-semibold"><Landmark className="mr-2"/> Net Banking</AccordionTrigger>
+                                    <AccordionContent className="text-center text-muted-foreground py-4">
+                                        Net banking options will be shown here.
+                                    </AccordionContent>
+                                </AccordionItem>
+                            </Accordion>
+                             <div className="flex items-center space-x-2 mt-6">
+                                <Checkbox id="terms" checked={termsAccepted} onCheckedChange={(checked) => setTermsAccepted(!!checked)} />
+                                <label
+                                    htmlFor="terms"
+                                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                                >
+                                    I agree to the terms and refund policy.
+                                </label>
+                            </div>
+                        </CardContent>
+                    </Card>
+                </div>
+            );
       default:
         return <Card><CardHeader><CardTitle>Coming Soon</CardTitle></CardHeader><CardContent><p>This step is under construction.</p></CardContent></Card>;
     }
@@ -184,6 +269,8 @@ export default function OnlineGuidanceBookingPage() {
   const isContinueDisabled = () => {
     if (currentStep === 1 && !isStep1Valid) return true;
     if (currentStep === 2 && !isStep2Valid) return true;
+    if (currentStep === 3 && !isStep3Valid) return true;
+    if (currentStep === 4 && !isStep4Valid) return true;
     return false;
   }
 
@@ -240,10 +327,10 @@ export default function OnlineGuidanceBookingPage() {
                 
                 {currentStep < steps.length ? (
                     <Button onClick={handleNext} disabled={isContinueDisabled()}>
-                        Continue
+                        {currentStep === 4 ? 'Confirm & Pay' : 'Continue'}
                     </Button>
                 ) : (
-                    <Button>Proceed to Payment</Button>
+                    <Button>Finish Booking</Button>
                 )}
             </div>
         </div>
