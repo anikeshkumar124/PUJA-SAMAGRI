@@ -59,4 +59,7 @@ export interface SubSubCategory {
   price?: string;
   imageUrl?: string;
   imageHint?: string;
+  rating?: number;
+  reviews?: number;
+  tags?: string[];
 }

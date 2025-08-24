@@ -263,10 +263,10 @@ export const SUB_SUB_CATEGORIES: Record<string, Record<string, SubSubCategory[]>
   },
   samagri: {
     kits: [
-      { id: 'diwali-kit', title: 'Diwali Pooja Kit', icon: Package, description: 'Complete kit for Laxmi Pooja.', price: '₹1299', imageUrl: 'https://placehold.co/400x400.png', imageHint: 'diwali kit' },
-      { id: 'navratri-kit', title: 'Navratri Pooja Kit', icon: Package, description: 'All essentials for 9 days of Navratri.', price: '₹1999', imageUrl: 'https://placehold.co/400x400.png', imageHint: 'navratri items' },
-      { id: 'satyanarayan-kit', title: 'Satyanarayan Pooja Kit', icon: Package, description: 'Kit for Satyanarayan Katha.', price: '₹999', imageUrl: 'https://placehold.co/400x400.png', imageHint: 'pooja items' },
-      { id: 'ganesh-kit', title: 'Ganesh Chaturthi Kit', icon: Package, description: 'Everything for Ganesh Pooja.', price: '₹1199', imageUrl: 'https://placehold.co/400x400.png', imageHint: 'ganesh chaturthi' },
+      { id: 'diwali-kit', title: 'Diwali Pooja Kit', icon: Package, description: 'Complete kit for Laxmi Pooja.', price: '₹1299', imageUrl: 'https://placehold.co/400x400.png', imageHint: 'diwali kit', rating: 4.8, reviews: 1500, tags: ['BESTSELLER', 'FESTIVAL'] },
+      { id: 'navratri-kit', title: 'Navratri Pooja Kit', icon: Package, description: 'All essentials for 9 days of Navratri.', price: '₹1999', imageUrl: 'https://placehold.co/400x400.png', imageHint: 'navratri items', rating: 4.9, reviews: 1200, tags: ['BESTSELLER'] },
+      { id: 'satyanarayan-kit', title: 'Satyanarayan Pooja Kit', icon: Package, description: 'Kit for Satyanarayan Katha.', price: '₹999', imageUrl: 'https://placehold.co/400x400.png', imageHint: 'pooja items', rating: 4.6, reviews: 980, tags: [] },
+      { id: 'ganesh-kit', title: 'Ganesh Chaturthi Kit', icon: Package, description: 'Everything for Ganesh Pooja.', price: '₹1199', imageUrl: 'https://placehold.co/400x400.png', imageHint: 'ganesh chaturthi', rating: 4.7, reviews: 1100, tags: ['ECO-FRIENDLY'] },
     ],
     items: [
       { id: 'diya', title: 'Diya (Clay/Brass)', icon: Flame, description: 'Set of 12 clay diyas.', price: '₹199', imageUrl: 'https://placehold.co/400x400.png', imageHint: 'clay diya' },
