@@ -9,14 +9,8 @@ import {
   Search, 
   Sparkles, 
   ShoppingBag, 
-  Users, 
-  BookOpen, 
-  CalendarDays, 
-  HeartHandshake, 
-  Gem,
   User,
-  ShoppingBasket,
-  BookUser,
+  HeartHandshake, 
   Play,
   Pause,
 } from 'lucide-react';
@@ -86,7 +80,7 @@ export default function PujaConnectApp() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-background">
+    <div className="flex flex-col min-h-screen bg-gradient-to-b from-primary/10 via-background to-background">
       <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur-sm">
         <div className="container flex h-16 items-center space-x-4">
           <Icons.logo className="h-8 w-8 text-primary" />
@@ -97,13 +91,13 @@ export default function PujaConnectApp() {
       </header>
 
       <main className="flex-1 pb-24">
-        <div className="container py-6 space-y-6">
+        <div className="container py-6 space-y-8">
           {/* Search Bar */}
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             <Input
               placeholder="Search Pooja, Pandit, Temple, Samagri..."
-              className="pl-10"
+              className="pl-10 bg-white/80"
             />
           </div>
 
@@ -112,7 +106,7 @@ export default function PujaConnectApp() {
             <CarouselContent>
               {festivalBanners.map((banner) => (
                 <CarouselItem key={banner.id}>
-                  <div className="relative aspect-video w-full overflow-hidden rounded-lg">
+                  <div className="relative aspect-video w-full overflow-hidden rounded-lg shadow-md">
                     <Image
                       src={banner.imageUrl}
                       alt={banner.title}
@@ -132,48 +126,53 @@ export default function PujaConnectApp() {
             <CarouselNext className="right-2" />
           </Carousel>
           
-          {/* Category Grid */}
-          <div className="grid grid-cols-3 gap-4 md:grid-cols-4 lg:grid-cols-5">
-            {CATEGORIES.map((category) => (
-              <Link href={`/category/${category.id}`} key={category.id}>
-                <Card className="text-center hover:shadow-lg transition-shadow cursor-pointer h-full">
-                  <CardContent className="p-4 flex flex-col items-center justify-center gap-2 aspect-square">
-                    <category.icon className="h-8 w-8 text-primary" />
-                    <span className="text-xs font-medium text-center">{category.title}</span>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
-
-          {/* Daily Spiritual Snippet */}
+           {/* Daily Spiritual Snippet */}
           <div className="space-y-4">
             <h2 className="text-2xl font-headline font-bold">Today's Spiritual Snippet</h2>
-            <Card>
-              <CardHeader>
-                <CardTitle className="font-headline text-lg">Today's Panchang</CardTitle>
-                <CardDescription>Shukla Paksha, Ekadashi</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Badge>Auspicious Day</Badge>
-              </CardContent>
-            </Card>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="font-headline text-lg">Today's Panchang</CardTitle>
+                  <CardDescription>Shukla Paksha, Ekadashi</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Badge variant="outline" className="border-accent text-accent">Auspicious Day</Badge>
+                </CardContent>
+              </Card>
 
-            <Card>
-              <CardHeader>
-                <CardTitle className="font-headline text-lg">Mantra of the Day</CardTitle>
-                <CardDescription>{mantraOfTheDay.name}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-center justify-between">
-                  <p className="italic text-primary">{mantraOfTheDay.mantra}</p>
-                  <Button variant="outline" size="icon" onClick={toggleMantra}>
-                    {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                    <span className="sr-only">{isPlaying ? 'Pause Mantra' : 'Play Mantra'}</span>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
+              <Card>
+                <CardHeader>
+                  <CardTitle className="font-headline text-lg">Mantra of the Day</CardTitle>
+                  <CardDescription>{mantraOfTheDay.name}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex items-center justify-between">
+                    <p className="italic text-primary">{mantraOfTheDay.mantra}</p>
+                    <Button variant="outline" size="icon" onClick={toggleMantra}>
+                      {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                      <span className="sr-only">{isPlaying ? 'Pause Mantra' : 'Play Mantra'}</span>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+
+          {/* Category Grid */}
+          <div>
+             <h2 className="text-2xl font-headline font-bold mb-4">Explore our Services</h2>
+            <div className="grid grid-cols-3 gap-4 md:grid-cols-4 lg:grid-cols-5">
+              {CATEGORIES.map((category) => (
+                <Link href={`/category/${category.id}`} key={category.id} className="group">
+                  <Card className="text-center hover:shadow-lg transition-shadow duration-300 cursor-pointer h-full bg-white/80 backdrop-blur-sm">
+                    <CardContent className="p-4 flex flex-col items-center justify-center gap-2 aspect-square">
+                      <category.icon className="h-8 w-8 text-primary transition-transform duration-300 group-hover:scale-110" />
+                      <span className="text-xs font-medium text-center">{category.title}</span>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </main>
