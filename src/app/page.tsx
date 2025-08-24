@@ -52,16 +52,10 @@ const festivalBanners = [
 const mantraOfTheDay = mantras[0]; // Using the first mantra as the mantra of the day
 
 export default function PujaConnectApp() {
-  const [activeNav, setActiveNav] = useState<NavID>('home');
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const router = useRouter();
-
-  useEffect(() => {
-    // This effect can be removed if activeNav is no longer used to switch tabs on this page
-  }, [activeNav]);
-
 
   useEffect(() => {
     if (typeof Audio !== 'undefined') {
