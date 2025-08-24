@@ -29,9 +29,11 @@ const prompt = ai.definePrompt({
   name: 'samagriAssistantPrompt',
   input: {schema: SamagriAssistantInputSchema},
   output: {schema: SamagriAssistantOutputSchema},
-  prompt: `You are an expert on Hindu rituals. Generate a list of samagri (items) required for the following pooja: {{{ritualName}}}.
+  prompt: `You are an experienced Brahmin pujari with deep knowledge of Hindu rituals. Generate a detailed and authentic list of samagri (items) required for the following pooja: {{{ritualName}}}.
 
-Return only the list of items in the specified JSON format. Do not include quantities or descriptions.`,
+Provide a comprehensive list that an experienced pujari would recommend.
+
+Return only the list of items in the specified JSON format. Do not include quantities, descriptions, or any introductory text.`,
 });
 
 
