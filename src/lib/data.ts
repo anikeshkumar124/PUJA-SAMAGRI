@@ -1,5 +1,5 @@
 
-import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala } from './types';
+import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad } from './types';
 import { 
   Sparkles, 
   ShoppingBasket, 
@@ -158,6 +158,19 @@ export const temples: Temple[] = [
     imageUrl: 'https://images.unsplash.com/photo-1594102604722-13a890d635b2?q=80&w=600',
   },
 ];
+
+export const prasadItemsByTemple: Record<string, Prasad[]> = {
+    'temple-1': [ // Kashi Vishwanath
+        { id: 'prasad-kv-1', templeId: 'temple-1', name: 'Dry Fruit Prasad', description: 'A mix of premium dry fruits offered to Lord Shiva.', price: 350, shelfLife: '30 days', imageUrl: 'https://placehold.co/400x400.png' },
+        { id: 'prasad-kv-2', templeId: 'temple-1', name: 'Peda Box', description: 'Sweet milk pedas, a favorite offering.', price: 250, shelfLife: '7 days', imageUrl: 'https://placehold.co/400x400.png' },
+    ],
+    'temple-3': [ // Tirupati
+        { id: 'prasad-tb-1', templeId: 'temple-3', name: 'Tirupati Laddu', description: 'The world-famous Srivari Laddu, made with pure ghee.', price: 200, shelfLife: '15 days', imageUrl: 'https://placehold.co/400x400.png' },
+        { id: 'prasad-tb-2', templeId: 'temple-3', name: 'Panchamrit Bottle', description: 'A sacred concoction of five pure ingredients.', price: 150, shelfLife: '5 days', imageUrl: 'https://placehold.co/400x400.png' },
+        { id: 'prasad-tb-3', templeId: 'temple-3', name: 'Murukku (Janthikalu)', description: 'A savory and crispy snack offered as prasad.', price: 120, shelfLife: '20 days', imageUrl: 'https://placehold.co/400x400.png' },
+    ]
+};
+
 
 export const goshalas: Goshala[] = [
     {

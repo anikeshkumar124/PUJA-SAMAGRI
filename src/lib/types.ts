@@ -31,6 +31,16 @@ export interface Temple {
   imageUrl: string;
 }
 
+export interface Prasad {
+    id: string;
+    templeId: string;
+    name: string;
+    description: string;
+    price: number;
+    shelfLife: string;
+    imageUrl: string;
+}
+
 export interface Goshala {
   id: string;
   name: string;
