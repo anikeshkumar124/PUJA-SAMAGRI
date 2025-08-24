@@ -1,5 +1,6 @@
 
-import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide } from './types';
+
+import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation } from './types';
 import { 
   Sparkles, 
   ShoppingBasket, 
@@ -272,6 +273,56 @@ export const guides: Guide[] = [
       imageUrl: 'https://placehold.co/400x400.png',
     },
 ];
+
+export const consultations: Consultation[] = [
+  {
+    bookingId: "bk_78901",
+    guide: {
+        id: "priest_102",
+        name: "Acharya Rajesh Sharma",
+        tradition: "Shaiva",
+        imageUrl: "https://placehold.co/400x400.png",
+    },
+    type: "Pooja Walkthrough",
+    dateTime: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(), // 3 days from now
+    duration: 30,
+    status: 'upcoming',
+    meetingLink: "https://app.domain/meet/bk_78901",
+    payment: { amount: 399, status: 'paid' },
+  },
+  {
+    bookingId: "bk_67890",
+    guide: {
+        id: "priest_104",
+        name: "Vidushi Meena Iyer",
+        tradition: "Shakta",
+        imageUrl: "https://placehold.co/400x400.png",
+    },
+    type: "Vidhi Doubts",
+    dateTime: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(), // 5 days ago
+    duration: 15,
+    status: 'completed',
+    meetingLink: "https://app.domain/meet/bk_67890",
+    payment: { amount: 180, status: 'paid' },
+    deliverables: { pdf: "vidhi_notes_67890.pdf", recording: "link.mp4" }
+  },
+  {
+    bookingId: "bk_56789",
+    guide: {
+        id: "priest_103",
+        name: "Pandit Suresh Joshi",
+        tradition: "Vaishnava",
+        imageUrl: "https://placehold.co/400x400.png",
+    },
+    type: "Festival Prep",
+    dateTime: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(), // 10 days ago
+    duration: 60,
+    status: 'cancelled',
+    meetingLink: "https://app.domain/meet/bk_56789",
+    payment: { amount: 899, status: 'paid' },
+  }
+];
+
 
 export const guidanceServices = [
     {

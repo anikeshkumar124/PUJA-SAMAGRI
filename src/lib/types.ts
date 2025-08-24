@@ -77,6 +77,29 @@ export interface Guide {
   imageUrl: string;
 }
 
+export interface Consultation {
+  bookingId: string;
+  guide: {
+    id: string;
+    name: string;
+    tradition: string;
+    imageUrl: string;
+  };
+  type: string;
+  dateTime: string;
+  duration: number;
+  status: 'upcoming' | 'completed' | 'cancelled';
+  meetingLink: string;
+  payment: {
+    amount: number;
+    status: 'paid';
+  };
+  deliverables?: {
+    pdf?: string;
+    recording?: string;
+  };
+}
+
 
 export type FavoriteItemType = 'poojas' | 'mantras' | 'festivals' | 'temples';
 
