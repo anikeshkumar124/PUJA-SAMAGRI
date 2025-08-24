@@ -1,19 +1,18 @@
 
+"use client";
+
 import { CATEGORIES, SUB_CATEGORIES } from '@/lib/data';
 import { Card, CardContent } from '@/components/ui/card';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 
-interface CategoryPageProps {
-  params: {
-    slug: string;
-  };
-}
+export default function CategoryPage() {
+  const params = useParams();
+  const slug = params.slug as string;
 
-export default function CategoryPage({ params: { slug } }: CategoryPageProps) {
   const category = CATEGORIES.find((c) => c.id === slug);
   const subCategories = SUB_CATEGORIES[slug];
 

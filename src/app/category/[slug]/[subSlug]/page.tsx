@@ -14,14 +14,6 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import type { SubSubCategory } from '@/lib/types';
 
-
-interface SubCategoryPageProps {
-  params: {
-    slug: string;
-    subSlug: string;
-  };
-}
-
 const SamagriCard = ({ item }: { item: SubSubCategory }) => {
     const { toast } = useToast();
     const [quantity, setQuantity] = useState(1);
@@ -100,7 +92,11 @@ const SamagriCard = ({ item }: { item: SubSubCategory }) => {
 }
 
 
-export default function SubCategoryPage({ params: { slug, subSlug } }: SubCategoryPageProps) {
+export default function SubCategoryPage() {
+  const params = useParams();
+  const slug = params.slug as string;
+  const subSlug = params.subSlug as string;
+
   const subCategory = SUB_CATEGORIES[slug]?.find((sc) => sc.id === subSlug);
   const items = SUB_SUB_CATEGORIES[slug]?.[subSlug] ?? [];
 
