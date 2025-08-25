@@ -128,38 +128,6 @@ export default function PujaConnectApp() {
           {/* AI Pooja Assistant Section */}
           <AIPoojaAssistant />
           
-           {/* Daily Spiritual Snippet */}
-          <div className="space-y-4">
-            <h2 className="text-2xl font-headline font-bold">Today's Spiritual Snippet</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="font-headline text-lg">Today's Panchang</CardTitle>
-                  <CardDescription>Shukla Paksha, Ekadashi</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <Badge variant="outline" className="border-accent text-accent">Auspicious Day</Badge>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle className="font-headline text-lg">Mantra of the Day</CardTitle>
-                  <CardDescription>{mantraOfTheDay.name}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-center justify-between">
-                    <p className="italic text-primary">{mantraOfTheDay.mantra}</p>
-                    <Button variant="outline" size="icon" onClick={toggleMantra}>
-                      {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                      <span className="sr-only">{isPlaying ? 'Pause Mantra' : 'Play Mantra'}</span>
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-          
           {/* Trending Reels Section */}
           <div className="space-y-4">
             <h2 className="text-2xl font-headline font-bold">Trending Reels</h2>
