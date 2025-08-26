@@ -34,7 +34,6 @@ import { NAV_ITEMS } from '@/lib/nav';
 import AIPoojaAssistant from '@/components/ai-pooja-assistant';
 import Autoplay from "embla-carousel-autoplay"
 import BhaktAI from '@/components/bhakt-ai';
-import { useJaapCount } from '@/hooks/useJaapCount';
 
 const festivalBanners = [
   { id: 'banner-1', title: 'Sacred Temple Darshan', subtitle: 'Experience divine presence from the holiest temples.', imageUrl: 'https://picsum.photos/1080/600', hint: 'temple india', href: '/category/donations' },
@@ -60,7 +59,6 @@ export default function PujaConnectApp() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const router = useRouter();
-  const { inc: incJaap } = useJaapCount();
 
   // Audio player logic removed as we don't have a dynamic audio source yet
 
@@ -417,15 +415,6 @@ export default function PujaConnectApp() {
             </div>
           </div>
         </div>
-        <div className="fixed bottom-24 right-4 z-50">
-            <Button
-              onClick={() => incJaap(1)}
-              className="rounded-full shadow-lg px-4 py-2 h-auto bg-orange-500 text-white font-medium hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-400"
-              aria-label="Add one to Naam Jaap"
-            >
-              +1 Jaap
-            </Button>
-          </div>
       </main>
 
       <BhaktAI />
