@@ -96,7 +96,7 @@ export default function ReelsPage() {
   }, [loadMoreInView, isLoading, nextPageToken, fetchShorts]);
 
   return (
-    <div className="flex flex-col h-screen bg-black">
+    <div className="flex flex-col h-svh bg-black">
       <header className="absolute top-0 z-40 w-full bg-gradient-to-b from-black/50 to-transparent">
         <div className="container flex h-16 items-center space-x-4 text-white">
           <Button variant="ghost" size="icon" asChild className="hover:bg-white/10">
