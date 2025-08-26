@@ -22,7 +22,7 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
   const [isLoading, setIsLoading] = useState(true);
   const playerRef = useRef<any>(null);
 
-  const embedUrl = `https://www.youtube.com/embed/${short.id}?enablejsapi=1&autoplay=1&controls=0&rel=0&loop=1&playlist=${short.id}&playsinline=1&mute=1`;
+  const embedUrl = `https://www.youtube.com/embed/${short.id}?enablejsapi=1&autoplay=1&controls=0&rel=0&loop=1&playlist=${short.id}&playsinline=1&mute=${isMuted ? 1 : 0}`;
 
   const handleStateChange = useCallback((event: any) => {
     // Note: event.data states are numbers (1=playing, 2=paused, etc.)
@@ -35,11 +35,16 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
   const onPlayerReady = useCallback((event: any) => {
     playerRef.current = event.target;
     if (isActive) {
+      if (isMuted) {
+        playerRef.current.mute();
+      } else {
+        playerRef.current.unMute();
+      }
       playerRef.current.playVideo();
     } else {
       playerRef.current.pauseVideo();
     }
-  }, [isActive]);
+  }, [isActive, isMuted]);
 
   useEffect(() => {
     const loadPlayer = () => {
@@ -57,7 +62,7 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
     };
 
     const createPlayer = () => {
-        if (playerRef.current) {
+        if (playerRef.current && typeof playerRef.current.destroy === 'function') {
             playerRef.current.destroy();
         }
         const player = new window.YT.Player(`youtube-player-${short.id}`, {
@@ -98,29 +103,34 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
   };
   
   const handleSingleTap = () => {
+    if (!playerRef.current) return;
     if (isPlaying) {
-      playerRef.current?.pauseVideo();
+      playerRef.current.pauseVideo();
       displayControls('pause');
     } else {
-      playerRef.current?.playVideo();
+      playerRef.current.playVideo();
       displayControls('play');
     }
-    setIsPlaying(!isPlaying);
   };
 
   const handleDoubleTap = () => {
+    if (!playerRef.current) return;
     if (isMuted) {
-      playerRef.current?.unMute();
+      playerRef.current.unMute();
       displayControls('unmute');
     } else {
-      playerRef.current?.mute();
+      playerRef.current.mute();
       displayControls('mute');
     }
     setIsMuted(!isMuted);
   };
 
   let lastTap = 0;
-  const handleTap = () => {
+  const handleTap = (e: React.MouseEvent<HTMLDivElement>) => {
+    // Prevent event bubbling if clicking on the mute button
+    if ((e.target as HTMLElement).closest('button')) {
+        return;
+    }
     const now = new Date().getTime();
     const timeSinceLastTap = now - lastTap;
     if (timeSinceLastTap < 300 && timeSinceLastTap > 0) {
