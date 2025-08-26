@@ -1,5 +1,5 @@
 
-import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation } from './types';
+import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation, MatrimonyProfile } from './types';
 import { 
   Sparkles, 
   ShoppingBasket, 
@@ -356,6 +356,42 @@ export const guidanceServices = [
         description: "Seek guidance on any topic."
     }
 ];
+
+export const matrimonyProfiles: MatrimonyProfile[] = [
+    {
+        uid: 'mat_1',
+        profile: {
+            name: 'Aarohi', dob: '1996-05-04', gender: 'female', city: 'Pune', heightCm: 160,
+            education: 'MBA', profession: 'Analyst', diet: 'Vegetarian', templeGoing: true, yoga: true,
+            photos: ['https://placehold.co/400x600.png'], verified: { phone: true, id: true }
+        }
+    },
+    {
+        uid: 'mat_2',
+        profile: {
+            name: 'Rohan', dob: '1993-02-15', gender: 'male', city: 'Delhi', heightCm: 180,
+            education: 'M.Tech', profession: 'Software Engineer', diet: 'Vegetarian', templeGoing: true, yoga: false,
+            photos: ['https://placehold.co/400x600.png'], verified: { phone: true, id: false }
+        }
+    },
+    {
+        uid: 'mat_3',
+        profile: {
+            name: 'Priya', dob: '1998-11-20', gender: 'female', city: 'Bengaluru', heightCm: 165,
+            education: 'MBBS', profession: 'Doctor', diet: 'Vegetarian', templeGoing: true, yoga: true,
+            photos: ['https://placehold.co/400x600.png'], verified: { phone: true, id: true }
+        }
+    },
+    {
+        uid: 'mat_4',
+        profile: {
+            name: 'Siddharth', dob: '1995-07-30', gender: 'male', city: 'Mumbai', heightCm: 178,
+            education: 'CA', profession: 'Finance Manager', diet: 'Vegetarian', templeGoing: false, yoga: true,
+            photos: ['https://placehold.co/400x600.png'], verified: { phone: true, id: false }
+        }
+    },
+];
+
 
 export const CATEGORIES: Category[] = [
   { id: 'rituals', title: 'Pooja & Rituals', icon: Sparkles },
