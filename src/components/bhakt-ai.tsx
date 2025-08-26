@@ -72,7 +72,7 @@ export default function BhaktAI() {
         <>
             <Button
                 onClick={() => setIsOpen(true)}
-                className="fixed bottom-20 right-4 h-16 w-16 rounded-full bg-primary shadow-lg hover:bg-primary/90"
+                className="fixed bottom-20 right-4 h-16 w-16 rounded-full bg-primary shadow-lg hover:bg-primary/90 z-50"
                 aria-label="Open BhaktAI Assistant"
             >
                 <Bot className="h-8 w-8" />
