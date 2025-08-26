@@ -1,22 +1,18 @@
 
+"use client"
 import Link from 'next/link';
 import {
   Bell,
-  Home,
-  Users,
   Package,
   Heart,
-  Settings,
+  Users,
   Shield,
-  BarChart3,
-  List,
   PlusCircle,
-  MoreHorizontal,
-  Eye,
-  EyeOff,
   Edit,
   Trash2,
+  Eye,
 } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 import AdminSidebar from '@/components/admin/admin-sidebar';
 import StatCard from '@/components/admin/stat-card';
@@ -40,6 +36,15 @@ import { Badge } from '@/components/ui/badge';
 import { CATEGORIES } from '@/lib/data';
 
 export default function AdminPage() {
+    const { toast } = useToast();
+
+    const handleAction = (action: string, category: string) => {
+        toast({
+            title: `${action} Clicked`,
+            description: `You clicked ${action.toLowerCase()} for the "${category}" category.`,
+        });
+    };
+
   return (
     <div className="flex min-h-screen w-full bg-muted/40">
       <AdminSidebar />
@@ -55,30 +60,36 @@ export default function AdminPage() {
         <main className="grid flex-1 items-start gap-4 p-4 sm:px-6 sm:py-0 md:gap-8">
           {/* Quick Stats */}
           <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
-            <StatCard 
-              title="Total Bookings" 
-              value="1,250" 
-              icon={Package} 
-              change="+12.5%" 
-              changeType="increase"
-              description="since last month"
-            />
-             <StatCard 
-              title="Total Donations" 
-              value="₹85,340" 
-              icon={Heart} 
-              change="+20.1%" 
-              changeType="increase"
-              description="since last month"
-            />
-             <StatCard 
-              title="New Users" 
-              value="345" 
-              icon={Users} 
-              change="+5.2%" 
-              changeType="increase"
-              description="since last month"
-            />
+            <Link href="/admin/orders">
+              <StatCard 
+                title="Total Bookings" 
+                value="1,250" 
+                icon={Package} 
+                change="+12.5%" 
+                changeType="increase"
+                description="since last month"
+              />
+            </Link>
+             <Link href="/admin/donations">
+              <StatCard 
+                title="Total Donations" 
+                value="₹85,340" 
+                icon={Heart} 
+                change="+20.1%" 
+                changeType="increase"
+                description="since last month"
+              />
+            </Link>
+             <Link href="/admin/users">
+              <StatCard 
+                title="New Users" 
+                value="345" 
+                icon={Users} 
+                change="+5.2%" 
+                changeType="increase"
+                description="since last month"
+              />
+            </Link>
              <StatCard 
               title="Pending Approvals" 
               value="12" 
@@ -98,11 +109,9 @@ export default function AdminPage() {
                   Add, edit, or reorder service categories on the homepage.
                 </CardDescription>
               </div>
-              <Button asChild size="sm" className="ml-auto gap-1">
-                <Link href="#">
+              <Button onClick={() => handleAction('Add Category', '')} size="sm" className="ml-auto gap-1">
                   <PlusCircle className="h-4 w-4" />
                   Add Category
-                </Link>
               </Button>
             </CardHeader>
             <CardContent>
@@ -132,13 +141,13 @@ export default function AdminPage() {
                       <TableCell className="hidden md:table-cell">5</TableCell>
                       <TableCell>
                         <div className="flex gap-2 justify-end">
-                            <Button variant="outline" size="icon" aria-label="Edit">
+                            <Button variant="outline" size="icon" aria-label="Edit" onClick={() => handleAction('Edit', category.title)}>
                                 <Edit className="h-4 w-4" />
                             </Button>
-                             <Button variant="outline" size="icon" aria-label="Toggle Visibility">
+                             <Button variant="outline" size="icon" aria-label="Toggle Visibility" onClick={() => handleAction('Toggle Visibility', category.title)}>
                                 <Eye className="h-4 w-4" />
                             </Button>
-                             <Button variant="destructive" size="icon" aria-label="Delete">
+                             <Button variant="destructive" size="icon" aria-label="Delete" onClick={() => handleAction('Delete', category.title)}>
                                 <Trash2 className="h-4 w-4" />
                             </Button>
                         </div>
