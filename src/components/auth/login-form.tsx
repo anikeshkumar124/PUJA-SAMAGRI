@@ -16,7 +16,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Icons } from "@/components/icons";
 import { useToast } from "@/hooks/use-toast";
@@ -112,6 +112,11 @@ export default function LoginForm() {
                     </Button>
                 </div>
             </CardContent>
+            <CardFooter className="flex justify-center">
+                <Button variant="link" asChild>
+                    <Link href="/admin/login">Admin Login</Link>
+                </Button>
+            </CardFooter>
         </Card>
     )
 }
