@@ -24,10 +24,9 @@ import { Badge } from '@/components/ui/badge';
 import MainNav from '@/components/main-nav';
 import { Icons } from "@/components/icons";
 import { Button } from '@/components/ui/button';
-import { mantras, CATEGORIES, reels } from '@/lib/data';
+import { mantras, CATEGORIES } from '@/lib/data';
 import { NAV_ITEMS } from '@/lib/nav';
 import AIPoojaAssistant from '@/components/ai-pooja-assistant';
-import ReelPreviewCard from '@/components/reel-preview-card';
 
 const festivalBanners = [
   { id: 'banner-1', title: 'Ganesh Chaturthi Special Pooja Kits Available', imageUrl: 'https://placehold.co/600x400.png', hint: 'festival hindu' },
@@ -128,24 +127,6 @@ export default function PujaConnectApp() {
           {/* AI Pooja Assistant Section */}
           <AIPoojaAssistant />
           
-          {/* Trending Reels Section */}
-          <div className="space-y-4">
-            <h2 className="text-2xl font-headline font-bold">Trending Reels</h2>
-            <Carousel className="w-full" opts={{ align: "start" }}>
-              <CarouselContent className="-ml-2">
-                {reels.map((reel) => (
-                  <CarouselItem key={reel.reelId} className="pl-2 basis-1/2 md:basis-1/3">
-                    <Link href="/reels">
-                        <ReelPreviewCard reel={reel} />
-                    </Link>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious className="left-2" />
-              <CarouselNext className="right-2" />
-            </Carousel>
-          </div>
-
           {/* Category Grid */}
           <div>
              <h2 className="text-2xl font-headline font-bold mb-4">Explore our Services</h2>

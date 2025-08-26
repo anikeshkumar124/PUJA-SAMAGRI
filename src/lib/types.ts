@@ -100,22 +100,6 @@ export interface Consultation {
   };
 }
 
-export interface Reel {
-    reelId: string;
-    title: string;
-    videoUrl: string;
-    thumbnailUrl: string;
-    category: string;
-    likes: number;
-    comments: number;
-    shares: number;
-    cta?: {
-        label: string;
-        link: string;
-    }
-}
-
-
 export type FavoriteItemType = 'poojas' | 'mantras' | 'festivals' | 'temples';
 
 export interface Favorites {

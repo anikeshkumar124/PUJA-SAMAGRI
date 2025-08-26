@@ -21,7 +21,7 @@ export default function MainNav({ items }: MainNavProps) {
         "fixed bottom-0 left-0 right-0 z-50 border-t bg-background/95 backdrop-blur-sm",
         isReelsPage && "bg-black/80 border-t-white/20"
     )}>
-      <div className="container grid h-16 grid-cols-5 items-center justify-items-center gap-1 md:h-20">
+      <div className="container grid h-16 grid-cols-4 items-center justify-items-center gap-1 md:h-20">
         {items.map((item) => {
           const isActive = item.href ? pathname === item.href : false;
           const Comp = item.href ? Link : 'button';

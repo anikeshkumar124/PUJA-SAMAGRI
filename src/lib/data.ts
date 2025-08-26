@@ -1,6 +1,6 @@
 
 
-import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation, Reel } from './types';
+import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation } from './types';
 import { 
   Sparkles, 
   ShoppingBasket, 
@@ -484,38 +484,3 @@ export const SUB_SUB_CATEGORIES: Record<string, Record<string, SubSubCategory[]>
     ]
   }
 };
-
-export const reels: Reel[] = [
-  {
-    reelId: 'reel_123',
-    title: 'Morning Aarti at Kashi Vishwanath 🕉️',
-    videoUrl: 'https://example.com/reel1.mp4',
-    thumbnailUrl: 'https://placehold.co/360x640.png',
-    category: 'Temple Darshan',
-    likes: 1240,
-    comments: 56,
-    shares: 230,
-    cta: { label: 'Book Morning Aarti', link: '/booking/morning-aarti' }
-  },
-  {
-    reelId: 'reel_124',
-    title: 'How to make Panchamrit for Pooja',
-    videoUrl: 'https://example.com/reel2.mp4',
-    thumbnailUrl: 'https://placehold.co/360x640.png',
-    category: 'Pooja Vidhi',
-    likes: 850,
-    comments: 32,
-    shares: 150,
-    cta: { label: 'Order Samagri Kit', link: '/category/samagri/kits' }
-  },
-  {
-    reelId: 'reel_125',
-    title: 'Powerful Ganesh Mantra for Success',
-    videoUrl: 'https://example.com/reel3.mp4',
-    thumbnailUrl: 'https://placehold.co/360x640.png',
-    category: 'Mantra',
-    likes: 2500,
-    comments: 120,
-    shares: 450,
-  }
-];

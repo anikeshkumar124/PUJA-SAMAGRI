@@ -8,7 +8,7 @@ import {
   User,
 } from 'lucide-react';
 
-export type NavID = 'home' | 'book-pooja' | 'reels' | 'shop' | 'profile';
+export type NavID = 'home' | 'book-pooja' | 'shop' | 'profile';
 
 export interface NavItem {
   id: NavID;
@@ -20,7 +20,6 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home', icon: Home, href: '/' },
   { id: 'book-pooja', label: 'Book Pooja', icon: Sparkles, href: '/book-puja' },
-  { id: 'reels', label: 'Reels', icon: Video, href: '/reels' },
   { id: 'shop', label: 'Shop', icon: ShoppingBag },
   { id: 'profile', label: 'Profile', icon: User },
 ];
