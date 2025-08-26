@@ -142,7 +142,7 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
     const now = new Date().getTime();
     const timeSinceLastTap = now - lastTap;
     if (timeSinceLastTap < 300 && timeSinceLastTap > 0) {
-      // Double tap
+      toggleMute();
     } else {
       handleSingleTap();
     }
@@ -150,10 +150,10 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
   };
 
   return (
-    <div className="relative w-full h-full aspect-[9/16] max-h-full max-w-[56.25vh] bg-black rounded-lg shadow-lg overflow-hidden">
+    <div className="relative w-full h-full bg-black shadow-lg overflow-hidden">
       {isLoading && <Skeleton className="absolute inset-0" />}
       
-      {isActive && <div ref={playerContainerRef} className="w-full h-full absolute inset-0" />}
+      {isActive && <div ref={playerContainerRef} className="w-full h-full absolute inset-0 [&>iframe]:w-full [&>iframe]:h-full" />}
       
       {/* Interaction Layer */}
       <div 
