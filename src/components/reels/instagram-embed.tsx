@@ -38,11 +38,8 @@ const InstagramEmbed = ({ permalink }: InstagramEmbedProps) => {
 
                 setIsLoading(true);
                 try {
-                    // Note: This fetch needs to be proxied in production to avoid CORS issues
-                    // if the Instagram API doesn't support direct client-side requests.
-                    // For development, browser extensions can disable CORS.
-                    // A proper implementation would use a Next.js API route as a proxy.
-                    const response = await fetch(`https://graph.facebook.com/v18.0/instagram_oembed?url=${permalink}`);
+                    // Call the internal API route which acts as a proxy
+                    const response = await fetch(`/api/oembed?url=${encodeURIComponent(permalink)}`);
                     if (!response.ok) {
                         throw new Error('Failed to fetch oEmbed');
                     }
@@ -51,7 +48,7 @@ const InstagramEmbed = ({ permalink }: InstagramEmbedProps) => {
                     setHtml(data.html);
                 } catch (error) {
                     console.error("Error fetching Instagram oEmbed:", error);
-                    setHtml('<p class="text-center text-destructive-foreground">Could not load Reel.</p>');
+                    setHtml('<p class="text-center text-destructive-foreground p-4">Could not load Reel.</p>');
                 } finally {
                     setIsLoading(false);
                 }
@@ -63,24 +60,10 @@ const InstagramEmbed = ({ permalink }: InstagramEmbedProps) => {
 
      useEffect(() => {
         // After the HTML is set, find the script and execute it to initialize the embed
-        if (html) {
-            const container = document.getElementById(`embed-container-${permalink.split('/')[4]}`);
-            if (container) {
-                const script = container.querySelector('script');
-                if (script) {
-                    const newScript = document.createElement('script');
-                    newScript.src = script.src;
-                    newScript.async = true;
-                    newScript.onload = () => {
-                         if (window.instgrm) {
-                            window.instgrm.Embeds.process();
-                         }
-                    }
-                    document.body.appendChild(newScript);
-                }
-            }
+        if (html && typeof window.instgrm !== 'undefined') {
+            window.instgrm.Embeds.process();
         }
-    }, [html, permalink]);
+    }, [html]);
 
     return (
         <div ref={ref} className="w-full aspect-[9/16] bg-muted rounded-lg overflow-hidden relative">
@@ -94,12 +77,24 @@ const InstagramEmbed = ({ permalink }: InstagramEmbedProps) => {
             {html && (
                 <div
                     id={`embed-container-${permalink.split('/')[4]}`}
-                    className="w-full h-full [&>iframe]:!m-0 [&>iframe]:!min-w-full [&>iframe]:h-full"
+                    className="w-full h-full [&>blockquote]:!m-0 [&>blockquote]:h-full"
                     dangerouslySetInnerHTML={{ __html: html }}
                 />
             )}
         </div>
     );
 };
+
+// Add this to your global types or in a relevant d.ts file if you have one
+declare global {
+  interface Window {
+    instgrm?: {
+      Embeds: {
+        process: () => void;
+      };
+    };
+  }
+}
+
 
 export default InstagramEmbed;
