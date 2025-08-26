@@ -56,6 +56,7 @@ import {
   Box,
   Circle,
   PlayCircle,
+  Map,
 } from 'lucide-react';
 
 export const dailyPoojas: Pooja[] = [
@@ -362,6 +363,7 @@ export const CATEGORIES: Category[] = [
   { id: 'priests', title: 'Priests & Experts', icon: BookUser },
   { id: 'donations', title: 'Donations & Temple Services', icon: HeartHandshake },
   { id: 'matrimony', title: 'Matrimony', icon: HeartHandshake },
+  { id: 'travel', title: 'Travel & Darshan', icon: Map },
   { id: 'learning', title: 'Learning & Content', icon: BookOpen },
   { id: 'festivals', title: 'Festivals & Calendar', icon: CalendarDays },
   { id: 'community', title: 'Community & Social', icon: Users },
@@ -484,3 +486,5 @@ export const SUB_SUB_CATEGORIES: Record<string, Record<string, SubSubCategory[]>
     ]
   }
 };
+
+    
