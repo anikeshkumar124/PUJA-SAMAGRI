@@ -142,7 +142,7 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
     const now = new Date().getTime();
     const timeSinceLastTap = now - lastTap;
     if (timeSinceLastTap < 300 && timeSinceLastTap > 0) {
-      toggleMute();
+      // Double tap
     } else {
       handleSingleTap();
     }
