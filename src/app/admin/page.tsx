@@ -18,7 +18,7 @@ export default function AdminPage() {
           <div className="flex items-center space-x-2">
             <Shield className="h-8 w-8 text-primary" />
             <h1 className="text-2xl font-headline font-bold text-foreground">
-              Admin Panel
+              Admin Console
             </h1>
           </div>
         </div>
@@ -27,13 +27,13 @@ export default function AdminPage() {
         <div className="container py-6 max-w-4xl mx-auto">
           <Card className="text-center">
             <CardHeader>
-              <CardTitle className="text-3xl font-headline">Content Management System</CardTitle>
+              <CardTitle className="text-3xl font-headline">Super Admin Console</CardTitle>
               <CardDescription>
-                Manage all app content, users, and settings from here. This section is coming soon!
+                Manage all services, content, users, and settings from this unified dashboard.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="text-muted-foreground">The admin panel is under construction. Please check back later.</p>
+              <p className="text-muted-foreground">The admin console is under construction. Please check back later.</p>
                <Button className="mt-6" disabled>Coming Soon</Button>
             </CardContent>
           </Card>
