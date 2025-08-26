@@ -42,7 +42,7 @@ const InstagramEmbed = ({ permalink }: InstagramEmbedProps) => {
                     // if the Instagram API doesn't support direct client-side requests.
                     // For development, browser extensions can disable CORS.
                     // A proper implementation would use a Next.js API route as a proxy.
-                    const response = await fetch(`https://graph.facebook.com/v18.0/instagram_oembed?url=${permalink}&access_token=EAAGn0z340SkBO05e8V3QhQ37W7ZC9nZCk978cJZBeZBZAo20YyWc8ZCHgHXZAq2lWlK13NnZAXu1XJ8Jv2ZC1x9ZBZBeZB1nZA0eXg1gCgH5ZBZA2ZBZA5rN6jZB1K9e5JgL78ZALH2ZAyZAZA9ZCZA0iXyZBwZDZD`);
+                    const response = await fetch(`https://graph.facebook.com/v18.0/instagram_oembed?url=${permalink}`);
                     if (!response.ok) {
                         throw new Error('Failed to fetch oEmbed');
                     }
