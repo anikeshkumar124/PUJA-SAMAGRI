@@ -30,11 +30,11 @@ import AIPoojaAssistant from '@/components/ai-pooja-assistant';
 import Autoplay from "embla-carousel-autoplay"
 
 const festivalBanners = [
-  { id: 'banner-1', title: 'Temple Darshan', subtitle: 'Experience divine presence from sacred temples.', imageUrl: 'https://images.unsplash.com/photo-1571563728642-08a1a37c86a2?q=80&w=1200&h=600&fit=crop', hint: 'temple darshan', href: '/category/donations' },
-  { id: 'banner-2', title: 'Ganga Aarti Live', subtitle: 'Witness the serene Ganga Aarti from Varanasi.', imageUrl: 'https://images.unsplash.com/photo-1601362840436-a16d5fac6499?q=80&w=1200&h=600&fit=crop', hint: 'ganga aarti', href: '/category/rituals' },
-  { id: 'banner-3', title: 'Himalayan Meditation', subtitle: 'Find your inner peace with guided sessions.', imageUrl: 'https://images.unsplash.com/photo-1508253730651-e5ace80a7025?q=80&w=1200&h=600&fit=crop', hint: 'meditation himalayas', href: '/category/yoga-meditation' },
-  { id: 'banner-4', title: 'Authentic Pooja Samagri', subtitle: 'All you need for your home rituals.', imageUrl: 'https://images.unsplash.com/photo-1621993206342-5321a2298642?q=80&w=1200&h=600&fit=crop', hint: 'pooja items', href: '/category/samagri' },
-  { id: 'banner-5', title: 'Ayurvedic Wellness', subtitle: 'Discover holistic healing and natural remedies.', imageUrl: 'https://images.unsplash.com/photo-1544829388-2a13f6a22c67?q=80&w=1200&h=600&fit=crop', hint: 'ayurveda herbs', href: '/category/ayurveda' },
+  { id: 'banner-1', title: 'Temple Darshan', subtitle: 'Experience divine presence from sacred temples.', imageUrl: 'https://images.unsplash.com/photo-1588416936097-418f533a04a8?q=80&w=1200&h=600&fit=crop', hint: 'temple india', href: '/category/donations' },
+  { id: 'banner-2', title: 'Ganga Aarti Live', subtitle: 'Witness the serene Ganga Aarti from Varanasi.', imageUrl: 'https://images.unsplash.com/photo-1628178612151-3315c1fb3a12?q=80&w=1200&h=600&fit=crop', hint: 'ganga aarti', href: '/category/rituals' },
+  { id: 'banner-3', title: 'Himalayan Meditation', subtitle: 'Find your inner peace with guided sessions.', imageUrl: 'https://images.unsplash.com/photo-1597523671999-73d2a7c458a6?q=80&w=1200&h=600&fit=crop', hint: 'meditation nature', href: '/category/yoga-meditation' },
+  { id: 'banner-4', title: 'Authentic Pooja Samagri', subtitle: 'All you need for your home rituals.', imageUrl: 'https://images.unsplash.com/photo-1610484832924-1f19d53518e9?q=80&w=1200&h=600&fit=crop', hint: 'pooja items', href: '/category/samagri' },
+  { id: 'banner-5', title: 'Ayurvedic Wellness', subtitle: 'Discover holistic healing and natural remedies.', imageUrl: 'https://images.unsplash.com/photo-1601923432021-344cde71b80d?q=80&w=1200&h=600&fit=crop', hint: 'ayurveda wellness', href: '/category/ayurveda' },
 ];
 
 const mantraOfTheDay = mantras[0]; // Using the first mantra as the mantra of the day
