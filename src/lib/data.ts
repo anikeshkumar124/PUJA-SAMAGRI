@@ -368,19 +368,6 @@ export const matrimonyProfiles: MatrimonyProfile[] = [
     },
 ];
 
-export const reelCategories = ['Satsang', 'Mantra', 'Darshan', 'Wisdom'];
-
-export const reels: Reel[] = [
-    { id: 'reel_1', permalink: 'https://www.instagram.com/reel/C8q-s8zS_0t/', category: 'Satsang' },
-    { id: 'reel_2', permalink: 'https://www.instagram.com/reel/C9Y_pN_Apy2/', category: 'Mantra' },
-    { id: 'reel_3', permalink: 'https://www.instagram.com/reel/C9Fp_v_S6yM/', category: 'Darshan' },
-    { id: 'reel_4', permalink: 'https://www.instagram.com/reel/C8_X2-6S3i4/', category: 'Wisdom' },
-    { id: 'reel_5', permalink: 'https://www.instagram.com/reel/C81c82_yABW/', category: 'Satsang' },
-    { id: 'reel_6', permalink: 'https://www.instagram.com/reel/C9E4gY8vSyP/', category: 'Mantra' },
-    { id: 'reel_7', permalink: 'https://www.instagram.com/reel/C9C5B2_Sj_G/', category: 'Darshan' },
-    { id: 'reel_8', permalink: 'https://www.instagram.com/reel/C8q-s8zS_0t/', category: 'Wisdom' },
-];
-
 
 export const CATEGORIES: Category[] = [
   { id: 'rituals', title: 'Pooja & Rituals', icon: Sparkles },
@@ -530,5 +517,3 @@ export const SUB_SUB_CATEGORIES: Record<string, Record<string, SubSubCategory[]>
     ]
   }
 };
-
-    
