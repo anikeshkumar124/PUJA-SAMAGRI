@@ -27,11 +27,14 @@ import { Button } from '@/components/ui/button';
 import { mantras, CATEGORIES } from '@/lib/data';
 import { NAV_ITEMS } from '@/lib/nav';
 import AIPoojaAssistant from '@/components/ai-pooja-assistant';
+import Autoplay from "embla-carousel-autoplay"
 
 const festivalBanners = [
-  { id: 'banner-1', title: 'Ganesh Chaturthi Special Pooja Kits Available', imageUrl: 'https://placehold.co/600x400.png', hint: 'festival hindu' },
-  { id: 'banner-2', title: 'Book Navratri Pandit Now', imageUrl: 'https://placehold.co/600x400.png', hint: 'celebration india' },
-  { id: 'banner-3', title: 'Diwali Lakshmi Pooja', imageUrl: 'https://placehold.co/600x400.png', hint: 'diwali lights' },
+  { id: 'banner-1', title: 'Temple Darshan', subtitle: 'Experience divine presence from sacred temples.', imageUrl: 'https://picsum.photos/1200/600', hint: 'temple darshan', href: '/category/donations' },
+  { id: 'banner-2', title: 'Ganga Aarti Live', subtitle: 'Witness the serene Ganga Aarti from Varanasi.', imageUrl: 'https://picsum.photos/1200/600', hint: 'ganga aarti', href: '/category/rituals' },
+  { id: 'banner-3', title: 'Himalayan Meditation', subtitle: 'Find your inner peace with guided sessions.', imageUrl: 'https://picsum.photos/1200/600', hint: 'meditation himalayas', href: '/category/yoga-meditation' },
+  { id: 'banner-4', title: 'Authentic Pooja Samagri', subtitle: 'All you need for your home rituals.', imageUrl: 'https://picsum.photos/1200/600', hint: 'pooja items', href: '/category/samagri' },
+  { id: 'banner-5', title: 'Ayurvedic Wellness', subtitle: 'Discover holistic healing and natural remedies.', imageUrl: 'https://picsum.photos/1200/600', hint: 'ayurveda herbs', href: '/category/ayurveda' },
 ];
 
 const mantraOfTheDay = mantras[0]; // Using the first mantra as the mantra of the day
@@ -100,28 +103,46 @@ export default function PujaConnectApp() {
           </form>
 
           {/* Festival Banner Slider */}
-          <Carousel className="w-full" opts={{ loop: true }}>
+          <Carousel 
+            className="w-full" 
+            opts={{ loop: true }}
+            plugins={[
+              Autoplay({
+                delay: 5000,
+              }),
+            ]}
+          >
             <CarouselContent>
               {festivalBanners.map((banner) => (
                 <CarouselItem key={banner.id}>
-                  <div className="relative aspect-video w-full overflow-hidden rounded-lg shadow-md">
-                    <Image
-                      src={banner.imageUrl}
-                      alt={banner.title}
-                      fill
-                      className="object-cover"
-                      data-ai-hint={banner.hint}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <h3 className="absolute bottom-4 left-4 text-xl font-bold text-white font-headline">
-                      {banner.title}
-                    </h3>
-                  </div>
+                  <Card className="overflow-hidden">
+                    <CardContent className="p-0">
+                      <div className="relative aspect-video w-full">
+                        <Image
+                          src={banner.imageUrl}
+                          alt={banner.title}
+                          fill
+                          className="object-cover"
+                          data-ai-hint={banner.hint}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                        <div className="absolute bottom-0 left-0 p-6 text-white">
+                          <h3 className="text-2xl font-bold font-headline">
+                            {banner.title}
+                          </h3>
+                          <p className="text-sm text-white/90 mb-4">{banner.subtitle}</p>
+                          <Button asChild>
+                            <Link href={banner.href}>Explore Now</Link>
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="left-2" />
-            <CarouselNext className="right-2" />
+            <CarouselPrevious className="left-4" />
+            <CarouselNext className="right-4" />
           </Carousel>
 
           {/* AI Pooja Assistant Section */}
