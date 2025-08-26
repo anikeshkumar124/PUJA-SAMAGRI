@@ -39,20 +39,12 @@ export default function MainNav({ items }: MainNavProps) {
                 isReelsPage ? "text-gray-400 hover:text-white" : "hover:text-primary",
                 isActive && (isReelsPage ? "text-white" : "text-primary")
               )}
-              aria-label={item.id === 'profile' ? `Profile (Naam Jaap count: ${count})` : item.label}
+              aria-label={item.label}
               asChild
             >
               <Comp {...compProps}>
                 <div className="relative">
                   <item.icon className="h-6 w-6" />
-                  {item.id === 'profile' && !loading && count > 0 && (
-                     <span
-                      className="absolute -top-2 -right-3 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-orange-500 px-1.5 text-[10px] font-bold text-white"
-                      aria-live="polite"
-                    >
-                      {displayCount}
-                    </span>
-                  )}
                 </div>
                 <span className="text-xs font-medium">{item.label}</span>
               </Comp>
