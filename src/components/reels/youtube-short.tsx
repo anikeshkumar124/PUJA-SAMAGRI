@@ -16,7 +16,7 @@ interface YouTubeShortProps {
 }
 
 export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
-  const [isMuted, setIsMuted] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [showControls, setShowControls] = useState<'play' | 'pause' | 'mute' | 'unmute' | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -43,10 +43,8 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
 
   useEffect(() => {
     const createPlayer = () => {
-        // Ensure the container is clean before creating a new player
-        if (playerContainerRef.current) {
-            playerContainerRef.current.innerHTML = ''; // Clear previous iframe
-        }
+        if (!playerContainerRef.current) return;
+        playerContainerRef.current.innerHTML = '';
         if (playerRef.current && typeof playerRef.current.destroy === 'function') {
             playerRef.current.destroy();
         }
@@ -72,25 +70,19 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
         });
     }
 
-    const loadPlayer = () => {
-      if (!window.YT) {
+    if (isActive) {
+      setIsLoading(true);
+      if (window.YT && window.YT.Player) {
+        createPlayer();
+      } else {
         const tag = document.createElement('script');
         tag.src = 'https://www.youtube.com/iframe_api';
         window.onYouTubeIframeAPIReady = () => {
           createPlayer();
         };
         const firstScriptTag = document.getElementsByTagName('script')[0];
-        if (firstScriptTag && firstScriptTag.parentNode) {
-            firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-        }
-      } else {
-        createPlayer();
+        firstScriptTag.parentNode?.insertBefore(tag, firstScriptTag);
       }
-    };
-    
-    if (isActive) {
-        setIsLoading(true);
-        loadPlayer();
     }
     
     return () => {
@@ -135,7 +127,6 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
 
   let lastTap = 0;
   const handleTap = (e: React.MouseEvent<HTMLDivElement>) => {
-    // Prevent event bubbling if clicking on the mute button
     if ((e.target as HTMLElement).closest('button')) {
         return;
     }
@@ -150,18 +141,19 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
   };
 
   return (
-    <div className="relative w-full h-full bg-black shadow-lg overflow-hidden">
+    <div className="relative w-full h-full bg-black shadow-lg overflow-hidden flex items-center justify-center">
       {isLoading && <Skeleton className="absolute inset-0" />}
       
-      {isActive && <div ref={playerContainerRef} className="w-full h-full absolute inset-0 [&>iframe]:w-full [&>iframe]:h-full" />}
+      <div 
+        ref={playerContainerRef} 
+        className="w-full h-full aspect-[9/16] max-h-full max-w-[calc(100vh*9/16)] [&>iframe]:w-full [&>iframe]:h-full" 
+      />
       
-      {/* Interaction Layer */}
       <div 
         className="absolute inset-0"
         onClick={handleTap}
       />
 
-      {/* Controls Overlay */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
         <div className={`transition-opacity duration-300 ${showControls ? 'opacity-100' : 'opacity-0'}`}>
           <div className="bg-black/50 p-4 rounded-full text-white">
@@ -173,14 +165,12 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
         </div>
       </div>
       
-      {/* Mute/Unmute Button */}
       <div className="absolute top-4 right-4 z-10">
         <button onClick={toggleMute} className="bg-black/50 p-2 rounded-full text-white">
             {isMuted ? <VolumeX size={20}/> : <Volume2 size={20}/>}
         </button>
       </div>
 
-      {/* Info Overlay */}
       <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent pointer-events-none">
         <p className="text-white text-sm font-semibold drop-shadow-lg">{short.title}</p>
       </div>
