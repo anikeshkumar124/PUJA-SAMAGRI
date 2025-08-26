@@ -113,30 +113,6 @@ export const festivals: Festival[] = [
   },
 ];
 
-export const mantras: Mantra[] = [
-  {
-    id: 'mantra-1',
-    name: 'Gayatri Mantra',
-    translation: 'A prayer to the Sun deity for the illumination of the intellect.',
-    mantra: 'Om Bhur Bhuvah Swah, Tat Savitur Varenyam, Bhargo Devasya Dhimahi, Dhiyo Yo Nah Prachodayat.',
-    audioUrl: 'https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3',
-  },
-  {
-    id: 'mantra-2',
-    name: 'Mahamrityunjaya Mantra',
-    translation: 'A powerful mantra dedicated to Lord Shiva for healing and protection.',
-    mantra: 'Om Tryambakam Yajamahe, Sugandhim Pushtivardhanam, Urvarukamiva Bandhanan, Mrityor Mukshiya Maamritat.',
-    audioUrl: 'https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3',
-  },
-  {
-    id: 'mantra-3',
-    name: 'Ganesha Mantra',
-    translation: 'Invokes Lord Ganesha to remove obstacles from one\'s path.',
-    mantra: 'Om Gam Ganapataye Namaha.',
-    audioUrl: 'https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3',
-  },
-];
-
 export const temples: Temple[] = [
   {
     id: 'temple-1',

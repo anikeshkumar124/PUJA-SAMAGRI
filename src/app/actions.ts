@@ -8,6 +8,8 @@ import { pujaDurationAssistant as originalPujaDurationAssistant } from "@/ai/flo
 import type { PujaDurationAssistantInput, PujaDurationAssistantOutput } from "@/ai/flows/puja-duration-assistant";
 import { bhaktAI as originalBhaktAI } from "@/ai/flows/bhakt-ai-flow";
 import type { BhaktAIInput, BhaktAIOutput } from "@/ai/flows/bhakt-ai-flow";
+import { generateMantra as originalGenerateMantra } from "@/ai/flows/mantra-generator-flow";
+import type { GenerateMantraOutput } from "@/ai/flows/mantra-generator-flow";
 
 
 export async function aiRitualAssistant(input: AIRitualAssistantInput): Promise<AIRitualAssistantOutput> {
@@ -24,4 +26,8 @@ export async function pujaDurationAssistant(input: PujaDurationAssistantInput): 
 
 export async function bhaktAI(input: BhaktAIInput): Promise<BhaktAIOutput> {
   return originalBhaktAI(input);
+}
+
+export async function generateMantra(): Promise<GenerateMantraOutput> {
+    return originalGenerateMantra();
 }
