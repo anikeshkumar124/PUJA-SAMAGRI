@@ -35,8 +35,8 @@ export default function AdminSettingsPage() {
                 </Link>
             </Button>
            <div className="flex items-center gap-2">
-                <Settings className="h-8 w-8 text-primary" />
-                <h1 className="text-2xl font-headline font-bold text-foreground">
+                <Settings className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
+                <h1 className="text-xl sm:text-2xl font-headline font-bold text-foreground">
                     Application Settings
                 </h1>
            </div>
@@ -51,7 +51,7 @@ export default function AdminSettingsPage() {
               <TabsTrigger value="modules">Modules</TabsTrigger>
             </TabsList>
 
-            <TabsContent value="general">
+            <TabsContent value="general" className="mt-4">
               <Card>
                 <CardHeader>
                   <CardTitle className="font-headline">General Settings</CardTitle>
@@ -86,7 +86,7 @@ export default function AdminSettingsPage() {
               </Card>
             </TabsContent>
 
-             <TabsContent value="appearance">
+             <TabsContent value="appearance" className="mt-4">
               <Card>
                 <CardHeader>
                   <CardTitle className="font-headline">Appearance & Branding</CardTitle>
@@ -110,7 +110,7 @@ export default function AdminSettingsPage() {
               </Card>
             </TabsContent>
             
-            <TabsContent value="payments">
+            <TabsContent value="payments" className="mt-4">
               <Card>
                 <CardHeader>
                   <CardTitle className="font-headline">Payments & Transactions</CardTitle>
@@ -143,7 +143,7 @@ export default function AdminSettingsPage() {
               </Card>
             </TabsContent>
 
-             <TabsContent value="security">
+             <TabsContent value="security" className="mt-4">
               <Card>
                 <CardHeader>
                   <CardTitle className="font-headline">User & Security</CardTitle>
@@ -173,7 +173,7 @@ export default function AdminSettingsPage() {
               </Card>
             </TabsContent>
             
-            <TabsContent value="modules">
+            <TabsContent value="modules" className="mt-4">
               <Card>
                 <CardHeader>
                   <CardTitle className="font-headline">Feature Flags (Modules)</CardTitle>

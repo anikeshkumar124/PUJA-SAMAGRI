@@ -51,8 +51,8 @@ export default function AdminPage() {
       <div className="flex flex-col sm:gap-4 sm:py-4 sm:pl-14 w-full">
         <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
            <div className="flex items-center gap-2">
-                <Shield className="h-8 w-8 text-primary" />
-                <h1 className="text-2xl font-headline font-bold text-foreground">
+                <Shield className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
+                <h1 className="text-xl sm:text-2xl font-headline font-bold text-foreground">
                 Super Admin Console
                 </h1>
            </div>
@@ -102,20 +102,21 @@ export default function AdminPage() {
 
           {/* Manage Categories */}
           <Card>
-            <CardHeader className="flex flex-row items-center">
+            <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
               <div className="grid gap-2">
                 <CardTitle className="font-headline">Manage Categories</CardTitle>
                 <CardDescription>
                   Add, edit, or reorder service categories on the homepage.
                 </CardDescription>
               </div>
-              <Button asChild size="sm" className="ml-auto gap-1">
+              <Button asChild size="sm" className="w-full sm:w-auto sm:ml-auto gap-1">
                 <Link href="/admin/categories">
                   Manage All
                 </Link>
               </Button>
             </CardHeader>
             <CardContent>
+             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -157,6 +158,7 @@ export default function AdminPage() {
                   ))}
                 </TableBody>
               </Table>
+             </div>
             </CardContent>
           </Card>
         </main>

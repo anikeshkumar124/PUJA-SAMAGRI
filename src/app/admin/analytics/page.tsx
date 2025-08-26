@@ -68,8 +68,8 @@ export default function AdminAnalyticsPage() {
                 </Link>
             </Button>
            <div className="flex items-center gap-2">
-                <BarChart3 className="h-8 w-8 text-primary" />
-                <h1 className="text-2xl font-headline font-bold text-foreground">
+                <BarChart3 className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
+                <h1 className="text-xl sm:text-2xl font-headline font-bold text-foreground">
                     Analytics
                 </h1>
            </div>
@@ -101,8 +101,8 @@ export default function AdminAnalyticsPage() {
                         <ChartContainer config={{}} className="h-[250px] w-full">
                             <RechartsAreaChart data={chartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                                 <CartesianGrid vertical={false} />
-                                <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
-                                <YAxis />
+                                <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} fontSize={12} />
+                                <YAxis fontSize={12} />
                                 <Tooltip content={<ChartTooltipContent indicator="dot" />} />
                                 <Legend />
                                 <Area type="monotone" dataKey="mobile" stackId="1" stroke="hsl(var(--accent))" fill="hsl(var(--accent))" />
@@ -137,26 +137,28 @@ export default function AdminAnalyticsPage() {
                     <CardDescription>Most popular poojas, kits, and consultations.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Service Name</TableHead>
-                                <TableHead>Category</TableHead>
-                                <TableHead>Count</TableHead>
-                                <TableHead className="text-right">Revenue</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {topServices.map(service => (
-                                <TableRow key={service.name}>
-                                    <TableCell className="font-medium">{service.name}</TableCell>
-                                    <TableCell>{service.category}</TableCell>
-                                    <TableCell>{service.bookings || service.orders || service.sessions}</TableCell>
-                                    <TableCell className="text-right">{service.revenue}</TableCell>
+                    <div className="overflow-x-auto">
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>Service Name</TableHead>
+                                    <TableHead>Category</TableHead>
+                                    <TableHead>Count</TableHead>
+                                    <TableHead className="text-right">Revenue</TableHead>
                                 </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
+                            </TableHeader>
+                            <TableBody>
+                                {topServices.map(service => (
+                                    <TableRow key={service.name}>
+                                        <TableCell className="font-medium">{service.name}</TableCell>
+                                        <TableCell>{service.category}</TableCell>
+                                        <TableCell>{service.bookings || service.orders || service.sessions}</TableCell>
+                                        <TableCell className="text-right">{service.revenue}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </div>
                 </CardContent>
              </Card>
         </main>

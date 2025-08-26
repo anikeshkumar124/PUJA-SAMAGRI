@@ -6,7 +6,6 @@ import Link from 'next/link';
 import type { NavItem } from '@/lib/nav';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { useJaapCount } from '@/hooks/useJaapCount';
 
 interface MainNavProps {
   items: NavItem[];
@@ -14,17 +13,15 @@ interface MainNavProps {
 
 export default function MainNav({ items }: MainNavProps) {
   const pathname = usePathname();
-  const { count, loading } = useJaapCount();
 
   const isReelsPage = pathname === '/reels';
-  const displayCount = count > 999 ? '999+' : count;
 
   return (
     <nav className={cn(
-        "fixed bottom-0 left-0 right-0 z-50 border-t bg-background/95 backdrop-blur-sm",
+        "fixed bottom-0 left-0 right-0 z-50 border-t bg-background/95 backdrop-blur-sm md:hidden",
         isReelsPage && "bg-black/80 border-t-white/20"
     )}>
-      <div className="container grid h-16 grid-cols-4 items-center justify-items-center gap-1 md:h-20">
+      <div className="container grid h-16 grid-cols-4 items-center justify-items-center gap-1">
         {items.map((item) => {
           const isActive = item.href ? pathname === item.href : false;
           const Comp = item.href ? Link : 'button';

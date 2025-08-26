@@ -30,7 +30,7 @@ export default function AdminLoginPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur-sm">
-        <div className="container flex h-16 items-center space-x-4">
+        <div className="container flex h-16 items-center space-x-4 px-4 sm:px-6">
             <Button variant="ghost" size="icon" asChild>
                 <Link href="/">
                     <ArrowLeft className="h-5 w-5" />
@@ -38,8 +38,8 @@ export default function AdminLoginPage() {
                 </Link>
             </Button>
           <div className="flex items-center space-x-2">
-            <Shield className="h-8 w-8 text-primary" />
-            <h1 className="text-2xl font-headline font-bold text-foreground">
+            <Shield className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
+            <h1 className="text-xl sm:text-2xl font-headline font-bold text-foreground">
               Admin Login
             </h1>
           </div>
@@ -48,7 +48,7 @@ export default function AdminLoginPage() {
       <main className="flex-1 flex items-center justify-center p-4">
         <Card className="w-full max-w-md">
             <CardHeader>
-                <CardTitle className="font-headline text-2xl">Admin Panel Access</CardTitle>
+                <CardTitle className="font-headline text-xl sm:text-2xl">Admin Panel Access</CardTitle>
                 <CardDescription>Enter your credentials to manage the application.</CardDescription>
             </CardHeader>
             <CardContent>
@@ -70,7 +70,7 @@ export default function AdminLoginPage() {
                             Forgot Password?
                         </Link>
                     </div>
-                    <Button type="submit" className="w-full">
+                    <Button type="submit" className="w-full py-3">
                         Login
                     </Button>
                 </form>

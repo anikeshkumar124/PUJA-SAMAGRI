@@ -118,29 +118,29 @@ export default function AdminUsersPage() {
                 </Link>
             </Button>
            <div className="flex items-center gap-2">
-                <Users className="h-8 w-8 text-primary" />
-                <h1 className="text-2xl font-headline font-bold text-foreground">
+                <Users className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
+                <h1 className="text-xl sm:text-2xl font-headline font-bold text-foreground">
                     Users & Admins
                 </h1>
            </div>
         </header>
         <main className="flex-1 p-4 sm:px-6 sm:py-0">
           <Tabs defaultValue="all">
-            <div className="flex items-center">
-              <TabsList>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+              <TabsList className="grid grid-cols-2 sm:grid-cols-4 w-full sm:w-auto">
                 <TabsTrigger value="all">All Users</TabsTrigger>
                 <TabsTrigger value="experts">Priests & Experts</TabsTrigger>
                 <TabsTrigger value="admins">Admins</TabsTrigger>
                 <TabsTrigger value="blocked">Blocked</TabsTrigger>
               </TabsList>
-              <div className="ml-auto flex items-center gap-2">
-                <Button size="sm" variant="outline" className="h-7 gap-1">
+              <div className="w-full sm:w-auto sm:ml-auto flex items-center gap-2">
+                <Button size="sm" variant="outline" className="h-7 gap-1 flex-1 sm:flex-none">
                   <File className="h-3.5 w-3.5" />
                   <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
                     Export
                   </span>
                 </Button>
-                <Button size="sm" className="h-7 gap-1">
+                <Button size="sm" className="h-7 gap-1 flex-1 sm:flex-none">
                   <PlusCircle className="h-3.5 w-3.5" />
                   <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
                     Invite User
@@ -148,7 +148,7 @@ export default function AdminUsersPage() {
                 </Button>
               </div>
             </div>
-             <TabsContent value="all">
+             <TabsContent value="all" className="mt-4">
                  <Card>
                     <CardHeader>
                         <CardTitle className="font-headline">All Users</CardTitle>
@@ -158,11 +158,12 @@ export default function AdminUsersPage() {
                             <Input
                                 type="search"
                                 placeholder="Search by name, email, or ID..."
-                                className="w-full pl-8 sm:w-1/3"
+                                className="w-full pl-8 sm:w-full md:w-1/3"
                             />
                         </div>
                     </CardHeader>
                     <CardContent>
+                       <div className="overflow-x-auto">
                         <Table>
                             <TableHeader>
                                 <TableRow>
@@ -187,7 +188,7 @@ export default function AdminUsersPage() {
                                             </Avatar>
                                             <div>
                                                 <div className="font-medium">{user.name}</div>
-                                                <div className="text-sm text-muted-foreground">{user.email}</div>
+                                                <div className="text-sm text-muted-foreground hidden sm:block">{user.email}</div>
                                             </div>
                                         </div>
                                     </TableCell>
@@ -226,6 +227,7 @@ export default function AdminUsersPage() {
                                 ))}
                             </TableBody>
                         </Table>
+                       </div>
                     </CardContent>
                  </Card>
             </TabsContent>

@@ -110,31 +110,29 @@ export default function AdminDonationsPage() {
                 </Link>
             </Button>
            <div className="flex items-center gap-2">
-                <Heart className="h-8 w-8 text-primary" />
-                <h1 className="text-2xl font-headline font-bold text-foreground">
+                <Heart className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
+                <h1 className="text-xl sm:text-2xl font-headline font-bold text-foreground">
                     Donations & Transactions
                 </h1>
            </div>
         </header>
         <main className="flex-1 p-4 sm:px-6 sm:py-0">
           <Tabs defaultValue="all">
-            <div className="flex items-center">
-              <TabsList>
-                <TabsList>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+              <TabsList className="grid grid-cols-2 sm:grid-cols-4 w-full sm:w-auto">
                     <TabsTrigger value="all">All Transactions</TabsTrigger>
                     <TabsTrigger value="partners">Temples / Partners</TabsTrigger>
                     <TabsTrigger value="campaigns">Campaigns</TabsTrigger>
                     <TabsTrigger value="reports">Reports</TabsTrigger>
-                </TabsList>
               </TabsList>
-              <div className="ml-auto flex items-center gap-2">
-                <Button size="sm" variant="outline" className="h-7 gap-1">
+              <div className="w-full sm:w-auto sm:ml-auto flex items-center gap-2">
+                <Button size="sm" variant="outline" className="h-7 gap-1 flex-1 sm:flex-none">
                   <File className="h-3.5 w-3.5" />
                   <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
                     Export
                   </span>
                 </Button>
-                <Button size="sm" className="h-7 gap-1">
+                <Button size="sm" className="h-7 gap-1 flex-1 sm:flex-none">
                   <PlusCircle className="h-3.5 w-3.5" />
                   <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
                     Add Partner
@@ -142,7 +140,7 @@ export default function AdminDonationsPage() {
                 </Button>
               </div>
             </div>
-             <TabsContent value="all">
+             <TabsContent value="all" className="mt-4">
                  <Card>
                     <CardHeader>
                         <CardTitle className="font-headline">All Transactions</CardTitle>
@@ -152,68 +150,70 @@ export default function AdminDonationsPage() {
                             <Input
                                 type="search"
                                 placeholder="Search by ID, donor name, temple..."
-                                className="w-full pl-8 sm:w-1/3"
+                                className="w-full pl-8 sm:w-full md:w-1/3"
                             />
                         </div>
                     </CardHeader>
                     <CardContent>
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead>Transaction ID</TableHead>
-                                    <TableHead>Donor</TableHead>
-                                    <TableHead>Temple/Partner</TableHead>
-                                    <TableHead>Date</TableHead>
-                                    <TableHead className="text-right">Amount</TableHead>
-                                    <TableHead>Status</TableHead>
-                                    <TableHead>
-                                        <span className="sr-only">Actions</span>
-                                    </TableHead>
-                                </TableRow>
-                            </TableHeader>
-                             <TableBody>
-                                {mockDonations.map((donation) => (
-                                <TableRow key={donation.id}>
-                                    <TableCell className="font-medium">{donation.id}</TableCell>
-                                    <TableCell>
-                                        <div className="font-medium">{donation.donor.name}</div>
-                                        <div className="text-sm text-muted-foreground">{donation.donor.email}</div>
-                                    </TableCell>
-                                    <TableCell>
-                                        <div>{donation.temple}</div>
-                                        {donation.campaign && <div className="text-xs text-muted-foreground">Campaign: {donation.campaign}</div>}
-                                    </TableCell>
-                                    <TableCell>{donation.date}</TableCell>
-                                    <TableCell className="text-right">₹{donation.amount.toLocaleString()}</TableCell>
-                                    <TableCell>
-                                         <Badge variant={getStatusVariant(donation.status)}>
-                                            {donation.status}
-                                        </Badge>
-                                    </TableCell>
-                                    <TableCell>
-                                    <DropdownMenu>
-                                        <DropdownMenuTrigger asChild>
-                                        <Button
-                                            aria-haspopup="true"
-                                            size="icon"
-                                            variant="ghost"
-                                        >
-                                            <MoreHorizontal className="h-4 w-4" />
-                                            <span className="sr-only">Toggle menu</span>
-                                        </Button>
-                                        </DropdownMenuTrigger>
-                                        <DropdownMenuContent align="end">
-                                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                            <DropdownMenuItem onClick={() => handleAction('View Details', donation.id)}>View Details</DropdownMenuItem>
-                                            <DropdownMenuItem onClick={() => handleAction('Refund', donation.id)}>Refund</DropdownMenuItem>
-                                            <DropdownMenuItem onClick={() => handleAction('Resend Receipt', donation.id)}>Resend Receipt</DropdownMenuItem>
-                                        </DropdownMenuContent>
-                                    </DropdownMenu>
-                                    </TableCell>
-                                </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
+                        <div className="overflow-x-auto">
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Transaction ID</TableHead>
+                                        <TableHead>Donor</TableHead>
+                                        <TableHead>Temple/Partner</TableHead>
+                                        <TableHead>Date</TableHead>
+                                        <TableHead className="text-right">Amount</TableHead>
+                                        <TableHead>Status</TableHead>
+                                        <TableHead>
+                                            <span className="sr-only">Actions</span>
+                                        </TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                 <TableBody>
+                                    {mockDonations.map((donation) => (
+                                    <TableRow key={donation.id}>
+                                        <TableCell className="font-medium">{donation.id}</TableCell>
+                                        <TableCell>
+                                            <div className="font-medium">{donation.donor.name}</div>
+                                            <div className="text-sm text-muted-foreground hidden sm:block">{donation.donor.email}</div>
+                                        </TableCell>
+                                        <TableCell>
+                                            <div>{donation.temple}</div>
+                                            {donation.campaign && <div className="text-xs text-muted-foreground">Campaign: {donation.campaign}</div>}
+                                        </TableCell>
+                                        <TableCell>{donation.date}</TableCell>
+                                        <TableCell className="text-right">₹{donation.amount.toLocaleString()}</TableCell>
+                                        <TableCell>
+                                             <Badge variant={getStatusVariant(donation.status)}>
+                                                {donation.status}
+                                            </Badge>
+                                        </TableCell>
+                                        <TableCell>
+                                        <DropdownMenu>
+                                            <DropdownMenuTrigger asChild>
+                                            <Button
+                                                aria-haspopup="true"
+                                                size="icon"
+                                                variant="ghost"
+                                            >
+                                                <MoreHorizontal className="h-4 w-4" />
+                                                <span className="sr-only">Toggle menu</span>
+                                            </Button>
+                                            </DropdownMenuTrigger>
+                                            <DropdownMenuContent align="end">
+                                                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                                <DropdownMenuItem onClick={() => handleAction('View Details', donation.id)}>View Details</DropdownMenuItem>
+                                                <DropdownMenuItem onClick={() => handleAction('Refund', donation.id)}>Refund</DropdownMenuItem>
+                                                <DropdownMenuItem onClick={() => handleAction('Resend Receipt', donation.id)}>Resend Receipt</DropdownMenuItem>
+                                            </DropdownMenuContent>
+                                        </DropdownMenu>
+                                        </TableCell>
+                                    </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </div>
                     </CardContent>
                  </Card>
             </TabsContent>

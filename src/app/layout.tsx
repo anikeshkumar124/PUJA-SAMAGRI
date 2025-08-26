@@ -6,6 +6,7 @@ import { AuthProvider } from '@/context/auth-context';
 export const metadata: Metadata = {
   title: 'PujaConnect',
   description: 'A one-stop spiritual super-app that integrates rituals, commerce, learning, donations, and community in a seamless user experience.',
+  viewport: 'width=device-width, initial-scale=1, maximum-scale=1',
 };
 
 export default function RootLayout({

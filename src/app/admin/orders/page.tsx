@@ -113,25 +113,25 @@ export default function AdminOrdersPage() {
                 </Link>
             </Button>
            <div className="flex items-center gap-2">
-                <Package className="h-8 w-8 text-primary" />
-                <h1 className="text-2xl font-headline font-bold text-foreground">
+                <Package className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
+                <h1 className="text-xl sm:text-2xl font-headline font-bold text-foreground">
                     Orders & Bookings
                 </h1>
            </div>
         </header>
         <main className="flex-1 p-4 sm:px-6 sm:py-0">
           <Tabs defaultValue="all">
-            <div className="flex items-center">
-              <TabsList>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+              <TabsList className="grid grid-cols-2 sm:grid-cols-4 w-full sm:w-auto">
                 <TabsTrigger value="all">All</TabsTrigger>
                 <TabsTrigger value="bookings">Pooja Bookings</TabsTrigger>
                 <TabsTrigger value="ecommerce">E-commerce</TabsTrigger>
                 <TabsTrigger value="consultations">Consultations</TabsTrigger>
               </TabsList>
-              <div className="ml-auto flex items-center gap-2">
+              <div className="w-full sm:w-auto sm:ml-auto flex items-center gap-2">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="outline" size="sm" className="h-7 gap-1">
+                    <Button variant="outline" size="sm" className="h-7 gap-1 flex-1 sm:flex-none">
                       <ListFilter className="h-3.5 w-3.5" />
                       <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
                         Filter
@@ -144,13 +144,13 @@ export default function AdminOrdersPage() {
                     <DropdownMenuItem>Customer</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-                <Button size="sm" variant="outline" className="h-7 gap-1">
+                <Button size="sm" variant="outline" className="h-7 gap-1 flex-1 sm:flex-none">
                   <File className="h-3.5 w-3.5" />
                   <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
                     Export
                   </span>
                 </Button>
-                <Button size="sm" className="h-7 gap-1">
+                <Button size="sm" className="h-7 gap-1 flex-1 sm:flex-none">
                   <PlusCircle className="h-3.5 w-3.5" />
                   <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
                     Create Manual
@@ -158,7 +158,7 @@ export default function AdminOrdersPage() {
                 </Button>
               </div>
             </div>
-             <TabsContent value="all">
+             <TabsContent value="all" className="mt-4">
                  <Card>
                     <CardHeader>
                         <CardTitle className="font-headline">All Orders</CardTitle>
@@ -168,68 +168,70 @@ export default function AdminOrdersPage() {
                             <Input
                                 type="search"
                                 placeholder="Search by ID, name, phone, email..."
-                                className="w-full pl-8 sm:w-1/3"
+                                className="w-full pl-8 sm:w-full md:w-1/3"
                             />
                         </div>
                     </CardHeader>
                     <CardContent>
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead>Order ID</TableHead>
-                                    <TableHead>Customer</TableHead>
-                                    <TableHead>Type</TableHead>
-                                    <TableHead>Service/Item</TableHead>
-                                    <TableHead>Date</TableHead>
-                                    <TableHead className="text-right">Amount</TableHead>
-                                    <TableHead>Status</TableHead>
-                                    <TableHead>
-                                        <span className="sr-only">Actions</span>
-                                    </TableHead>
-                                </TableRow>
-                            </TableHeader>
-                             <TableBody>
-                                {mockOrders.map((order) => (
-                                <TableRow key={order.id}>
-                                    <TableCell className="font-medium">{order.id}</TableCell>
-                                    <TableCell>
-                                        <div className="font-medium">{order.customer.name}</div>
-                                        <div className="text-sm text-muted-foreground">{order.customer.email}</div>
-                                    </TableCell>
-                                    <TableCell>{order.type}</TableCell>
-                                    <TableCell>{order.service}</TableCell>
-                                    <TableCell>{order.date}</TableCell>
-                                    <TableCell className="text-right">₹{order.amount.toLocaleString()}</TableCell>
-                                    <TableCell>
-                                         <Badge variant={getStatusVariant(order.orderStatus)}>
-                                            {order.orderStatus}
-                                        </Badge>
-                                    </TableCell>
-                                    <TableCell>
-                                    <DropdownMenu>
-                                        <DropdownMenuTrigger asChild>
-                                        <Button
-                                            aria-haspopup="true"
-                                            size="icon"
-                                            variant="ghost"
-                                        >
-                                            <MoreHorizontal className="h-4 w-4" />
-                                            <span className="sr-only">Toggle menu</span>
-                                        </Button>
-                                        </DropdownMenuTrigger>
-                                        <DropdownMenuContent align="end">
-                                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                            <DropdownMenuItem onClick={() => handleAction('View Details', order.id)}>View Details</DropdownMenuItem>
-                                            <DropdownMenuItem onClick={() => handleAction('Edit Order', order.id)}>Edit</DropdownMenuItem>
-                                            <DropdownMenuItem onClick={() => handleAction('Refund', order.id)}>Refund</DropdownMenuItem>
-                                            <DropdownMenuItem onClick={() => handleAction('Reschedule', order.id)}>Reschedule</DropdownMenuItem>
-                                        </DropdownMenuContent>
-                                    </DropdownMenu>
-                                    </TableCell>
-                                </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
+                        <div className="overflow-x-auto">
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Order ID</TableHead>
+                                        <TableHead>Customer</TableHead>
+                                        <TableHead className="hidden sm:table-cell">Type</TableHead>
+                                        <TableHead className="hidden md:table-cell">Service/Item</TableHead>
+                                        <TableHead className="hidden sm:table-cell">Date</TableHead>
+                                        <TableHead className="text-right">Amount</TableHead>
+                                        <TableHead>Status</TableHead>
+                                        <TableHead>
+                                            <span className="sr-only">Actions</span>
+                                        </TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                 <TableBody>
+                                    {mockOrders.map((order) => (
+                                    <TableRow key={order.id}>
+                                        <TableCell className="font-medium">{order.id}</TableCell>
+                                        <TableCell>
+                                            <div className="font-medium">{order.customer.name}</div>
+                                            <div className="text-sm text-muted-foreground hidden sm:block">{order.customer.email}</div>
+                                        </TableCell>
+                                        <TableCell className="hidden sm:table-cell">{order.type}</TableCell>
+                                        <TableCell className="hidden md:table-cell">{order.service}</TableCell>
+                                        <TableCell className="hidden sm:table-cell">{order.date}</TableCell>
+                                        <TableCell className="text-right">₹{order.amount.toLocaleString()}</TableCell>
+                                        <TableCell>
+                                             <Badge variant={getStatusVariant(order.orderStatus)}>
+                                                {order.orderStatus}
+                                            </Badge>
+                                        </TableCell>
+                                        <TableCell>
+                                        <DropdownMenu>
+                                            <DropdownMenuTrigger asChild>
+                                            <Button
+                                                aria-haspopup="true"
+                                                size="icon"
+                                                variant="ghost"
+                                            >
+                                                <MoreHorizontal className="h-4 w-4" />
+                                                <span className="sr-only">Toggle menu</span>
+                                            </Button>
+                                            </DropdownMenuTrigger>
+                                            <DropdownMenuContent align="end">
+                                                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                                <DropdownMenuItem onClick={() => handleAction('View Details', order.id)}>View Details</DropdownMenuItem>
+                                                <DropdownMenuItem onClick={() => handleAction('Edit Order', order.id)}>Edit</DropdownMenuItem>
+                                                <DropdownMenuItem onClick={() => handleAction('Refund', order.id)}>Refund</DropdownMenuItem>
+                                                <DropdownMenuItem onClick={() => handleAction('Reschedule', order.id)}>Reschedule</DropdownMenuItem>
+                                            </DropdownMenuContent>
+                                        </DropdownMenu>
+                                        </TableCell>
+                                    </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </div>
                     </CardContent>
                  </Card>
             </TabsContent>
