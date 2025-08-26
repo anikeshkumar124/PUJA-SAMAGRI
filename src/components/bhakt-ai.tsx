@@ -1,0 +1,152 @@
+
+"use client";
+
+import { useState } from 'react';
+import { Bot, Loader2, Mic, Send, Sparkles, X } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import { Input } from '@/components/ui/input';
+import { bhaktAI } from '@/app/actions';
+import type { BhaktAIOutput } from '@/ai/flows/bhakt-ai-flow';
+import { useToast } from '@/hooks/use-toast';
+import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import { Card, CardContent } from './ui/card';
+
+interface Message {
+    role: 'user' | 'assistant';
+    content: string;
+    actions?: { label: string; action: string }[];
+}
+
+export default function BhaktAI() {
+    const [isOpen, setIsOpen] = useState(false);
+    const [messages, setMessages] = useState<Message[]>([]);
+    const [input, setInput] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
+    const { toast } = useToast();
+
+    const handleActionClick = (action: string) => {
+        toast({
+            title: "Action Triggered",
+            description: `Executing: ${action}`,
+        });
+        // In a real app, you would navigate or perform the action here.
+    };
+    
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!input.trim() || isLoading) return;
+
+        const userMessage: Message = { role: 'user', content: input };
+        setMessages(prev => [...prev, userMessage]);
+        setInput('');
+        setIsLoading(true);
+
+        try {
+            const response: BhaktAIOutput = await bhaktAI({ query: input });
+            const assistantMessage: Message = {
+                role: 'assistant',
+                content: response.response,
+                actions: response.actions,
+            };
+            setMessages(prev => [...prev, assistantMessage]);
+        } catch (error) {
+            console.error("Error calling BhaktAI:", error);
+            const errorMessage: Message = {
+                role: 'assistant',
+                content: "I'm sorry, I encountered an error. Please try again.",
+            };
+            setMessages(prev => [...prev, errorMessage]);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    return (
+        <>
+            <Button
+                onClick={() => setIsOpen(true)}
+                className="fixed bottom-20 right-4 h-16 w-16 rounded-full bg-primary shadow-lg hover:bg-primary/90"
+                aria-label="Open BhaktAI Assistant"
+            >
+                <Bot className="h-8 w-8" />
+            </Button>
+
+            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+                <SheetContent side="bottom" className="h-[85%] flex flex-col">
+                    <SheetHeader className="text-left">
+                        <SheetTitle className="flex items-center gap-2 font-headline text-2xl">
+                            <Sparkles className="h-6 w-6 text-primary" />
+                            BhaktAI – Your Spiritual Guide
+                        </SheetTitle>
+                    </SheetHeader>
+                    
+                    <div className="flex-1 overflow-y-auto p-4 space-y-6">
+                        {messages.length === 0 && (
+                            <div className="text-center text-muted-foreground pt-12">
+                                <p>How can I assist you on your spiritual journey today?</p>
+                                <p className="text-sm">e.g., "Grih Pravesh ka shubh muhurat?"</p>
+                            </div>
+                        )}
+                        {messages.map((msg, index) => (
+                            <div key={index} className={`flex items-start gap-3 ${msg.role === 'user' ? 'justify-end' : ''}`}>
+                                {msg.role === 'assistant' && (
+                                    <Avatar className="h-8 w-8">
+                                        <AvatarImage src="" alt="BhaktAI" />
+                                        <AvatarFallback className="bg-primary text-primary-foreground"><Bot size={20}/></AvatarFallback>
+                                    </Avatar>
+                                )}
+                                <div className={`max-w-xs md:max-w-md rounded-lg p-3 ${msg.role === 'user' ? 'bg-primary/10' : 'bg-muted'}`}>
+                                    <p className="text-sm">{msg.content}</p>
+                                    {msg.role === 'assistant' && msg.actions && (
+                                        <div className="mt-4 flex flex-wrap gap-2">
+                                            {msg.actions.map((action, i) => (
+                                                <Button key={i} size="sm" variant="outline" onClick={() => handleActionClick(action.action)}>
+                                                    {action.label}
+                                                </Button>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        ))}
+                         {isLoading && (
+                            <div className="flex items-start gap-3">
+                                <Avatar className="h-8 w-8">
+                                    <AvatarImage src="" alt="BhaktAI" />
+                                    <AvatarFallback className="bg-primary text-primary-foreground"><Bot size={20}/></AvatarFallback>
+                                </Avatar>
+                                <div className="max-w-xs md:max-w-md rounded-lg p-3 bg-muted flex items-center gap-2">
+                                    <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                                    <p className="text-sm text-muted-foreground">Thinking...</p>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="p-4 border-t">
+                        <form onSubmit={handleSubmit} className="flex items-center gap-2">
+                            <Input
+                                value={input}
+                                onChange={(e) => setInput(e.target.value)}
+                                placeholder="Ask me anything..."
+                                className="flex-1"
+                                disabled={isLoading}
+                            />
+                            <Button type="button" variant="outline" size="icon" disabled={isLoading}><Mic /></Button>
+                            <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
+                                <Send />
+                            </Button>
+                        </form>
+                    </div>
+                </SheetContent>
+            </Sheet>
+        </>
+    );
+}

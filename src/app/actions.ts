@@ -6,6 +6,8 @@ import { samagriAssistant as originalSamagriAssistant } from "@/ai/flows/samagri
 import type { SamagriAssistantInput, SamagriAssistantOutput } from "@/ai/flows/samagri-assistant";
 import { pujaDurationAssistant as originalPujaDurationAssistant } from "@/ai/flows/puja-duration-assistant";
 import type { PujaDurationAssistantInput, PujaDurationAssistantOutput } from "@/ai/flows/puja-duration-assistant";
+import { bhaktAI as originalBhaktAI } from "@/ai/flows/bhakt-ai-flow";
+import type { BhaktAIInput, BhaktAIOutput } from "@/ai/flows/bhakt-ai-flow";
 
 
 export async function aiRitualAssistant(input: AIRitualAssistantInput): Promise<AIRitualAssistantOutput> {
@@ -18,4 +20,8 @@ export async function samagriAssistant(input: SamagriAssistantInput): Promise<Sa
 
 export async function pujaDurationAssistant(input: PujaDurationAssistantInput): Promise<PujaDurationAssistantOutput> {
   return originalPujaDurationAssistant(input);
+}
+
+export async function bhaktAI(input: BhaktAIInput): Promise<BhaktAIOutput> {
+  return originalBhaktAI(input);
 }

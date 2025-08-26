@@ -28,6 +28,7 @@ import { mantras, CATEGORIES } from '@/lib/data';
 import { NAV_ITEMS } from '@/lib/nav';
 import AIPoojaAssistant from '@/components/ai-pooja-assistant';
 import Autoplay from "embla-carousel-autoplay"
+import BhaktAI from '@/components/bhakt-ai';
 
 const festivalBanners = [
   { id: 'banner-1', title: 'Sacred Temple Darshan', subtitle: 'Experience divine presence from the holiest temples.', imageUrl: 'https://picsum.photos/1080/600', hint: 'temple india', href: '/category/donations' },
@@ -167,6 +168,7 @@ export default function PujaConnectApp() {
         </div>
       </main>
 
+      <BhaktAI />
       <MainNav items={NAV_ITEMS} />
     </div>
   );
