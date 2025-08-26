@@ -21,16 +21,8 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
   const [showControls, setShowControls] = useState<'play' | 'pause' | 'mute' | 'unmute' | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const playerRef = useRef<any>(null);
+  const playerContainerRef = useRef<HTMLDivElement>(null);
 
-  const embedUrl = `https://www.youtube.com/embed/${short.id}?enablejsapi=1&autoplay=1&controls=0&rel=0&loop=1&playlist=${short.id}&playsinline=1&mute=${isMuted ? 1 : 0}`;
-
-  const handleStateChange = useCallback((event: any) => {
-    // Note: event.data states are numbers (1=playing, 2=paused, etc.)
-    setIsPlaying(event.data === 1);
-    if(event.data === 1 || event.data === 2){ // Playing or Paused
-        setIsLoading(false);
-    }
-  }, []);
 
   const onPlayerReady = useCallback((event: any) => {
     playerRef.current = event.target;
@@ -39,14 +31,30 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
     } else {
       playerRef.current.pauseVideo();
     }
+    setIsLoading(false);
   }, [isActive]);
+
+  const onPlayerStateChange = useCallback((event: any) => {
+    setIsPlaying(event.data === 1); // 1 is YT.PlayerState.PLAYING
+    if (event.data === 1 || event.data === 2) { // Playing or Paused
+        setIsLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     const createPlayer = () => {
+        // Ensure the container is clean before creating a new player
+        if (playerContainerRef.current) {
+            playerContainerRef.current.innerHTML = ''; // Clear previous iframe
+        }
         if (playerRef.current && typeof playerRef.current.destroy === 'function') {
             playerRef.current.destroy();
         }
-        playerRef.current = new window.YT.Player(`youtube-player-${short.id}`, {
+        
+        const playerDiv = document.createElement('div');
+        playerContainerRef.current?.appendChild(playerDiv);
+
+        playerRef.current = new window.YT.Player(playerDiv, {
             videoId: short.id,
             playerVars: {
                 autoplay: 1,
@@ -59,7 +67,7 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
             },
             events: {
                 'onReady': onPlayerReady,
-                'onStateChange': handleStateChange
+                'onStateChange': onPlayerStateChange
             },
         });
     }
@@ -72,13 +80,16 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
           createPlayer();
         };
         const firstScriptTag = document.getElementsByTagName('script')[0];
-        firstScriptTag.parentNode!.insertBefore(tag, firstScriptTag);
+        if (firstScriptTag && firstScriptTag.parentNode) {
+            firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+        }
       } else {
         createPlayer();
       }
     };
     
     if (isActive) {
+        setIsLoading(true);
         loadPlayer();
     }
     
@@ -88,7 +99,7 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
             playerRef.current = null;
         }
     };
-  }, [short.id, isActive, onPlayerReady, handleStateChange, isMuted]);
+  }, [short.id, isActive, isMuted, onPlayerReady, onPlayerStateChange]);
 
   useEffect(() => {
     if (playerRef.current && typeof playerRef.current.playVideo === 'function') {
@@ -116,12 +127,11 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
       displayControls('play');
     }
   };
-
-  const handleDoubleTap = () => {
-    if (!playerRef.current) return;
+  
+  const toggleMute = () => {
     displayControls(isMuted ? 'unmute' : 'mute');
-    setIsMuted(!isMuted); // This will trigger a re-render with the new iframe URL
-  };
+    setIsMuted(prev => !prev);
+  }
 
   let lastTap = 0;
   const handleTap = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -132,7 +142,7 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
     const now = new Date().getTime();
     const timeSinceLastTap = now - lastTap;
     if (timeSinceLastTap < 300 && timeSinceLastTap > 0) {
-      handleDoubleTap();
+      toggleMute();
     } else {
       handleSingleTap();
     }
@@ -143,17 +153,8 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
     <div className="relative w-full h-full aspect-[9/16] max-h-full max-w-[56.25vh] bg-black rounded-lg shadow-lg overflow-hidden">
       {isLoading && <Skeleton className="absolute inset-0" />}
       
-      {isActive && (
-          <iframe
-            id={`youtube-player-${short.id}`}
-            src={embedUrl}
-            frameBorder="0"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-            className="w-full h-full absolute inset-0"
-          />
-      )}
-
+      {isActive && <div ref={playerContainerRef} className="w-full h-full absolute inset-0" />}
+      
       {/* Interaction Layer */}
       <div 
         className="absolute inset-0"
@@ -174,7 +175,7 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
       
       {/* Mute/Unmute Button */}
       <div className="absolute top-4 right-4 z-10">
-        <button onClick={handleDoubleTap} className="bg-black/50 p-2 rounded-full text-white">
+        <button onClick={toggleMute} className="bg-black/50 p-2 rounded-full text-white">
             {isMuted ? <VolumeX size={20}/> : <Volume2 size={20}/>}
         </button>
       </div>
