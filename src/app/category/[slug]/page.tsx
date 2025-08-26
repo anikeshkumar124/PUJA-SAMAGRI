@@ -9,7 +9,13 @@ import Link from 'next/link';
 import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 
-const customLinks: Record<string, Record<string, string>> = {
+const customLinks: Record<string, string> = {
+  'kids-family': '/kids-family',
+  'ayurveda': '/ayurveda',
+  'reels': '/reels',
+};
+
+const subCategoryCustomLinks: Record<string, Record<string, string>> = {
   priests: {
     booking: '/book-puja',
     astrology: '/astrology',
@@ -29,6 +35,15 @@ const customLinks: Record<string, Record<string, string>> = {
 export default function CategoryPage() {
   const params = useParams();
   const slug = params.slug as string;
+
+  if (customLinks[slug]) {
+    // This is a temporary redirect until we build out the sub-category pages for these new categories
+    // For a real app, you might want to handle this differently
+    if (typeof window !== 'undefined') {
+      window.location.href = customLinks[slug];
+    }
+    return null; // Or a loading spinner
+  }
 
   const category = CATEGORIES.find((c) => c.id === slug);
   const subCategories = SUB_CATEGORIES[slug];
@@ -60,7 +75,7 @@ export default function CategoryPage() {
         <div className="container py-6 space-y-6">
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
             {subCategories.map((subCategory) => {
-              const href = customLinks[slug]?.[subCategory.id] ?? `/category/${slug}/${subCategory.id}`;
+              const href = subCategoryCustomLinks[slug]?.[subCategory.id] ?? `/category/${slug}/${subCategory.id}`;
               return (
                 <Link href={href} key={subCategory.id}>
                   <Card className="text-center hover:shadow-lg transition-shadow cursor-pointer h-full">

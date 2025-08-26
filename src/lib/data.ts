@@ -370,6 +370,9 @@ export const CATEGORIES: Category[] = [
   { id: 'community', title: 'Community & Social', icon: Users },
   { id: 'ecommerce', title: 'E-commerce Add-ons', icon: ShoppingBag },
   { id: 'premium', title: 'Premium Features', icon: Gem },
+  { id: 'kids-family', title: 'Kids & Family', icon: Users },
+  { id: 'ayurveda', title: 'Ayurveda & Wellness', icon: Leaf },
+  { id: 'reels', title: 'Reels & Videos', icon: Video },
 ];
 
 export const SUB_CATEGORIES: Record<string, SubCategory[]> = {
@@ -428,6 +431,21 @@ export const SUB_CATEGORIES: Record<string, SubCategory[]> = {
     { id: 'family', title: 'Family Plan', icon: Users },
     { id: 'virtual-priest', title: 'Virtual Priest', icon: UserCheck },
     { id: 'ai-assistant', title: 'AI Vidhi Assistant', icon: Bot },
+  ],
+  'kids-family': [
+    { id: 'games', title: 'Spiritual Games', icon: Smile },
+    { id: 'stories', title: 'Storytelling Animations', icon: BookOpen },
+    { id: 'mantra-learning', title: 'Fun Mantra Learning', icon: Sparkles },
+  ],
+  ayurveda: [
+    { id: 'consult', title: 'Consult Doctors', icon: UserCheck },
+    { id: 'remedies', title: 'Buy Herbal Remedies', icon: ShoppingBasket },
+    { id: 'guidance', title: 'Lifestyle Guidance', icon: BookUser },
+  ],
+  reels: [
+    { id: 'shorts', title: 'Spiritual Shorts', icon: Video },
+    { id: 'ugc', title: 'User-Generated Content', icon: Users },
+    { id: 'sponsored', title: 'Sponsored Reels', icon: Gem },
   ],
 };
 
