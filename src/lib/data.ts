@@ -1,5 +1,5 @@
 
-import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation, MatrimonyProfile } from './types';
+import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation, MatrimonyProfile, Reel } from './types';
 import { 
   Sparkles, 
   ShoppingBasket, 
@@ -119,7 +119,7 @@ export const temples: Temple[] = [
     name: 'Kashi Vishwanath Temple, Varanasi',
     location: 'Varanasi, Uttar Pradesh',
     description: 'One of the most famous Hindu temples dedicated to Lord Shiva, located on the western bank of the holy river Ganga.',
-    imageUrl: 'https://images.unsplash.com/photo-1571563728642-08a1a37c86a2?q=80&w=600',
+    imageUrl: 'https://images.unsplash.com/photo-1571563728642-08a1a3tery-a2?q=80&w=600',
   },
   {
     id: 'temple-2',
@@ -366,6 +366,19 @@ export const matrimonyProfiles: MatrimonyProfile[] = [
             photos: ['https://placehold.co/400x600.png'], verified: { phone: true, id: false }
         }
     },
+];
+
+export const reelCategories = ['Satsang', 'Mantra', 'Darshan', 'Wisdom'];
+
+export const reels: Reel[] = [
+    { id: 'reel_1', permalink: 'https://www.instagram.com/reel/C8q-s8zS_0t/', category: 'Satsang' },
+    { id: 'reel_2', permalink: 'https://www.instagram.com/reel/C9Y_pN_Apy2/', category: 'Mantra' },
+    { id: 'reel_3', permalink: 'https://www.instagram.com/reel/C9Fp_v_S6yM/', category: 'Darshan' },
+    { id: 'reel_4', permalink: 'https://www.instagram.com/reel/C8_X2-6S3i4/', category: 'Wisdom' },
+    { id: 'reel_5', permalink: 'https://www.instagram.com/reel/C81c82_yABW/', category: 'Satsang' },
+    { id: 'reel_6', permalink: 'https://www.instagram.com/reel/C9E4gY8vSyP/', category: 'Mantra' },
+    { id: 'reel_7', permalink: 'https://www.instagram.com/reel/C9C5B2_Sj_G/', category: 'Darshan' },
+    { id: 'reel_8', permalink: 'https://www.instagram.com/reel/C8q-s8zS_0t/', category: 'Wisdom' },
 ];
 
 

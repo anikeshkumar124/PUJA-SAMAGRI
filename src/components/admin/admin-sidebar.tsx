@@ -17,6 +17,7 @@ import {
   List,
   BarChart3,
   LogOut,
+  Video,
 } from 'lucide-react';
 import { Icons } from '../icons';
 import { cn } from '@/lib/utils';
@@ -28,6 +29,7 @@ const navItems = [
   { href: '/admin/donations', icon: Heart, label: 'Donations' },
   { href: '/admin/users', icon: Users, label: 'Users & Admins' },
   { href: '/admin/analytics', icon: BarChart3, label: 'Analytics' },
+  { href: '/admin/reels', icon: Video, label: 'Reels' },
 ];
 
 export default function AdminSidebar() {

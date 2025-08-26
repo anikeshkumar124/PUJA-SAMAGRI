@@ -15,14 +15,6 @@ export interface Festival {
   description: string;
 }
 
-export interface Mantra {
-  id: string;
-  name: string;
-  translation: string;
-  mantra: string;
-  audioUrl: string;
-}
-
 export interface Temple {
   id: string;
   name: string;
@@ -119,6 +111,12 @@ export interface MatrimonyProfile {
             id: boolean;
         };
     };
+}
+
+export interface Reel {
+    id: string;
+    permalink: string;
+    category: 'Satsang' | 'Mantra' | 'Darshan' | 'Wisdom';
 }
 
 
