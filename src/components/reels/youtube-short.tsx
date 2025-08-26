@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { Volume2, VolumeX, Play, Pause, RefreshCw } from 'lucide-react';
+import { Volume2, VolumeX, Play, Pause } from 'lucide-react';
 import { Skeleton } from '../ui/skeleton';
 
 interface Short {
@@ -16,7 +16,7 @@ interface YouTubeShortProps {
 }
 
 export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
-  const [isMuted, setIsMuted] = useState(false);
+  const [isMuted, setIsMuted] = useState(true); // Start muted to allow autoplay
   const [isPlaying, setIsPlaying] = useState(false);
   const [showControls, setShowControls] = useState<'play' | 'pause' | 'mute' | 'unmute' | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -28,15 +28,14 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
     playerRef.current = event.target;
     if (isActive) {
       playerRef.current.playVideo();
-    } else {
-      playerRef.current.pauseVideo();
     }
     setIsLoading(false);
   }, [isActive]);
 
   const onPlayerStateChange = useCallback((event: any) => {
-    setIsPlaying(event.data === 1); // 1 is YT.PlayerState.PLAYING
-    if (event.data === 1 || event.data === 2) { // Playing or Paused
+    const playerState = event.data;
+    setIsPlaying(playerState === 1); // 1 is YT.PlayerState.PLAYING
+    if (playerState === 1 || playerState === 2) { // Playing or Paused
         setIsLoading(false);
     }
   }, []);
@@ -44,10 +43,12 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
   useEffect(() => {
     const createPlayer = () => {
         if (!playerContainerRef.current) return;
-        playerContainerRef.current.innerHTML = '';
+        
+        // Clean up previous player instance if it exists
         if (playerRef.current && typeof playerRef.current.destroy === 'function') {
             playerRef.current.destroy();
         }
+        playerContainerRef.current.innerHTML = ''; // Clear container
         
         const playerDiv = document.createElement('div');
         playerContainerRef.current?.appendChild(playerDiv);
@@ -77,16 +78,20 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
       } else {
         const tag = document.createElement('script');
         tag.src = 'https://www.youtube.com/iframe_api';
-        window.onYouTubeIframeAPIReady = () => {
-          createPlayer();
-        };
+        window.onYouTubeIframeAPIReady = createPlayer;
         const firstScriptTag = document.getElementsByTagName('script')[0];
         firstScriptTag.parentNode?.insertBefore(tag, firstScriptTag);
       }
+    } else {
+        if (playerRef.current && typeof playerRef.current.destroy === 'function') {
+            playerRef.current.destroy();
+            playerRef.current = null;
+        }
     }
     
+    // Cleanup on component unmount or when short becomes inactive
     return () => {
-        if (playerRef.current && typeof playerRef.current.destroy === 'function') {
+        if (!isActive && playerRef.current && typeof playerRef.current.destroy === 'function') {
             playerRef.current.destroy();
             playerRef.current = null;
         }
@@ -127,6 +132,7 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
 
   let lastTap = 0;
   const handleTap = (e: React.MouseEvent<HTMLDivElement>) => {
+    // Prevent event bubbling from buttons
     if ((e.target as HTMLElement).closest('button')) {
         return;
     }
@@ -146,7 +152,7 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
       
       <div 
         ref={playerContainerRef} 
-        className="w-full h-full aspect-[9/16] max-h-full max-w-[calc(100vh*9/16)] [&>iframe]:w-full [&>iframe]:h-full" 
+        className="w-full h-full max-h-full max-w-full [&>iframe]:w-full [&>iframe]:h-full" 
       />
       
       <div 
