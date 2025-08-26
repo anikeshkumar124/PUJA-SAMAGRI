@@ -109,9 +109,10 @@ export default function AdminPage() {
                   Add, edit, or reorder service categories on the homepage.
                 </CardDescription>
               </div>
-              <Button onClick={() => handleAction('Add Category', '')} size="sm" className="ml-auto gap-1">
-                  <PlusCircle className="h-4 w-4" />
-                  Add Category
+              <Button asChild size="sm" className="ml-auto gap-1">
+                <Link href="/admin/categories">
+                  Manage All
+                </Link>
               </Button>
             </CardHeader>
             <CardContent>
@@ -127,7 +128,7 @@ export default function AdminPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {CATEGORIES.slice(0, 7).map((category) => ( // Show first 7 for brevity
+                  {CATEGORIES.slice(0, 5).map((category) => ( // Show first 5 for brevity
                     <TableRow key={category.id}>
                       <TableCell>
                         <div className="flex items-center gap-3">
