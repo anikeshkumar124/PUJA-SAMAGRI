@@ -40,6 +40,7 @@ const formSchema = z.object({
 export default function AIPoojaAssistant() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<AIRitualAssistantOutput | null>(null);
+  const [activeAccordion, setActiveAccordion] = useState<string | undefined>(undefined);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -55,6 +56,7 @@ export default function AIPoojaAssistant() {
     try {
       const response = await aiRitualAssistant(values);
       setResult(response);
+      setActiveAccordion("item-1"); // Open the accordion when results are ready
     } catch (error) {
       console.error("Error calling AI Ritual Assistant:", error);
       // You could use a toast notification here to show the error
@@ -116,44 +118,44 @@ export default function AIPoojaAssistant() {
               </Button>
             </form>
           </Form>
-        
-            {result && (
-                <div className="mt-6">
-                <Accordion type="single" collapsible defaultValue="item-1">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger className="font-headline text-lg text-primary">View Your Ritual Guidance</AccordionTrigger>
-                        <AccordionContent className="space-y-6 pt-4">
-                            <div>
-                            <h3 className="font-bold text-lg mb-2 font-headline">Steps:</h3>
-                            <ol className="list-decimal list-inside space-y-4 text-sm">
-                                {result.steps.map((step) => (
-                                <li key={step.stepNumber} className="pl-2">
-                                    <span className="font-semibold">{`Step ${step.stepNumber}:`}</span> {step.instruction}
-                                </li>
-                                ))}
-                            </ol>
-                            </div>
-                            
-                            {result.mantra && (
-                            <div>
-                                <h3 className="font-bold text-lg mb-2 font-headline">Mantra:</h3>
-                                <p className="italic text-primary bg-primary/10 p-4 rounded-md">{result.mantra}</p>
-                            </div>
-                            )}
-                            
-                            {result.additionalNotes && (
-                            <div>
-                                <h3 className="font-bold text-lg mb-2 font-headline">Additional Notes:</h3>
-                                <p className="text-muted-foreground">{result.additionalNotes}</p>
-                            </div>
-                            )}
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
-                </div>
-            )}
         </CardContent>
       </Card>
+        
+      {result && (
+          <div className="mt-6">
+          <Accordion type="single" collapsible value={activeAccordion} onValueChange={setActiveAccordion}>
+              <AccordionItem value="item-1">
+                  <AccordionTrigger className="font-headline text-lg text-primary">View Your Ritual Guidance</AccordionTrigger>
+                  <AccordionContent className="space-y-6 pt-4">
+                      <div>
+                      <h3 className="font-bold text-lg mb-2 font-headline">Steps:</h3>
+                      <ol className="list-decimal list-inside space-y-4 text-sm">
+                          {result.steps.map((step) => (
+                          <li key={step.stepNumber} className="pl-2">
+                              <span className="font-semibold">{`Step ${step.stepNumber}:`}</span> {step.instruction}
+                          </li>
+                          ))}
+                      </ol>
+                      </div>
+                      
+                      {result.mantra && (
+                      <div>
+                          <h3 className="font-bold text-lg mb-2 font-headline">Mantra:</h3>
+                          <p className="italic text-primary bg-primary/10 p-4 rounded-md">{result.mantra}</p>
+                      </div>
+                      )}
+                      
+                      {result.additionalNotes && (
+                      <div>
+                          <h3 className="font-bold text-lg mb-2 font-headline">Additional Notes:</h3>
+                          <p className="text-muted-foreground">{result.additionalNotes}</p>
+                      </div>
+                      )}
+                  </AccordionContent>
+              </AccordionItem>
+          </Accordion>
+          </div>
+      )}
     </section>
   );
 }
