@@ -35,18 +35,35 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
   const onPlayerReady = useCallback((event: any) => {
     playerRef.current = event.target;
     if (isActive) {
-      if (isMuted) {
-        playerRef.current.mute();
-      } else {
-        playerRef.current.unMute();
-      }
       playerRef.current.playVideo();
     } else {
       playerRef.current.pauseVideo();
     }
-  }, [isActive, isMuted]);
+  }, [isActive]);
 
   useEffect(() => {
+    const createPlayer = () => {
+        if (playerRef.current && typeof playerRef.current.destroy === 'function') {
+            playerRef.current.destroy();
+        }
+        playerRef.current = new window.YT.Player(`youtube-player-${short.id}`, {
+            videoId: short.id,
+            playerVars: {
+                autoplay: 1,
+                controls: 0,
+                rel: 0,
+                loop: 1,
+                playlist: short.id,
+                playsinline: 1,
+                mute: isMuted ? 1 : 0,
+            },
+            events: {
+                'onReady': onPlayerReady,
+                'onStateChange': handleStateChange
+            },
+        });
+    }
+
     const loadPlayer = () => {
       if (!window.YT) {
         const tag = document.createElement('script');
@@ -60,21 +77,8 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
         createPlayer();
       }
     };
-
-    const createPlayer = () => {
-        if (playerRef.current && typeof playerRef.current.destroy === 'function') {
-            playerRef.current.destroy();
-        }
-        const player = new window.YT.Player(`youtube-player-${short.id}`, {
-            events: {
-            'onReady': onPlayerReady,
-            'onStateChange': handleStateChange
-            },
-        });
-        playerRef.current = player;
-    }
-
-    if(isActive) {
+    
+    if (isActive) {
         loadPlayer();
     }
     
@@ -84,7 +88,7 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
             playerRef.current = null;
         }
     };
-  }, [short.id, isActive, onPlayerReady, handleStateChange]);
+  }, [short.id, isActive, onPlayerReady, handleStateChange, isMuted]);
 
   useEffect(() => {
     if (playerRef.current && typeof playerRef.current.playVideo === 'function') {
@@ -115,14 +119,8 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
 
   const handleDoubleTap = () => {
     if (!playerRef.current) return;
-    if (isMuted) {
-      playerRef.current.unMute();
-      displayControls('unmute');
-    } else {
-      playerRef.current.mute();
-      displayControls('mute');
-    }
-    setIsMuted(!isMuted);
+    displayControls(isMuted ? 'unmute' : 'mute');
+    setIsMuted(!isMuted); // This will trigger a re-render with the new iframe URL
   };
 
   let lastTap = 0;
@@ -150,7 +148,7 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
             id={`youtube-player-${short.id}`}
             src={embedUrl}
             frameBorder="0"
-            allow="autoplay; encrypted-media"
+            allow="autoplay; encrypted-media; picture-in-picture"
             allowFullScreen
             className="w-full h-full absolute inset-0"
           />
@@ -174,7 +172,7 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
         </div>
       </div>
       
-      {/* Mute/Unmute Button (for non-touch devices) */}
+      {/* Mute/Unmute Button */}
       <div className="absolute top-4 right-4 z-10">
         <button onClick={handleDoubleTap} className="bg-black/50 p-2 rounded-full text-white">
             {isMuted ? <VolumeX size={20}/> : <Volume2 size={20}/>}
