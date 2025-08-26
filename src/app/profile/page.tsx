@@ -14,7 +14,8 @@ import {
     HeartHandshake, 
     Star, 
     Settings, 
-    LogOut 
+    LogOut,
+    Repeat
 } from 'lucide-react';
 import { useAuth } from '@/context/auth-context';
 import { Button } from '@/components/ui/button';
@@ -29,6 +30,7 @@ const profileSections = [
     { title: 'My Orders', icon: ShoppingBag, href: '/my-orders' },
     { title: 'My Consultations', icon: MessageSquare, href: '/my-consultations' },
     { title: 'My Trips', icon: Map, href: '/my-trips' },
+    { title: 'Jaap History', icon: Repeat, href: '/jaap/history' },
     { title: 'My Wellness', icon: Sprout, href: '/my-wellness' },
     { title: 'My Matches', icon: HeartHandshake, href: '/matrimony/matches' },
     { title: 'Karma Points', icon: Star, href: '/karma-points' },

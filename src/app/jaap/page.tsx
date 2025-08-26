@@ -3,31 +3,24 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Minus, Plus, Repeat } from 'lucide-react';
+import { ArrowLeft, Minus, Plus, Repeat, History } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import MainNav from '@/components/main-nav';
 import { NAV_ITEMS } from '@/lib/nav';
-import { useJaapCount } from '@/hooks/useJaapCount';
+import { useDailyMala } from '@/hooks/useDailyMala';
 import { cn } from '@/lib/utils';
 
 export default function JaapPage() {
-    const { count, loading, inc } = useJaapCount();
-    const [lastIncrementTime, setLastIncrementTime] = useState(0);
-
-    const handleIncrement = () => {
-        inc(1);
-        setLastIncrementTime(Date.now());
-    };
-    
-    const handleDecrement = () => {
-        // Allow undo only within 5 seconds of the last increment
-        if (Date.now() - lastIncrementTime < 5000) {
-            inc(-1);
-            setLastIncrementTime(0); // Prevent further decrements until next increment
-        }
-    }
+    const { 
+        todayCount, 
+        increment, 
+        canUndo, 
+        undo,
+        malasCompleted,
+        beadsTowardsNextMala
+    } = useDailyMala();
 
     return (
         <div className="flex flex-col min-h-screen bg-background">
@@ -45,6 +38,12 @@ export default function JaapPage() {
                             Naam Jaap
                         </h1>
                     </div>
+                     <Button variant="ghost" size="icon" asChild className="ml-auto">
+                        <Link href="/jaap/history">
+                            <History className="h-5 w-5" />
+                            <span className="sr-only">Jaap History</span>
+                        </Link>
+                    </Button>
                 </div>
             </header>
 
@@ -56,29 +55,40 @@ export default function JaapPage() {
                     </CardHeader>
                     <CardContent className="space-y-6">
                         <div 
-                            onClick={handleIncrement}
+                            onClick={increment}
                             className="relative w-48 h-48 mx-auto bg-gradient-to-br from-orange-400 to-amber-500 rounded-full flex items-center justify-center cursor-pointer shadow-lg transition-transform transform hover:scale-105 active:scale-95"
                         >
                              <div className="absolute inset-2 bg-gradient-to-br from-amber-300 to-orange-400 rounded-full opacity-50 blur-md"></div>
                             <span 
                                 className="text-6xl font-bold text-white drop-shadow-md transition-all duration-200"
-                                key={count} // Remounts on change to trigger animation
+                                key={todayCount} // Remounts on change to trigger animation
                             >
-                                {loading ? '...' : count}
+                                {todayCount}
                             </span>
+                        </div>
+                        
+                        <div className="grid grid-cols-2 gap-4 text-center">
+                            <div>
+                                <p className="text-sm text-muted-foreground">Malas Completed</p>
+                                <p className="text-2xl font-bold">{malasCompleted}</p>
+                            </div>
+                            <div>
+                                <p className="text-sm text-muted-foreground">Next Mala</p>
+                                <p className="text-2xl font-bold">{beadsTowardsNextMala} / 108</p>
+                            </div>
                         </div>
 
                         <div className="flex items-center justify-center gap-4">
-                             <Button onClick={handleIncrement} size="lg" className="w-32">
+                             <Button onClick={increment} size="lg" className="w-32">
                                 <Plus className="mr-2 h-5 w-5" />
                                 Jaap
                             </Button>
                              <Button 
-                                onClick={handleDecrement} 
+                                onClick={undo} 
                                 variant="outline"
                                 size="lg"
-                                className={cn("w-32", lastIncrementTime === 0 || Date.now() - lastIncrementTime >= 5000 ? "opacity-50 cursor-not-allowed" : "")}
-                                disabled={lastIncrementTime === 0 || Date.now() - lastIncrementTime >= 5000}
+                                className={cn("w-32", !canUndo && "opacity-50 cursor-not-allowed")}
+                                disabled={!canUndo}
                             >
                                 <Minus className="mr-2 h-5 w-5" />
                                 Undo
