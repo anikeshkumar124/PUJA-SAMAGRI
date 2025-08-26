@@ -33,8 +33,6 @@ import { NAV_ITEMS } from '@/lib/nav';
 import AIPoojaAssistant from '@/components/ai-pooja-assistant';
 import Autoplay from "embla-carousel-autoplay"
 import BhaktAI from '@/components/bhakt-ai';
-import { generateMantra } from '@/app/actions';
-import type { GenerateMantraOutput } from '@/ai/flows/mantra-generator-flow';
 
 const festivalBanners = [
   { id: 'banner-1', title: 'Sacred Temple Darshan', subtitle: 'Experience divine presence from the holiest temples.', imageUrl: 'https://picsum.photos/1080/600', hint: 'temple india', href: '/category/donations' },
@@ -60,24 +58,6 @@ export default function PujaConnectApp() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const router = useRouter();
-  const [mantraOfTheDay, setMantraOfTheDay] = useState<GenerateMantraOutput | null>(null);
-  const [loadingMantra, setLoadingMantra] = useState(true);
-
-  useEffect(() => {
-    async function fetchMantra() {
-      try {
-        setLoadingMantra(true);
-        const mantra = await generateMantra();
-        setMantraOfTheDay(mantra);
-      } catch (error) {
-        console.error("Failed to generate mantra:", error);
-        // Fallback or error display logic
-      } finally {
-        setLoadingMantra(false);
-      }
-    }
-    fetchMantra();
-  }, []);
 
   // Audio player logic removed as we don't have a dynamic audio source yet
 
@@ -203,75 +183,6 @@ export default function PujaConnectApp() {
               </div>
             </form>
           </div>
-
-          {/* Divine Mantra Sanctuary */}
-          <Card className="relative overflow-hidden border-2 border-orange-300/50 shadow-2xl bg-gradient-to-br from-white via-orange-50 to-rose-50 backdrop-blur-sm">
-            <div className="absolute inset-0 bg-gradient-to-br from-orange-100/20 via-red-100/20 to-pink-100/20"></div>
-            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-orange-400 via-red-400 to-pink-400"></div>
-            
-            <CardContent className="relative p-12 text-center">
-              {/* Sacred Header */}
-              <div className="mb-8">
-                <div className="flex items-center justify-center space-x-4 mb-4">
-                  <div className="w-16 h-1 bg-gradient-to-r from-orange-400 to-red-400 rounded-full"></div>
-                  <Star className="h-8 w-8 text-orange-500 animate-pulse drop-shadow-lg" />
-                  <h3 className="text-4xl font-bold bg-gradient-to-r from-orange-700 via-red-600 to-pink-600 bg-clip-text text-transparent" style={{fontFamily: 'serif'}}>
-                    आज का पावन मंत्र
-                  </h3>
-                  <Star className="h-8 w-8 text-red-500 animate-pulse drop-shadow-lg" />
-                  <div className="w-16 h-1 bg-gradient-to-r from-red-400 to-pink-400 rounded-full"></div>
-                </div>
-                <p className="text-orange-600 text-lg font-medium">Sacred Mantra of the Day</p>
-              </div>
-
-              {/* Mantra Display */}
-              <div className="bg-gradient-to-r from-orange-50 to-red-50 p-8 rounded-3xl border border-orange-200/50 shadow-inner mb-8 min-h-[220px] flex flex-col justify-center">
-                {loadingMantra ? (
-                   <div className="flex flex-col items-center gap-4">
-                        <Loader2 className="h-8 w-8 text-primary animate-spin" />
-                        <p className="text-muted-foreground">Generating a divine mantra for you...</p>
-                    </div>
-                ) : mantraOfTheDay ? (
-                  <>
-                    <p className="text-4xl font-bold text-red-800 mb-4 leading-relaxed drop-shadow-sm" style={{fontFamily: 'serif', letterSpacing: '2px'}}>
-                      {mantraOfTheDay.mantra}
-                    </p>
-                    <div className="flex items-center justify-center space-x-2 mb-4">
-                      <div className="w-8 h-0.5 bg-gradient-to-r from-orange-400 to-red-400"></div>
-                      <Gem className="h-4 w-4 text-orange-500" />
-                      <div className="w-8 h-0.5 bg-gradient-to-r from-red-400 to-pink-400"></div>
-                    </div>
-                    <p className="text-xl text-orange-700 italic font-medium">
-                      "{mantraOfTheDay.translation}"
-                    </p>
-                  </>
-                ) : (
-                  <p className="text-muted-foreground">Could not load mantra. Please try again later.</p>
-                )}
-              </div>
-
-              {/* Premium Play Button (Disabled for now) */}
-              <div className="relative">
-                <div className="absolute -inset-2 bg-gradient-to-r from-orange-400 to-red-400 rounded-full blur opacity-30 animate-pulse"></div>
-                <Button 
-                  size="lg"
-                  className="relative bg-gradient-to-r from-orange-600 via-red-600 to-pink-600 hover:from-orange-700 hover:via-red-700 hover:to-pink-700 text-white font-bold py-4 px-12 rounded-full shadow-2xl transform hover:scale-105 transition-all duration-300 border-2 border-white/20"
-                  disabled={true}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent rounded-full"></div>
-                  <Play className="h-6 w-6 mr-3" />
-                  <span className="text-lg">Listen (Coming Soon)</span>
-                </Button>
-              </div>
-
-              {/* Sacred decoration */}
-              <div className="flex justify-center space-x-8 mt-8">
-                <div className="text-4xl text-orange-400 opacity-60 animate-bounce">🪔</div>
-                <div className="text-5xl text-red-400 opacity-70 animate-pulse">🕉️</div>
-                <div className="text-4xl text-pink-400 opacity-60 animate-bounce delay-1000">🪔</div>
-              </div>
-            </CardContent>
-          </Card>
 
           {/* Luxurious Banner Carousel */}
           <div className="space-y-6">
