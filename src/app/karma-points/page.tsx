@@ -1,10 +1,13 @@
 
+"use client";
+
 import Link from 'next/link';
 import { ArrowLeft, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import withAuth from '@/components/with-auth';
 
-export default function KarmaPointsPage() {
+function KarmaPointsPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur-sm">
@@ -42,3 +45,5 @@ export default function KarmaPointsPage() {
     </div>
   );
 }
+
+export default withAuth(KarmaPointsPage);
