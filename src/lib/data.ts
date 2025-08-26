@@ -364,6 +364,7 @@ export const CATEGORIES: Category[] = [
   { id: 'donations', title: 'Donations & Temple Services', icon: HeartHandshake },
   { id: 'matrimony', title: 'Matrimony', icon: HeartHandshake },
   { id: 'travel', title: 'Travel & Darshan', icon: Map },
+  { id: 'yoga-meditation', title: 'Yoga & Meditation', icon: Sprout },
   { id: 'learning', title: 'Learning & Content', icon: BookOpen },
   { id: 'festivals', title: 'Festivals & Calendar', icon: CalendarDays },
   { id: 'community', title: 'Community & Social', icon: Users },
