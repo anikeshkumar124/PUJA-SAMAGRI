@@ -1,5 +1,4 @@
 
-
 import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation } from './types';
 import { 
   Sparkles, 
@@ -362,6 +361,7 @@ export const CATEGORIES: Category[] = [
   { id: 'samagri', title: 'Samagri & Kits', icon: ShoppingBasket },
   { id: 'priests', title: 'Priests & Experts', icon: BookUser },
   { id: 'donations', title: 'Donations & Temple Services', icon: HeartHandshake },
+  { id: 'matrimony', title: 'Matrimony', icon: HeartHandshake },
   { id: 'learning', title: 'Learning & Content', icon: BookOpen },
   { id: 'festivals', title: 'Festivals & Calendar', icon: CalendarDays },
   { id: 'community', title: 'Community & Social', icon: Users },
