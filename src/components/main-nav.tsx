@@ -6,6 +6,7 @@ import Link from 'next/link';
 import type { NavItem } from '@/lib/nav';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { useJaapCount } from '@/hooks/useJaapCount';
 
 interface MainNavProps {
   items: NavItem[];
@@ -13,8 +14,10 @@ interface MainNavProps {
 
 export default function MainNav({ items }: MainNavProps) {
   const pathname = usePathname();
+  const { count, loading } = useJaapCount();
 
   const isReelsPage = pathname === '/reels';
+  const displayCount = count > 999 ? '999+' : count;
 
   return (
     <nav className={cn(
@@ -32,15 +35,25 @@ export default function MainNav({ items }: MainNavProps) {
               key={item.id}
               variant="ghost"
               className={cn(
-                'flex h-auto flex-col items-center justify-center gap-1 p-2 text-muted-foreground transition-colors hover:bg-transparent w-full',
+                'relative flex h-auto flex-col items-center justify-center gap-1 p-2 text-muted-foreground transition-colors hover:bg-transparent w-full',
                 isReelsPage ? "text-gray-400 hover:text-white" : "hover:text-primary",
                 isActive && (isReelsPage ? "text-white" : "text-primary")
               )}
-              aria-label={item.label}
+              aria-label={item.id === 'profile' ? `Profile (Naam Jaap count: ${count})` : item.label}
               asChild
             >
               <Comp {...compProps}>
-                <item.icon className="h-6 w-6" />
+                <div className="relative">
+                  <item.icon className="h-6 w-6" />
+                  {item.id === 'profile' && !loading && count > 0 && (
+                     <span
+                      className="absolute -top-2 -right-3 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-orange-500 px-1.5 text-[10px] font-bold text-white"
+                      aria-live="polite"
+                    >
+                      {displayCount}
+                    </span>
+                  )}
+                </div>
                 <span className="text-xs font-medium">{item.label}</span>
               </Comp>
             </Button>
