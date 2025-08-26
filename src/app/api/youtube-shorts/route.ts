@@ -1,45 +1,80 @@
 
 import { NextRequest, NextResponse } from 'next/server';
+import { google } from 'googleapis';
 
-const API_KEY = process.env.YOUTUBE_API_KEY;
-const PLAYLIST_ID = 'UUshr-03j7sW-tAI-8S-zNBw'; // Channel's "uploads" playlist ID
-const BASE_URL = 'https://www.googleapis.com/youtube/v3/playlistItems';
+const YOUTUBE_API_KEY = process.env.YOUTUBE_API_KEY;
+const CHANNEL_ID = 'UCEk1jBxAl6fe-_G37G7huQA';
+const UPLOADS_PLAYLIST_ID = CHANNEL_ID.replace(/^UC/, 'UU');
+
+const youtube = google.youtube({
+  version: 'v3',
+  auth: YOUTUBE_API_KEY,
+});
+
+// Helper to parse ISO 8601 duration
+const parseDuration = (duration: string) => {
+    const match = duration.match(/PT(\d+H)?(\d+M)?(\d+S)?/);
+    if (!match) return 0;
+    const hours = (parseInt(match[1]) || 0);
+    const minutes = (parseInt(match[2]) || 0);
+    const seconds = (parseInt(match[3]) || 0);
+    return hours * 3600 + minutes * 60 + seconds;
+}
 
 export async function GET(request: NextRequest) {
-  if (!API_KEY) {
+  if (!YOUTUBE_API_KEY) {
     return NextResponse.json({ error: 'YouTube API key is not configured.' }, { status: 500 });
   }
 
   const { searchParams } = new URL(request.url);
-  const pageToken = searchParams.get('pageToken') || '';
-
-  const url = `${BASE_URL}?part=snippet&playlistId=${PLAYLIST_ID}&maxResults=10&key=${API_KEY}&pageToken=${pageToken}`;
+  const pageToken = searchParams.get('pageToken') || undefined;
 
   try {
-    const response = await fetch(url, {
-      next: { revalidate: 3600 } // Cache for 1 hour
+    // 1. Fetch video IDs from the uploads playlist
+    const playlistResponse = await youtube.playlistItems.list({
+        part: ['contentDetails'],
+        playlistId: UPLOADS_PLAYLIST_ID,
+        maxResults: 20, // Fetch more initially to account for filtering
+        pageToken: pageToken,
     });
+    
+    const videoIds = playlistResponse.data.items
+        ?.map(item => item.contentDetails?.videoId)
+        .filter((id): id is string => !!id);
 
-    if (!response.ok) {
-      const errorData = await response.json();
-      console.error('YouTube API Error:', errorData);
-      const errorMessage = errorData.error?.message || 'Failed to fetch data from YouTube API.';
-      return NextResponse.json({ error: errorMessage }, { status: response.status });
+    if (!videoIds || videoIds.length === 0) {
+        return NextResponse.json({
+            shorts: [],
+            nextPageToken: playlistResponse.data.nextPageToken,
+        });
     }
 
-    const data = await response.json();
+    // 2. Fetch video details to filter by duration
+    const videosResponse = await youtube.videos.list({
+        part: ['snippet', 'contentDetails'],
+        id: videoIds,
+        maxResults: videoIds.length,
+    });
 
-    const shorts = data.items.map((item: any) => ({
-      id: item.snippet.resourceId.videoId,
-      title: item.snippet.title,
-    }));
+    // 3. Filter for videos that are 60 seconds or less
+    const shorts = (videosResponse.data.items || [])
+        .filter(item => {
+            const duration = item.contentDetails?.duration;
+            return duration ? parseDuration(duration) <= 60 : false;
+        })
+        .map(item => ({
+            id: item.id!,
+            title: item.snippet?.title || 'Untitled Short',
+        }));
 
     return NextResponse.json({
       shorts,
-      nextPageToken: data.nextPageToken,
+      nextPageToken: playlistResponse.data.nextPageToken,
     });
-  } catch (error) {
-    console.error('Server-side fetch error:', error);
-    return NextResponse.json({ error: 'An internal server error occurred.' }, { status: 500 });
+
+  } catch (error: any) {
+    console.error('Server-side fetch error:', error.response?.data?.error || error.message);
+    const errorMessage = error.response?.data?.error?.message || 'An internal server error occurred.';
+    return NextResponse.json({ error: errorMessage }, { status: 500 });
   }
 }
