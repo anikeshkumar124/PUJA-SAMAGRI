@@ -4,6 +4,7 @@
 import YouTube from 'react-youtube';
 import { cartoonEpisodes } from '@/lib/data';
 import { Card, CardContent } from '@/components/ui/card';
+import type { YouTubeProps } from 'react-youtube';
 
 export default function VideoGallery() {
   const featuredVideo = cartoonEpisodes[0];
@@ -16,7 +17,9 @@ export default function VideoGallery() {
     );
   }
 
-  const opts = {
+  const opts: YouTubeProps['opts'] = {
+    height: '100%',
+    width: '100%',
     playerVars: {
       autoplay: 0,
       rel: 0,
