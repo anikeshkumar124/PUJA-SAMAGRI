@@ -1,22 +1,22 @@
 
 "use client";
 
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import YouTube from 'react-youtube';
 import { Card, CardContent } from '@/components/ui/card';
 import type { YouTubeProps } from 'react-youtube';
-import { Loader2, AlertTriangle } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 
 const PLAYLIST_ID = 'PLwO2Kfa63UMa1Nipd4tmRkFGQcbq3XAa8';
 
 export default function VideoGallery() {
   const [loading, setLoading] = useState(true);
+  const [videoId, setVideoId] = useState<string | null>(null);
 
   const onPlayerReady: YouTubeProps['onReady'] = (event) => {
-    // access to player in all event handlers via event.target
     setLoading(false);
   };
-  
+
   const onError: YouTubeProps['onError'] = (event) => {
     console.error("YouTube Player Error", event.data);
     setLoading(false);
@@ -26,8 +26,8 @@ export default function VideoGallery() {
     height: '100%',
     width: '100%',
     playerVars: {
-      autoplay: 1,
-      mute: 1, // Autoplay requires mute in most browsers
+      autoplay: 0, // Autoplay is OFF
+      mute: 0,     // Mute is OFF
       listType: 'playlist',
       list: PLAYLIST_ID,
     },
