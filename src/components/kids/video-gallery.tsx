@@ -17,11 +17,18 @@ export default function VideoGallery() {
     );
   }
 
+  const onPlayerReady: YouTubeProps['onReady'] = (event) => {
+    // access to player in all event handlers via event.target
+    event.target.mute();
+    event.target.playVideo();
+  }
+
   const opts: YouTubeProps['opts'] = {
     height: '100%',
     width: '100%',
     playerVars: {
-      autoplay: 0,
+      // https://developers.google.com/youtube/player_parameters
+      autoplay: 1,
       rel: 0,
       modestbranding: 1,
     },
@@ -38,6 +45,7 @@ export default function VideoGallery() {
             <YouTube
               videoId={featuredVideo.videoId}
               opts={opts}
+              onReady={onPlayerReady}
               className="w-full h-full"
             />
           </div>
