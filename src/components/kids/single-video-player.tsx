@@ -3,7 +3,7 @@
 
 import { Card, CardContent } from '@/components/ui/card';
 
-const VIDEO_ID = '7lkhBYSu4wM';
+const VIDEO_ID = 'B_enxfU7a_o';
 
 export default function SingleVideoPlayer() {
   const embedUrl = `https://www.youtube.com/embed/${VIDEO_ID}`;
