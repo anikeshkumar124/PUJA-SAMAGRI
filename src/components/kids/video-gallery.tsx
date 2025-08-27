@@ -6,7 +6,8 @@ import { Card, CardContent } from '@/components/ui/card';
 const PLAYLIST_ID = 'PLwO2Kfa63UMa1Nipd4tmRkFGQcbq3XAa8';
 
 export default function VideoGallery() {
-  const embedUrl = `https://www.youtube.com/embed/videoseries?list=${PLAYLIST_ID}&autoplay=1&mute=1`;
+  // Removed autoplay=1 and mute=1 to ensure sound is on when the user clicks play.
+  const embedUrl = `https://www.youtube.com/embed/videoseries?list=${PLAYLIST_ID}`;
 
   return (
     <section className="space-y-6 max-w-4xl mx-auto">
@@ -22,16 +23,15 @@ export default function VideoGallery() {
               src={embedUrl}
               title="YouTube Playlist Player"
               frameBorder="0"
-              allow="autoplay; encrypted-media; picture-in-picture"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
               className="absolute top-0 left-0 w-full h-full"
             ></iframe>
           </div>
         </CardContent>
       </Card>
-      <div className="text-center text-sm text-muted-foreground">
-          <p>This player will automatically play through the playlist.</p>
-          <p>Sound is muted by default due to browser autoplay policies. Click the speaker icon on the player to unmute.</p>
+       <div className="text-center text-sm text-muted-foreground">
+          <p>Click the play button to start the video with sound.</p>
       </div>
     </section>
   );
