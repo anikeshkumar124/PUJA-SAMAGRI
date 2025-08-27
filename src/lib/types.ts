@@ -153,3 +153,43 @@ export interface SubSubCategory {
   reviews?: number;
   tags?: string[];
 }
+
+export interface Destination {
+  slug: string;
+  title: string;
+  state: string;
+  bestMonths: string[];
+  about: string;
+  templeRules: string[];
+  coords: { lat: number; lng: number };
+  coverUrl: string;
+}
+
+export interface TravelPackage {
+  id: string;
+  destination: string;
+  name: string;
+  durationDays: number;
+  startingFrom: number;
+  inclusions: string[];
+  exclusions: string[];
+  itinerary: { day: number; title: string }[];
+  options: { stay: string[] };
+  addons: { id: string; name: string; price: number }[];
+  operator: { id: string; name: string; verified: boolean };
+  rating: number;
+  imageUrl: string;
+}
+
+export interface Booking {
+  bookingId: string;
+  packageId: string;
+  userId: string;
+  dates: { start: string; end: string };
+  travelers: { name: string; age: number; idType: string }[];
+  choices: { transport: string; stay: string; addons: string[] };
+  amount: { base: number; addons: number; tax: number; total: number };
+  payment: { mode: string; status: string; txnId: string };
+  status: 'confirmed' | 'pending' | 'cancelled';
+  qrPass: string;
+}

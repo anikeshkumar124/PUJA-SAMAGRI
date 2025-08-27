@@ -18,6 +18,7 @@ import {
   BarChart3,
   LogOut,
   Video,
+  Map,
 } from 'lucide-react';
 import { Icons } from '../icons';
 import { cn } from '@/lib/utils';
@@ -27,6 +28,7 @@ const navItems = [
   { href: '/admin/categories', icon: List, label: 'Categories' },
   { href: '/admin/orders', icon: Package, label: 'Orders & Bookings' },
   { href: '/admin/donations', icon: Heart, label: 'Donations' },
+  { href: '/admin/travel', icon: Map, label: 'Travel' },
   { href: '/admin/users', icon: Users, label: 'Users & Admins' },
   { href: '/admin/analytics', icon: BarChart3, label: 'Analytics' },
 ];

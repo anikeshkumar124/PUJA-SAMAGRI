@@ -1,5 +1,5 @@
 
-import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation, MatrimonyProfile, Reel } from './types';
+import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation, MatrimonyProfile, Reel, Destination, TravelPackage, Booking } from './types';
 import { 
   Sparkles, 
   ShoppingBasket, 
@@ -517,3 +517,99 @@ export const SUB_SUB_CATEGORIES: Record<string, Record<string, SubSubCategory[]>
     ]
   }
 };
+
+export const destinations: Destination[] = [
+    {
+      slug: "kedarnath",
+      title: "Kedarnath Temple",
+      state: "Uttarakhand",
+      bestMonths: ["May", "Jun", "Sep", "Oct"],
+      about: "One of the twelve Jyotirlingas, the sacred abode of Lord Shiva, nestled in the Himalayas.",
+      templeRules: ["No photography inside sanctum", "Satvik food only", "Dress modestly"],
+      coords: { lat: 30.735, lng: 79.067 },
+      coverUrl: "https://picsum.photos/1200/800"
+    },
+    {
+      slug: "vaishno-devi",
+      title: "Vaishno Devi",
+      state: "Jammu & Kashmir",
+      bestMonths: ["Mar", "Apr", "Sep", "Oct"],
+      about: "A holy pilgrimage for the worshippers of Goddess Durga, located in the Trikuta Mountains.",
+      templeRules: ["Carry valid ID", "No leather items", "Video recording is prohibited"],
+      coords: { lat: 33.030, lng: 74.948 },
+      coverUrl: "https://picsum.photos/1200/800"
+    },
+     {
+      slug: "varanasi",
+      title: "Varanasi",
+      state: "Uttar Pradesh",
+      bestMonths: ["Oct", "Nov", "Feb", "Mar"],
+      about: "The spiritual capital of India, famous for the Kashi Vishwanath Temple and Ganga Aarti.",
+      templeRules: ["Respect local customs", "Photography might be restricted"],
+      coords: { lat: 25.317, lng: 82.973 },
+      coverUrl: "https://picsum.photos/1200/800"
+    }
+];
+
+export const travelPackages: TravelPackage[] = [
+    {
+      id: "pkg_kedar_5d4n",
+      destination: "kedarnath",
+      name: "Divine Kedarnath Yatra (5D/4N)",
+      durationDays: 5,
+      startingFrom: 12999,
+      inclusions: ["3-Star Hotel Stay", "Daily Satvik Meals", "AC Bus Transport", "Darshan Pass"],
+      exclusions: ["Flights to Haridwar", "Helicopter/Pony Charges", "Personal expenses"],
+      itinerary: [{ day: 1, title: "Haridwar arrival & Ganga Aarti" }, { day: 2, title: "Drive to Gaurikund" }, {day: 3, title: "Trek to Kedarnath & Darshan"}, {day: 4, title: "Return to Gaurikund"}, {day: 5, title: "Drive back to Haridwar"}],
+      options: { stay: ["Dharamshala", "2-Star", "3-Star"] },
+      addons: [{ id: "vip_darshan", name: "VIP Darshan", price: 1500 }, { id: "palki", name: "Palki Service", price: 5000 }],
+      operator: { id: "op_001", name: "Shiv Yatra Pvt Ltd", verified: true },
+      rating: 4.8,
+      imageUrl: "https://picsum.photos/800/600"
+    },
+    {
+      id: "pkg_vaishno_3d2n",
+      destination: "vaishno-devi",
+      name: "Vaishno Devi Darshan (3D/2N)",
+      durationDays: 3,
+      startingFrom: 7999,
+      inclusions: ["Hotel in Katra", "Breakfast & Dinner", "Helicopter Tickets (to & fro)", "Yatra Slip"],
+      exclusions: ["Flights to Jammu", "Pony/Palki services", "Lunch"],
+      itinerary: [{ day: 1, title: "Jammu arrival, transfer to Katra" }, { day: 2, title: "Helicopter to Sanjichhat & Darshan" }, {day: 3, title: "Departure from Jammu"}],
+      options: { stay: ["Budget Hotel", "3-Star", "4-Star"] },
+      addons: [{ id: "special_aarti", name: "Attka Aarti", price: 2100 }],
+      operator: { id: "op_002", name: "Mata Darshan Tours", verified: true },
+      rating: 4.9,
+      imageUrl: "https://picsum.photos/800/600"
+    },
+    {
+      id: "pkg_varanasi_2d1n",
+      destination: "varanasi",
+      name: "Varanasi Spiritual Weekend",
+      durationDays: 2,
+      startingFrom: 4999,
+      inclusions: ["Hotel near Ghats", "Breakfast", "Guided Temple Tour", "Evening Ganga Aarti by boat"],
+      exclusions: ["Train/Flight tickets", "Pooja fees", "Lunches/Dinners"],
+      itinerary: [{ day: 1, title: "Arrival, Sarnath tour & Ganga Aarti" }, { day: 2, title: "Morning boat ride, Temple tour & departure" }],
+      options: { stay: ["Guesthouse", "3-Star Hotel", "Heritage Hotel"] },
+      addons: [{ id: "special_pooja_kashi", name: "Special Pooja at Kashi Vishwanath", price: 2500 }],
+      operator: { id: "op_003", name: "Ganga Journeys", verified: false },
+      rating: 4.5,
+      imageUrl: "https://picsum.photos/800/600"
+    }
+];
+
+export const bookings: Booking[] = [
+    {
+      bookingId: "trv_2025_00123",
+      packageId: "pkg_kedar_5d4n",
+      userId: "usr_77",
+      dates: { start: "2025-09-10", end: "2025-09-14" },
+      travelers: [{ name: "Arjun Sharma", age: 29, idType: "Aadhaar" }],
+      choices: { transport: "Bus", stay: "3-Star", addons: ["vip_darshan"] },
+      amount: { base: 12999, addons: 1500, tax: 2610, total: 17109 },
+      payment: { mode: "UPI", status: "paid", txnId: "rzp_abc123" },
+      status: "confirmed",
+      qrPass: "/qr/trv_2025_00123.png"
+    }
+];

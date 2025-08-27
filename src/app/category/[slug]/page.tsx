@@ -14,6 +14,7 @@ const customLinks: Record<string, string> = {
   'kids-family': '/kids-family',
   'ayurveda': '/ayurveda',
   'reels': '/reels',
+  'travel': '/travel',
 };
 
 const subCategoryCustomLinks: Record<string, Record<string, string>> = {
