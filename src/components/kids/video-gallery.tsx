@@ -1,7 +1,6 @@
 
 "use client";
 
-import { useState } from 'react';
 import YouTube from 'react-youtube';
 import { cartoonEpisodes } from '@/lib/data';
 import { Card, CardContent } from '@/components/ui/card';
@@ -18,8 +17,6 @@ export default function VideoGallery() {
   }
 
   const opts = {
-    height: '100%',
-    width: '100%',
     playerVars: {
       autoplay: 0,
       rel: 0,
@@ -32,13 +29,13 @@ export default function VideoGallery() {
       <h2 className="text-3xl font-bold text-center font-headline">
         {featuredVideo.title}
       </h2>
-      <Card className="max-w-4xl mx-auto">
-        <CardContent className="p-2">
-          <div className="aspect-video relative">
+      <Card className="max-w-4xl mx-auto overflow-hidden">
+        <CardContent className="p-0">
+          <div className="aspect-video w-full">
             <YouTube
               videoId={featuredVideo.videoId}
               opts={opts}
-              className="absolute top-0 left-0 w-full h-full rounded-lg overflow-hidden"
+              className="w-full h-full"
             />
           </div>
         </CardContent>
