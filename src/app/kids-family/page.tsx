@@ -12,6 +12,7 @@ import {
   List,
   RefreshCw,
   Sparkles,
+  BookOpen,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,6 +27,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import VideoGallery from "@/components/kids/video-gallery";
+import SingleVideoPlayer from "@/components/kids/single-video-player";
 
 export default function KidsFamilyPage() {
   // Local UI state (non-invasive, doesn't assume VideoGallery props)
@@ -164,7 +166,7 @@ export default function KidsFamilyPage() {
       </section>
 
       <main className="flex-1">
-        <div className="container py-6">
+        <div className="container py-6 space-y-12">
           {/* Toolbar helper text */}
           {(query || tagFilter || ageFilter !== "All ages") && (
             <div className="mb-4 text-sm text-muted-foreground">
@@ -197,31 +199,30 @@ export default function KidsFamilyPage() {
             transition={{ duration: 0.3 }}
             className="rounded-2xl border bg-background p-3 shadow-sm md:p-4"
           >
-            {/*
-              We don't assume specific props for <VideoGallery/>. If it supports
-              search or filters, you can pass them like:
-              <VideoGallery query={query} layout={layout} ageFilter={ageFilter} tag={tagFilter} />
-            */}
             <VideoGallery />
           </motion.div>
-
-          {/* Empty state (conditionally render in your VideoGallery when no results) */}
-          {/* Example markup provided here if you need a drop-in: */}
-          {/*
-          {false && (
-            <div className="mt-6 rounded-2xl border bg-background p-10 text-center">
-              <Users className="mx-auto mb-3 h-8 w-8 text-muted-foreground" />
-              <h3 className="text-lg font-semibold">No videos found</h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Try clearing filters or searching something else.
-              </p>
-              <div className="mt-4 flex justify-center gap-2">
-                <Button onClick={() => { setQuery(""); setTagFilter(null); setAgeFilter("All ages"); }}>Clear filters</Button>
-                <Button variant="outline">Explore popular</Button>
-              </div>
+          
+          {/* New Single Video Section */}
+          <Separator />
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: 0.2 }}
+            className="space-y-4"
+          >
+             <div className="text-center">
+                <h2 className="font-headline text-2xl font-bold tracking-tight md:text-3xl flex items-center justify-center gap-2">
+                    <BookOpen className="h-8 w-8 text-primary"/> A Special Story
+                </h2>
+                <p className="mt-2 text-sm text-muted-foreground">
+                    Learn about the history of the Ram Mandir.
+                </p>
             </div>
-          )}
-          */}
+            <div className="rounded-2xl border bg-background p-3 shadow-sm md:p-4">
+                <SingleVideoPlayer />
+            </div>
+          </motion.div>
+
         </div>
       </main>
 
