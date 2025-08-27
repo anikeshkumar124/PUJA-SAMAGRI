@@ -369,12 +369,12 @@ export const matrimonyProfiles: MatrimonyProfile[] = [
 ];
 
 export const cartoonEpisodes: CartoonEpisode[] = [
-  { id: 'jjc-01', videoId: '-O_-J0fkhg', title: 'The Story of Lord Jagannath\'s Birth' },
-  { id: 'jjc-02', videoId: 'iY41n34-a-k', title: 'The Divine Nabakalebara Ceremony' },
-  { id: 'jjc-03', videoId: 'q-F9Q058U6c', title: 'Rath Yatra: The Festival of Chariots' },
-  { id: 'jjc-04', videoId: 'Kz1s4L8rC-A', title: 'The Legend of Kanchi Abhijan' },
-  { id: 'jjc-05', videoId: 'h5I5R8n-p9U', title: 'Mahaprasad: The Holy Food of Jagannath' },
-  { id: 'jjc-06', videoId: 'y-h_sJzH-wA', title: 'The Story of Bhakta Salabega' },
+  { id: 'jjc-01', videoId: '-O_-J0fkhg', title: 'The Story of Lord Jagannath\'s Birth', thumbnail: 'https://i.ytimg.com/vi/-O_-J0fkhg/mqdefault.jpg' },
+  { id: 'jjc-02', videoId: 'iY41n34-a-k', title: 'The Divine Nabakalebara Ceremony', thumbnail: 'https://i.ytimg.com/vi/iY41n34-a-k/mqdefault.jpg' },
+  { id: 'jjc-03', videoId: 'q-F9Q058U6c', title: 'Rath Yatra: The Festival of Chariots', thumbnail: 'https://i.ytimg.com/vi/q-F9Q058U6c/mqdefault.jpg' },
+  { id: 'jjc-04', videoId: 'Kz1s4L8rC-A', title: 'The Legend of Kanchi Abhijan', thumbnail: 'https://i.ytimg.com/vi/Kz1s4L8rC-A/mqdefault.jpg' },
+  { id: 'jjc-05', videoId: 'h5I5R8n-p9U', title: 'Mahaprasad: The Holy Food of Jagannath', thumbnail: 'https://i.ytimg.com/vi/h5I5R8n-p9U/mqdefault.jpg' },
+  { id: 'jjc-06', videoId: 'y-h_sJzH-wA', title: 'The Story of Bhakta Salabega', thumbnail: 'https://i.ytimg.com/vi/y-h_sJzH-wA/mqdefault.jpg' },
 ];
 
 
@@ -621,4 +621,21 @@ export const bookings: Booking[] = [
       status: "confirmed",
       qrPass: "/qr/trv_2025_00123.png"
     }
+];
+
+export const mantras: Mantra[] = [
+  {
+    id: 'mantra-1',
+    name: 'Gayatri Mantra',
+    mantra: 'ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात् ॥',
+    translation: 'We meditate on the glory of the Creator; Who has created the Universe; Who is worthy of Worship; Who is the embodiment of Knowledge and Light; Who is the remover of all Sin and Ignorance; May He enlighten our Intellect.',
+    audioUrl: 'https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3', // Placeholder
+  },
+  {
+    id: 'mantra-2',
+    name: 'Maha Mrityunjaya Mantra',
+    mantra: 'ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान् मृत्योर्मुक्षीय मामृतात् ॥',
+    translation: 'We worship the Three-eyed Lord who is fragrant and who nourishes and nurtures all beings. As is the ripened cucumber freed from its bondage, may He liberate us from death for the sake of immortality.',
+    audioUrl: 'https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3', // Placeholder
+  },
 ];

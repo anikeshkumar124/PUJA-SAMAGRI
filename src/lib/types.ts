@@ -117,6 +117,7 @@ export interface CartoonEpisode {
   id: string;
   videoId: string;
   title: string;
+  thumbnail: string;
 }
 
 export interface Reel {

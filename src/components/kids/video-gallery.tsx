@@ -27,7 +27,7 @@ export default function VideoGallery() {
               <CardContent className="p-0">
                 <div className="relative aspect-video">
                   <Image
-                    src={`https://img.youtube.com/vi/${episode.videoId}/mqdefault.jpg`}
+                    src={episode.thumbnail}
                     alt={episode.title}
                     fill
                     className="object-cover"
