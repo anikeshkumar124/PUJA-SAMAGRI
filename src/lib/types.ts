@@ -113,6 +113,12 @@ export interface MatrimonyProfile {
     };
 }
 
+export interface CartoonEpisode {
+  id: string;
+  videoId: string;
+  title: string;
+}
+
 export interface Reel {
     id: string;
     permalink: string;

@@ -1,5 +1,5 @@
 
-import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation, MatrimonyProfile, Reel, Destination, TravelPackage, Booking } from './types';
+import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation, MatrimonyProfile, Reel, Destination, TravelPackage, Booking, CartoonEpisode } from './types';
 import { 
   Sparkles, 
   ShoppingBasket, 
@@ -366,6 +366,15 @@ export const matrimonyProfiles: MatrimonyProfile[] = [
             photos: ['https://placehold.co/400x600.png'], verified: { phone: true, id: false }
         }
     },
+];
+
+export const cartoonEpisodes: CartoonEpisode[] = [
+  { id: 'jjc-01', videoId: '-O_-J0fkhg', title: 'The Story of Lord Jagannath\'s Birth' },
+  { id: 'jjc-02', videoId: 'iY41n34-a-k', title: 'The Divine Nabakalebara Ceremony' },
+  { id: 'jjc-03', videoId: 'q-F9Q058U6c', title: 'Rath Yatra: The Festival of Chariots' },
+  { id: 'jjc-04', videoId: 'Kz1s4L8rC-A', title: 'The Legend of Kanchi Abhijan' },
+  { id: 'jjc-05', videoId: 'h5I5R8n-p9U', title: 'Mahaprasad: The Holy Food of Jagannath' },
+  { id: 'jjc-06', videoId: 'y-h_sJzH-wA', title: 'The Story of Bhakta Salabega' },
 ];
 
 
