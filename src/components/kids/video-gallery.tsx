@@ -2,11 +2,9 @@
 "use client";
 
 import { useState } from 'react';
-import Image from 'next/image';
+import YouTube from 'react-youtube';
 import { cartoonEpisodes } from '@/lib/data';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { X } from 'lucide-react';
 
 export default function VideoGallery() {
   const featuredVideo = cartoonEpisodes[0];
@@ -19,6 +17,16 @@ export default function VideoGallery() {
     );
   }
 
+  const opts = {
+    height: '100%',
+    width: '100%',
+    playerVars: {
+      autoplay: 0,
+      rel: 0,
+      modestbranding: 1,
+    },
+  };
+
   return (
     <section className="space-y-6">
       <h2 className="text-3xl font-bold text-center font-headline">
@@ -26,16 +34,11 @@ export default function VideoGallery() {
       </h2>
       <Card className="max-w-4xl mx-auto">
         <CardContent className="p-2">
-          <div className="aspect-video">
-            <iframe
-              width="100%"
-              height="100%"
-              src={`https://www.youtube.com/embed/${featuredVideo.videoId}?autoplay=0&rel=0&modestbranding=1`}
-              title="YouTube video player"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              className="rounded-lg"
+          <div className="aspect-video relative">
+            <YouTube
+              videoId={featuredVideo.videoId}
+              opts={opts}
+              className="absolute top-0 left-0 w-full h-full rounded-lg overflow-hidden"
             />
           </div>
         </CardContent>
