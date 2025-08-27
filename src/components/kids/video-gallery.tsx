@@ -9,15 +9,16 @@ const PLAYLIST_ID = 'PLwO2Kfa63UMa1Nipd4tmRkFGQcbq3XAa8';
 
 export default function VideoGallery() {
   const onPlayerReady: YouTubeProps['onReady'] = (event) => {
-    // Player is ready. User can now click play.
+    // access to player in all event handlers via event.target
+    // event.target.mute();
   }
 
   const opts: YouTubeProps['opts'] = {
     height: '100%',
     width: '100%',
     playerVars: {
-      autoplay: 0, // Set to 0 to disable autoplay, allowing sound
-      mute: 0, // Set to 0 to have sound on by default
+      autoplay: 1, // Autoplay is now enabled
+      mute: 1, // Mute is required for autoplay to work
       listType: 'playlist',
       list: PLAYLIST_ID,
       rel: 0,
