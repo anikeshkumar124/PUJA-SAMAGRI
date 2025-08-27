@@ -28,15 +28,21 @@ export default function VideoGallery() {
     const fetchPlaylist = async () => {
       try {
         setLoading(true);
+        setError(null);
         const response = await fetch(`/api/playlist?playlistId=${PLAYLIST_ID}`);
         if (!response.ok) {
-          throw new Error('Failed to fetch playlist');
+          const errorData = await response.json();
+          throw new Error(errorData.error || 'Failed to fetch playlist');
         }
         const data = await response.json();
-        setPlaylistItems(data.items);
-        if (data.items.length > 0) {
-          setCurrentVideoId(data.items[0].videoId);
+        
+        if (!data.items || data.items.length === 0) {
+            throw new Error('No videos found in the playlist.');
         }
+
+        setPlaylistItems(data.items);
+        setCurrentVideoId(data.items[0].videoId);
+
       } catch (err: any) {
         setError(err.message);
       } finally {
@@ -48,6 +54,8 @@ export default function VideoGallery() {
 
   const onPlayerReady: YouTubeProps['onReady'] = (event) => {
     playerRef.current = event.target;
+    // Autoplay is handled by playerVars, but you could force play here if needed.
+    // event.target.playVideo();
   };
 
   const opts: YouTubeProps['opts'] = {
@@ -55,9 +63,11 @@ export default function VideoGallery() {
     width: '100%',
     playerVars: {
       autoplay: 1,
-      mute: 0,
+      mute: 1, // Autoplay requires mute in most browsers
       rel: 0,
       modestbranding: 1,
+      listType: 'playlist',
+      list: PLAYLIST_ID,
     },
   };
 
@@ -76,20 +86,28 @@ export default function VideoGallery() {
       <Card className="max-w-4xl mx-auto overflow-hidden">
         <CardContent className="p-0">
           <div className="aspect-video w-full bg-black">
-            {currentVideoId && (
+            {loading && (
+                 <div className="w-full h-full flex flex-col items-center justify-center text-muted-foreground bg-black">
+                    <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                    <p className="mt-2">Loading Video...</p>
+                </div>
+            )}
+            {error && !loading && (
+                <div className="w-full h-full flex flex-col items-center justify-center text-destructive-foreground bg-destructive p-4">
+                    <AlertTriangle className="h-8 w-8" />
+                    <p className="mt-2 font-semibold">Could not load video player</p>
+                    <p className="text-sm">{error}</p>
+                </div>
+            )}
+            {!loading && !error && currentVideoId && (
                 <YouTube
-                    key={currentVideoId}
+                    key={currentVideoId} // Re-mounts the component when videoId changes
                     videoId={currentVideoId}
                     opts={opts}
                     onReady={onPlayerReady}
                     className="w-full h-full"
                     iframeClassName="w-full h-full"
                 />
-            )}
-            {!currentVideoId && !loading && (
-                 <div className="w-full h-full flex items-center justify-center text-white bg-black">
-                    <p>No video selected.</p>
-                </div>
             )}
           </div>
         </CardContent>
@@ -103,7 +121,7 @@ export default function VideoGallery() {
                 <p className="ml-2">Loading playlist...</p>
             </div>
           )}
-          {error && (
+          {error && !loading &&(
              <div className="flex items-center justify-center p-8 text-destructive">
                 <AlertTriangle className="h-8 w-8" />
                 <p className="ml-2">Could not load playlist: {error}</p>
@@ -114,14 +132,22 @@ export default function VideoGallery() {
                 {playlistItems.map((item) => (
                     <div 
                         key={item.id} 
-                        onClick={() => handleVideoSelect(item.videoId)}
+                        onClick={() => item.videoId && handleVideoSelect(item.videoId)}
                         className={`flex items-center gap-4 p-2 rounded-lg cursor-pointer transition-colors ${currentVideoId === item.videoId ? 'bg-primary/20' : 'hover:bg-muted'}`}
                     >
                         <div className="relative w-32 h-20 shrink-0">
-                            <Image src={item.thumbnail} alt={item.title} layout="fill" className="object-cover rounded-md" data-ai-hint="cartoon story"/>
-                            <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 hover:opacity-100 transition-opacity">
-                                <PlayCircle className="h-8 w-8 text-white"/>
-                            </div>
+                            {item.thumbnail ? (
+                                <>
+                                <Image src={item.thumbnail} alt={item.title || 'Video thumbnail'} layout="fill" className="object-cover rounded-md" data-ai-hint="cartoon story"/>
+                                <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 hover:opacity-100 transition-opacity">
+                                    <PlayCircle className="h-8 w-8 text-white"/>
+                                </div>
+                                </>
+                            ) : (
+                                <div className="w-full h-full bg-muted rounded-md flex items-center justify-center">
+                                    <PlayCircle className="h-8 w-8 text-muted-foreground"/>
+                                </div>
+                            )}
                         </div>
                         <p className="font-medium text-sm line-clamp-2">{item.title}</p>
                     </div>
