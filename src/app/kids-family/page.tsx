@@ -25,18 +25,30 @@ export default function KidsFamilyPage() {
       </header>
       <main className="flex-1 p-4">
         <div className="container py-6 max-w-4xl mx-auto">
-          <Card className="text-center">
-            <CardHeader>
-              <CardTitle className="text-3xl font-headline">Make Spirituality Fun for Children</CardTitle>
-              <CardDescription>
-                Engaging games, stories, and mantra learning for the little ones. This section is coming soon!
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">We are creating a wonderful spiritual playground for kids. Please check back later.</p>
-               <Button className="mt-6" disabled>Coming Soon</Button>
-            </CardContent>
-          </Card>
+            <Card className="text-center">
+                <CardHeader>
+                <CardTitle className="text-3xl font-headline">Make Spirituality Fun for Children</CardTitle>
+                <CardDescription>
+                    Engaging games, stories, and mantra learning for the little ones.
+                </CardDescription>
+                </CardHeader>
+            </Card>
+
+            <section className="py-6">
+                <h3 className="text-2xl font-bold mb-4 text-center font-headline">Spiritual Cartoons for Kids</h3>
+                <div className="flex justify-center">
+                    <iframe
+                    width="100%"
+                    height="450"
+                    src="https://www.youtube.com/embed/videoseries?list=PLwO2Kfa63UMa1Nipd4tmRkFGQcbq3XAa8"
+                    title="Spiritual Cartoon Playlist"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="rounded-xl shadow-lg max-w-3xl"
+                    />
+                </div>
+            </section>
         </div>
       </main>
     </div>
