@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Bot, Loader2, Mic, Send, Sparkles, X } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -36,6 +36,7 @@ export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpen
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const { toast } = useToast();
+    const hasProcessedInitialQuery = useRef(false);
 
     const isOpen = controlledIsOpen ?? internalIsOpen;
     const setIsOpen = onOpenChange ?? setInternalIsOpen;
@@ -76,11 +77,17 @@ export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpen
     }
     
     useEffect(() => {
-        if (controlledIsOpen && initialQuery) {
-            setInput(''); // Clear input for next manual entry
-            setMessages([]); // Reset messages for the new query
-            callBhaktAI(initialQuery);
+      if (controlledIsOpen) {
+        if (initialQuery && !hasProcessedInitialQuery.current) {
+          setInput(''); // Clear input for next manual entry
+          setMessages([]); // Reset messages for the new query
+          callBhaktAI(initialQuery);
+          hasProcessedInitialQuery.current = true;
         }
+      } else {
+        // Reset when the sheet is closed
+        hasProcessedInitialQuery.current = false;
+      }
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [controlledIsOpen, initialQuery]);
     
@@ -114,7 +121,7 @@ export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpen
                     </SheetHeader>
                     
                     <div className="flex-1 overflow-y-auto p-4 space-y-6">
-                        {messages.length === 0 && (
+                        {messages.length === 0 && !isLoading && (
                             <div className="text-center text-muted-foreground pt-12">
                                 <p>How can I assist you on your spiritual journey today?</p>
                                 <p className="text-sm">e.g., "Grih Pravesh ka shubh muhurat?"</p>
