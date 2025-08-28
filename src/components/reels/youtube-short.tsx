@@ -2,8 +2,10 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { Volume2, VolumeX, Play, Pause } from 'lucide-react';
+import { Volume2, VolumeX, Play, Pause, Heart, MessageCircle, Share2 } from 'lucide-react';
 import { Skeleton } from '../ui/skeleton';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { Button } from '../ui/button';
 
 interface Short {
   id: string;
@@ -13,62 +15,67 @@ interface Short {
 interface YouTubeShortProps {
   short: Short;
   isActive: boolean;
+  soundEnabled: boolean;
+  onSoundToggle: () => void;
 }
 
-export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
-  const [isMuted, setIsMuted] = useState(false); // Start unmuted to allow autoplay with sound
+export default function YouTubeShort({ short, isActive, soundEnabled, onSoundToggle }: YouTubeShortProps) {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [showControls, setShowControls] = useState<'play' | 'pause' | 'mute' | 'unmute' | null>(null);
+  const [showControls, setShowControls] = useState<'play' | 'pause' | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const playerRef = useRef<any>(null);
   const playerContainerRef = useRef<HTMLDivElement>(null);
-
+  const lastTap = useRef(0);
 
   const onPlayerReady = useCallback((event: any) => {
     playerRef.current = event.target;
+    setIsLoading(false);
     if (isActive) {
       playerRef.current.playVideo();
     }
-    setIsLoading(false);
   }, [isActive]);
 
   const onPlayerStateChange = useCallback((event: any) => {
     const playerState = event.data;
     setIsPlaying(playerState === 1); // 1 is YT.PlayerState.PLAYING
     if (playerState === 1 || playerState === 2) { // Playing or Paused
-        setIsLoading(false);
+      setIsLoading(false);
+    }
+    // Loop the video
+    if (playerState === 0) { // 0 is YT.PlayerState.ENDED
+      playerRef.current?.seekTo(0);
+      playerRef.current?.playVideo();
     }
   }, []);
 
   useEffect(() => {
     const createPlayer = () => {
-        if (!playerContainerRef.current) return;
-        
-        // Clean up previous player instance if it exists
-        if (playerRef.current && typeof playerRef.current.destroy === 'function') {
-            playerRef.current.destroy();
-        }
-        playerContainerRef.current.innerHTML = ''; // Clear container
-        
-        const playerDiv = document.createElement('div');
-        playerContainerRef.current?.appendChild(playerDiv);
+      if (!playerContainerRef.current) return;
+      
+      if (playerRef.current && typeof playerRef.current.destroy === 'function') {
+        playerRef.current.destroy();
+      }
+      playerContainerRef.current.innerHTML = '';
+      
+      const playerDiv = document.createElement('div');
+      playerContainerRef.current?.appendChild(playerDiv);
 
-        playerRef.current = new window.YT.Player(playerDiv, {
-            videoId: short.id,
-            playerVars: {
-                autoplay: 1,
-                controls: 0,
-                rel: 0,
-                loop: 1,
-                playlist: short.id,
-                playsinline: 1,
-                mute: isMuted ? 1 : 0,
-            },
-            events: {
-                'onReady': onPlayerReady,
-                'onStateChange': onPlayerStateChange
-            },
-        });
+      playerRef.current = new window.YT.Player(playerDiv, {
+        videoId: short.id,
+        playerVars: {
+          autoplay: 1,
+          controls: 0,
+          rel: 0,
+          loop: 0, // Looping handled by onPlayerStateChange
+          playlist: short.id,
+          playsinline: 1,
+          mute: 1, // Always start muted, control with API
+        },
+        events: {
+          'onReady': onPlayerReady,
+          'onStateChange': onPlayerStateChange
+        },
+      });
     }
 
     if (isActive) {
@@ -80,36 +87,35 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
         tag.src = 'https://www.youtube.com/iframe_api';
         window.onYouTubeIframeAPIReady = createPlayer;
         const firstScriptTag = document.getElementsByTagName('script')[0];
-        firstScriptTag.parentNode?.insertBefore(tag, firstScriptTag);
+        firstScriptTag?.parentNode?.insertBefore(tag, firstScriptTag);
       }
     } else {
-        if (playerRef.current && typeof playerRef.current.destroy === 'function') {
-            playerRef.current.destroy();
-            playerRef.current = null;
-        }
-    }
-    
-    // Cleanup on component unmount or when short becomes inactive
-    return () => {
-        if (!isActive && playerRef.current && typeof playerRef.current.destroy === 'function') {
-            playerRef.current.destroy();
-            playerRef.current = null;
-        }
-    };
-  }, [short.id, isActive, isMuted, onPlayerReady, onPlayerStateChange]);
-
-  useEffect(() => {
-    if (playerRef.current && typeof playerRef.current.playVideo === 'function') {
-      if (isActive) {
-        playerRef.current.playVideo();
-      } else {
-        playerRef.current.pauseVideo();
+      if (playerRef.current && typeof playerRef.current.destroy === 'function') {
+        playerRef.current.destroy();
+        playerRef.current = null;
+        setIsPlaying(false);
       }
     }
-  }, [isActive]);
-  
+    
+    return () => {
+      if (!isActive && playerRef.current && typeof playerRef.current.destroy === 'function') {
+        playerRef.current.destroy();
+        playerRef.current = null;
+      }
+    };
+  }, [short.id, isActive, onPlayerReady, onPlayerStateChange]);
 
-  const displayControls = (type: 'play' | 'pause' | 'mute' | 'unmute') => {
+  useEffect(() => {
+    if (playerRef.current && typeof playerRef.current.unMute === 'function') {
+      if (soundEnabled) {
+        playerRef.current.unMute();
+      } else {
+        playerRef.current.mute();
+      }
+    }
+  }, [soundEnabled]);
+
+  const displayControls = (type: 'play' | 'pause') => {
     setShowControls(type);
     setTimeout(() => setShowControls(null), 800);
   };
@@ -124,26 +130,10 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
       displayControls('play');
     }
   };
-  
-  const toggleMute = () => {
-    displayControls(isMuted ? 'unmute' : 'mute');
-    setIsMuted(prev => !prev);
-  }
 
-  let lastTap = 0;
   const handleTap = (e: React.MouseEvent<HTMLDivElement>) => {
-    // Prevent event bubbling from buttons
-    if ((e.target as HTMLElement).closest('button')) {
-        return;
-    }
-    const now = new Date().getTime();
-    const timeSinceLastTap = now - lastTap;
-    if (timeSinceLastTap < 300 && timeSinceLastTap > 0) {
-      toggleMute();
-    } else {
-      handleSingleTap();
-    }
-    lastTap = now;
+    if ((e.target as HTMLElement).closest('button')) return;
+    handleSingleTap();
   };
 
   return (
@@ -165,20 +155,41 @@ export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
           <div className="bg-black/50 p-4 rounded-full text-white">
             {showControls === 'play' && <Play size={48} />}
             {showControls === 'pause' && <Pause size={48} />}
-            {showControls === 'mute' && <VolumeX size={48} />}
-            {showControls === 'unmute' && <Volume2 size={48} />}
           </div>
         </div>
       </div>
       
       <div className="absolute top-4 right-4 z-10">
-        <button onClick={toggleMute} className="bg-black/50 p-2 rounded-full text-white">
-            {isMuted ? <VolumeX size={20}/> : <Volume2 size={20}/>}
+        <button onClick={onSoundToggle} className="bg-black/50 p-2 rounded-full text-white">
+            {!soundEnabled ? <VolumeX size={20}/> : <Volume2 size={20}/>}
         </button>
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent pointer-events-none">
-        <p className="text-white text-sm font-semibold drop-shadow-lg">{short.title}</p>
+      <div className="absolute bottom-4 left-4 right-4 text-white pointer-events-none">
+        <div className="flex items-center gap-2 mb-2">
+           <Avatar>
+            <AvatarImage src="https://placehold.co/40x40.png" alt="Channel" data-ai-hint="channel logo"/>
+            <AvatarFallback>PC</AvatarFallback>
+          </Avatar>
+          <p className="font-semibold text-sm">@PujaConnectChannel</p>
+          <Button size="sm" className="ml-2 bg-white text-black hover:bg-gray-200 pointer-events-auto h-8">Follow</Button>
+        </div>
+        <p className="text-sm font-semibold drop-shadow-lg">{short.title}</p>
+      </div>
+      
+       <div className="absolute right-2 bottom-1/4 flex flex-col items-center gap-4 text-white z-10">
+        <Button variant="ghost" className="flex flex-col h-auto p-1 text-white hover:bg-white/10 hover:text-white">
+            <Heart size={32} />
+            <span className="text-xs">12.3k</span>
+        </Button>
+         <Button variant="ghost" className="flex flex-col h-auto p-1 text-white hover:bg-white/10 hover:text-white">
+            <MessageCircle size={32} />
+            <span className="text-xs">245</span>
+        </Button>
+         <Button variant="ghost" className="flex flex-col h-auto p-1 text-white hover:bg-white/10 hover:text-white">
+            <Share2 size={32} />
+            <span className="text-xs">Share</span>
+        </Button>
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Video, Loader2, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -17,9 +17,11 @@ interface ShortItemProps {
   short: Short;
   onInView: (id: string) => void;
   isActive: boolean;
+  soundEnabled: boolean;
+  onSoundToggle: () => void;
 }
 
-const ShortItem = ({ short, onInView, isActive }: ShortItemProps) => {
+const ShortItem = ({ short, onInView, isActive, soundEnabled, onSoundToggle }: ShortItemProps) => {
   const { ref } = useInView({
     threshold: 0.7,
     onChange: (inView) => {
@@ -37,6 +39,8 @@ const ShortItem = ({ short, onInView, isActive }: ShortItemProps) => {
       <YouTubeShort 
         short={short}
         isActive={isActive}
+        soundEnabled={soundEnabled}
+        onSoundToggle={onSoundToggle}
       />
     </div>
   );
@@ -49,6 +53,8 @@ export default function ReelsPage() {
   const [error, setError] = useState<string | null>(null);
   const [nextPageToken, setNextPageToken] = useState<string | undefined>(undefined);
   const [activeShortId, setActiveShortId] = useState<string | null>(null);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const hasInteracted = useRef(false);
 
   const fetchShorts = useCallback(async (token?: string) => {
     setIsLoading(true);
@@ -85,6 +91,27 @@ export default function ReelsPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Effect to enable sound on first user interaction
+  useEffect(() => {
+    const enableSound = () => {
+      if (!hasInteracted.current) {
+        setSoundEnabled(true);
+        hasInteracted.current = true;
+      }
+      window.removeEventListener('click', enableSound);
+      window.removeEventListener('touchstart', enableSound);
+    };
+
+    window.addEventListener('click', enableSound);
+    window.addEventListener('touchstart', enableSound);
+
+    return () => {
+      window.removeEventListener('click', enableSound);
+      window.removeEventListener('touchstart', enableSound);
+    };
+  }, []);
+
+
   const { ref: loadMoreRef, inView: loadMoreInView } = useInView({
     threshold: 1,
   });
@@ -94,6 +121,11 @@ export default function ReelsPage() {
       fetchShorts(nextPageToken);
     }
   }, [loadMoreInView, isLoading, nextPageToken, fetchShorts]);
+
+  const handleSoundToggle = () => {
+    setSoundEnabled(prev => !prev);
+    hasInteracted.current = true;
+  }
 
   return (
     <div className="flex flex-col h-svh bg-black">
@@ -121,6 +153,8 @@ export default function ReelsPage() {
             short={short}
             onInView={setActiveShortId}
             isActive={activeShortId === short.id}
+            soundEnabled={soundEnabled}
+            onSoundToggle={handleSoundToggle}
           />
         ))}
 
