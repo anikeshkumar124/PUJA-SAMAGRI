@@ -1,0 +1,112 @@
+
+"use client";
+
+import Link from 'next/link';
+import { ArrowLeft, Shield, Leaf, Pill, Wheat, Bike, Lightbulb } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+
+const content = {
+  intro: "Immunity is governed by Ojas (life essence). Rasayana therapy builds long-lasting strength & resistance.",
+  sections: [
+    {
+      icon: Leaf,
+      title: "Herbs",
+      points: [
+        "**Giloy:** The ultimate immunity booster.",
+        "**Amla:** Vitamin C rich rejuvenator.",
+        "**Tulsi:** Protects from infections.",
+        "**Guduchi:** Improves energy & resistance.",
+      ]
+    },
+    {
+      icon: Pill,
+      title: "Ayurvedic Formulations",
+      points: [
+        "**Chyawanprash:** Daily immunity booster.",
+        "**Brahma Rasayana:** For energy & longevity.",
+        "**Amritarishta:** Strengthens against fevers.",
+      ]
+    },
+    {
+      icon: Wheat,
+      title: "Diet & Lifestyle",
+      points: [
+        "**Fresh seasonal fruits, warm meals, ghee.**",
+        "**Avoid overexertion & late nights.**",
+        "**Yoga:** Surya Namaskar, Pranayama.",
+      ]
+    }
+  ],
+  goldenRemedy: {
+    title: "Golden Remedy",
+    description: "**Take 1 spoon Chyawanprash with warm milk** every morning."
+  }
+};
+
+export default function ImmunityEnergyPage() {
+  return (
+    <div className="flex flex-col min-h-screen bg-background">
+      <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur-sm">
+        <div className="container flex h-16 items-center space-x-4">
+          <Button variant="ghost" size="icon" asChild>
+            <Link href="/ayurveda">
+              <ArrowLeft className="h-5 w-5" />
+              <span className="sr-only">Back to Ayurveda</span>
+            </Link>
+          </Button>
+          <div className="flex items-center space-x-2">
+            <Shield className="h-8 w-8 text-primary" />
+            <h1 className="text-xl sm:text-2xl font-headline font-bold text-foreground">
+              Immunity & Energy
+            </h1>
+          </div>
+        </div>
+      </header>
+      <main className="flex-1 p-4">
+        <div className="container py-6 max-w-3xl mx-auto space-y-8">
+          <div className="text-center">
+            <h2 className="text-3xl font-headline">Strengthening Your Vital Essence</h2>
+            <p className="text-muted-foreground mt-2">{content.intro}</p>
+          </div>
+
+          <Accordion type="single" collapsible className="w-full" defaultValue="item-0">
+            {content.sections.map((section, index) => (
+              <AccordionItem key={index} value={`item-${index}`}>
+                <AccordionTrigger className="text-left">
+                  <div className="flex items-center gap-3">
+                    <section.icon className="h-6 w-6 text-primary" />
+                    <span className="font-headline text-lg">{section.title}</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  <ul className="list-disc list-inside space-y-2 pl-4 text-muted-foreground">
+                    {section.points.map((point, i) => (
+                      <li key={i} dangerouslySetInnerHTML={{ __html: point.replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground/80">$1</strong>') }} />
+                    ))}
+                  </ul>
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+
+          <Card className="bg-gradient-to-br from-yellow-50 to-orange-100 border-yellow-300">
+            <CardHeader className="flex-row items-center gap-4">
+              <div className="p-3 bg-yellow-200/50 rounded-full">
+                <Lightbulb className="h-8 w-8 text-yellow-600" />
+              </div>
+              <div>
+                <CardTitle className="font-headline text-yellow-800">{content.goldenRemedy.title}</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <p className="text-yellow-900" dangerouslySetInnerHTML={{ __html: content.goldenRemedy.description.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+            </CardContent>
+          </Card>
+
+        </div>
+      </main>
+    </div>
+  );
+}

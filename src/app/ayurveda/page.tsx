@@ -26,7 +26,6 @@ const ayurvedaCategories = [
     title: 'Mind & Consciousness',
     description: 'Mental clarity, stress relief, sleep, focus, meditation & pranayama.',
     href: '/ayurveda/mind-consciousness',
-    comingSoon: false,
   },
   {
     id: 'digestive-health',
@@ -34,63 +33,62 @@ const ayurvedaCategories = [
     title: 'Digestive Health',
     description: 'Remedies for acidity, indigestion, constipation, liver wellness.',
     href: '/ayurveda/digestive-health',
-    comingSoon: false,
   },
   {
     id: 'bones-joints',
     icon: Bone,
     title: 'Bones, Joints & Muscles',
     description: 'Arthritis, joint pain, bone strength, mobility & massage oils.',
-    comingSoon: true,
+    href: '/ayurveda/bones-joints',
   },
   {
     id: 'skin-beauty',
     icon: Flower2,
     title: 'Skin & Beauty',
     description: 'Natural glow, acne care, rashes, Ayurvedic skincare rituals.',
-    comingSoon: true,
+    href: '/ayurveda/skin-beauty',
   },
   {
     id: 'hair-scalp',
     icon: User,
     title: 'Hair & Scalp',
     description: 'Hair fall, dandruff, premature greying, nourishing oils & herbs.',
-    comingSoon: true,
+    href: '/ayurveda/hair-scalp',
   },
   {
     id: 'respiratory-health',
     icon: Wind,
     title: 'Respiratory Health',
     description: 'Cold, cough, asthma, sinus relief with herbs & breathing practices.',
-    comingSoon: true,
+    href: '/ayurveda/respiratory-health',
   },
   {
     id: 'heart-circulatory',
     icon: Heart,
     title: 'Heart & Circulatory System',
     description: 'Heart strength, blood pressure, cholesterol balance, Arjuna remedies.',
-    comingSoon: true,
+    href: '/ayurveda/heart-circulatory',
   },
   {
     id: 'reproductive-health',
     icon: Sprout,
     title: 'Reproductive Health',
     description: 'Men’s vitality, women’s balance (menstrual, PCOS), fertility support.',
-    comingSoon: true,
+    href: '/ayurveda/reproductive-health',
   },
   {
     id: 'immunity-energy',
     icon: Shield,
     title: 'Immunity & Energy',
     description: 'Seasonal immunity, energy boosters, Rasayana therapy (Chyawanprash, Giloy).',
-    comingSoon: true,
+    href: '/ayurveda/immunity-energy',
   },
   {
     id: 'detox-purification',
     icon: Droplets,
     title: 'Detox & Purification',
     description: 'Panchakarma therapies, liver cleansing, natural detox practices.',
-    comingSoon: true,
+    href: '/ayurveda/detox-purification',
   },
 ];
 
@@ -137,13 +135,9 @@ export default function AyurvedaPage() {
                             <CardDescription>{category.description}</CardDescription>
                         </CardContent>
                         <div className="p-4 pt-0">
-                            {category.comingSoon ? (
-                                <Button className="w-full" disabled>Coming Soon</Button>
-                            ) : (
-                                <Button asChild className="w-full">
-                                    <Link href={category.href!}>Explore</Link>
-                                </Button>
-                            )}
+                            <Button asChild className="w-full">
+                                <Link href={category.href!}>Explore</Link>
+                            </Button>
                         </div>
                     </Card>
                 ))}
