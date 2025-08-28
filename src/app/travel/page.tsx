@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { 
   ArrowLeft, 
   Map, 
@@ -92,7 +93,7 @@ const devotionalFeatures = [
 const inr = (n) => new Intl.NumberFormat("en-IN").format(n);
 
 // Enhanced Decorative divider with Om symbol and chanting
-function OmDivider({ label }) {
+function OmDivider({ label }: { label?: string }) {
   const [isChanting, setIsChanting] = useState(false);
   
   return (
@@ -116,7 +117,7 @@ function OmDivider({ label }) {
 }
 
 // Enhanced Package Card
-function PackageCard({ pkg }) {
+function PackageCard({ pkg }: { pkg: any }) {
   return (
     <div className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border border-orange-100 h-full flex flex-col">
       {/* Image Header */}
@@ -156,7 +157,7 @@ function PackageCard({ pkg }) {
 
         {/* Highlights */}
         <div className="flex flex-wrap gap-2 mb-4">
-          {pkg.highlights.map((highlight, idx) => (
+          {pkg.highlights.map((highlight: string, idx: number) => (
             <span key={idx} className="bg-orange-50 text-orange-700 px-2 py-1 rounded-md text-xs font-medium">
               {highlight}
             </span>
@@ -183,17 +184,24 @@ function PackageCard({ pkg }) {
 
 export default function EnhancedDevoteeTravel() {
   const [fontSize, setFontSize] = useState('normal');
+  const [bhaktAIQuery, setBhaktAIQuery] = useState('');
+  const [isBhaktAIOpen, setIsBhaktAIOpen] = useState(false);
   
+  const handleCreatePlan = () => {
+    // This will open BhaktAI with the pre-filled query
+    setIsBhaktAIOpen(true);
+  }
+
   return (
-    <div className={`min-h-screen bg-gradient-to-br from-orange-50 via-yellow-50 to-red-50 ${fontSize === 'large' ? 'text-lg' : fontSize === 'large' ? 'text-xl' : 'text-base'}`}>
+    <div className={`min-h-screen bg-gradient-to-br from-orange-50 via-yellow-50 to-red-50 ${fontSize === 'large' ? 'text-lg' : fontSize === 'xl' ? 'text-xl' : 'text-base'}`}>
       {/* Enhanced Header */}
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/80 border-b border-orange-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-4">
-              <button className="p-2 hover:bg-orange-100 rounded-lg transition-colors">
+              <Link href="/" className="p-2 hover:bg-orange-100 rounded-lg transition-colors">
                 <ArrowLeft className="h-5 w-5 text-gray-700" />
-              </button>
+              </Link>
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-full flex items-center justify-center shadow-lg">
                   <Map className="h-6 w-6 text-white" />
@@ -333,8 +341,13 @@ export default function EnhancedDevoteeTravel() {
                     type="text"
                     placeholder="🙏 e.g., Plan 5-day Kedarnath with helicopter under ₹30k"
                     className="flex-1 h-14 px-6 border-2 border-orange-200 rounded-xl focus:border-orange-500 focus:outline-none text-lg bg-white/80"
+                    value={bhaktAIQuery}
+                    onChange={(e) => setBhaktAIQuery(e.target.value)}
                   />
-                  <button className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white px-8 py-4 rounded-xl font-bold transition-all duration-200 shadow-lg whitespace-nowrap">
+                  <button 
+                    onClick={handleCreatePlan}
+                    className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white px-8 py-4 rounded-xl font-bold transition-all duration-200 shadow-lg whitespace-nowrap"
+                  >
                     ✨ योजना बनाएं - Create Plan
                   </button>
                 </div>
@@ -387,7 +400,11 @@ export default function EnhancedDevoteeTravel() {
           </div>
         </section>
       </div>
-      <BhaktAI />
+      <BhaktAI 
+        initialQuery={bhaktAIQuery} 
+        isOpen={isBhaktAIOpen} 
+        onOpenChange={setIsBhaktAIOpen}
+      />
     </div>
   );
 }

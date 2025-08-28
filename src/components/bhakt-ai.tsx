@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Bot, Loader2, Mic, Send, Sparkles, X } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -24,12 +24,21 @@ interface Message {
     actions?: { label: string; action: string }[];
 }
 
-export default function BhaktAI() {
-    const [isOpen, setIsOpen] = useState(false);
+interface BhaktAIProps {
+  initialQuery?: string;
+  isOpen?: boolean;
+  onOpenChange?: (isOpen: boolean) => void;
+}
+
+export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpenChange }: BhaktAIProps) {
+    const [internalIsOpen, setInternalIsOpen] = useState(false);
     const [messages, setMessages] = useState<Message[]>([]);
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const { toast } = useToast();
+
+    const isOpen = controlledIsOpen ?? internalIsOpen;
+    const setIsOpen = onOpenChange ?? setInternalIsOpen;
 
     const handleActionClick = (action: string) => {
         toast({
@@ -38,18 +47,16 @@ export default function BhaktAI() {
         });
         // In a real app, you would navigate or perform the action here.
     };
-    
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!input.trim() || isLoading) return;
 
-        const userMessage: Message = { role: 'user', content: input };
+    const callBhaktAI = async (query: string) => {
+        if (!query.trim()) return;
+
+        const userMessage: Message = { role: 'user', content: query };
         setMessages(prev => [...prev, userMessage]);
-        setInput('');
         setIsLoading(true);
 
         try {
-            const response: BhaktAIOutput = await bhaktAI({ query: input });
+            const response: BhaktAIOutput = await bhaktAI({ query });
             const assistantMessage: Message = {
                 role: 'assistant',
                 content: response.response,
@@ -66,17 +73,36 @@ export default function BhaktAI() {
         } finally {
             setIsLoading(false);
         }
+    }
+    
+    useEffect(() => {
+        if (controlledIsOpen && initialQuery) {
+            setInput(''); // Clear input for next manual entry
+            setMessages([]); // Reset messages for the new query
+            callBhaktAI(initialQuery);
+        }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [controlledIsOpen, initialQuery]);
+    
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!input.trim() || isLoading) return;
+        
+        callBhaktAI(input);
+        setInput('');
     };
 
     return (
         <>
-            <Button
-                onClick={() => setIsOpen(true)}
-                className="fixed bottom-20 right-4 h-16 w-16 rounded-full bg-primary shadow-lg hover:bg-primary/90 z-50"
-                aria-label="Open BhaktAI Assistant"
-            >
-                <Bot className="h-8 w-8" />
-            </Button>
+            {!onOpenChange && ( // Only show the button if it's not controlled
+                <Button
+                    onClick={() => setIsOpen(true)}
+                    className="fixed bottom-20 right-4 h-16 w-16 rounded-full bg-primary shadow-lg hover:bg-primary/90 z-50"
+                    aria-label="Open BhaktAI Assistant"
+                >
+                    <Bot className="h-8 w-8" />
+                </Button>
+            )}
 
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
                 <SheetContent side="bottom" className="h-[85%] flex flex-col">
