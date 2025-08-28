@@ -11,25 +11,8 @@ export interface Pooja {
 export interface Festival {
   id: string;
   name: string;
-  date: string;
-  fullDate: string; // YYYY-MM-DD for date-fns
-  gregorianDate: string;
-  hinduDate: string;
   description: string;
-  icon: LucideIcon;
-  timings: {
-      sunrise: string;
-      muhurat: string;
-      rahuKaal: string;
-      tithiEnd: string;
-  };
-  details: {
-      significance: string;
-      rituals: string[];
-      dos: string[];
-      donts: string[];
-      mantra?: Mantra;
-  };
+  fullDate: string; // YYYY-MM-DD for date-fns
 }
 
 export interface Temple {
@@ -135,6 +118,7 @@ export interface CartoonEpisode {
   videoId: string;
   title: string;
   thumbnail: string;
+  description: string;
 }
 
 export interface Reel {
@@ -225,4 +209,55 @@ export interface Mantra {
   mantra: string;
   translation: string;
   audioUrl: string;
+}
+
+// New Types for Learning Module
+export type AccessLevel = 'free' | 'premium';
+
+export interface Scripture {
+  id: string;
+  title: string;
+  description: string;
+  access: AccessLevel;
+  imageUrl: string;
+  hint: string;
+}
+
+export interface AudioVideoContent {
+  id: string;
+  title: string;
+  type: 'Bhajan' | 'Kirtan' | 'Live Aarti' | 'Podcast' | 'Discourse';
+  access: AccessLevel;
+  source: 'youtube' | 'custom';
+  sourceId: string;
+  imageUrl: string;
+  hint: string;
+}
+
+export interface Course {
+  id: string;
+  title: string;
+  level: 'Beginner' | 'Intermediate' | 'Advanced';
+  access: AccessLevel;
+  modules: number;
+  duration: string;
+  imageUrl: string;
+  hint: string;
+}
+
+export interface KidsContent {
+  id: string;
+  title: string;
+  type: 'Animation' | 'Quiz' | 'Story';
+  access: AccessLevel;
+  episodes: number;
+  imageUrl: string;
+  hint: string;
+}
+
+export interface LearningContent {
+  scriptures: Scripture[];
+  videoAudio: AudioVideoContent[];
+  courses: Course[];
+  kidsFamily: KidsContent[];
 }

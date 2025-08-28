@@ -1,5 +1,5 @@
 
-import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation, MatrimonyProfile, Reel, Destination, TravelPackage, Booking, CartoonEpisode } from './types';
+import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation, MatrimonyProfile, Reel, Destination, TravelPackage, Booking, CartoonEpisode, Scripture, AudioVideoContent, Course, LearningContent } from './types';
 import { 
   Sparkles, 
   ShoppingBasket, 
@@ -83,69 +83,6 @@ export const dailyPoojas: Pooja[] = [
     name: 'Evening Aarti',
     time: '7:00 PM',
     description: 'Conclude your day with gratitude and seek blessings for a peaceful night.',
-  },
-];
-
-// This static festival data is now replaced by the AI generator.
-// It's kept here for type reference and potential fallback, but is not actively used by the UI.
-export const festivals: Festival[] = [
-  {
-    id: 'festival-1',
-    name: 'Diwali',
-    date: 'November',
-    fullDate: '2024-11-01',
-    gregorianDate: '1 November 2024',
-    hinduDate: 'Kartik Amavasya',
-    description: 'The festival of lights, celebrating the victory of good over evil.',
-    icon: Flame,
-    timings: {
-        sunrise: '06:33 AM',
-        muhurat: '06:00 PM - 08:00 PM',
-        rahuKaal: '10:42 AM - 12:05 PM',
-        tithiEnd: '03:42 AM, Nov 02',
-    },
-    details: {
-        significance: 'Diwali marks the return of Lord Rama to Ayodhya after 14 years of exile. It symbolizes the victory of light over darkness, good over evil, and knowledge over ignorance.',
-        rituals: ['Clean and decorate homes with lights and rangoli.', 'Perform Lakshmi Puja in the evening for prosperity.', 'Light diyas (lamps) and candles.', 'Share sweets and gifts with family and friends.'],
-        dos: ['Worship Goddess Lakshmi and Lord Ganesha.', 'Wear new clothes.', 'Keep the main door open to welcome prosperity.'],
-        donts: ['Avoid arguments and negativity.', 'Do not use illegal fireworks.', 'Refrain from gambling.'],
-        mantra: {
-            id: 'mantra-3',
-            name: 'Lakshmi Beej Mantra',
-            mantra: 'ॐ ह्रीं श्रीं लक्ष्मीभयो नमः॥',
-            translation: 'Om Hreem Shreem Lakshmibhayo Namah॥ - Salutations to Goddess Lakshmi.',
-            audioUrl: 'https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3', // Placeholder
-        }
-    }
-  },
-  {
-    id: 'festival-2',
-    name: 'Navratri',
-    date: 'October',
-    fullDate: '2024-10-03',
-    gregorianDate: '3-11 October 2024',
-    hinduDate: 'Ashwin Shukla Paksha',
-    description: 'A nine-night festival dedicated to the worship of Goddess Durga in her nine forms.',
-    icon: Crown,
-    timings: {
-        sunrise: '06:15 AM',
-        muhurat: 'Ghatasthapana Muhurat - 06:15 AM to 07:18 AM',
-        rahuKaal: '01:30 PM - 03:00 PM',
-        tithiEnd: 'Varies daily',
-    },
-    details: {
-        significance: 'Navratri celebrates the victory of Goddess Durga over the demon Mahishasura. Each of the nine days is dedicated to a different form of the Goddess.',
-        rituals: ['Perform Ghatasthapana on the first day.', 'Observe fasting, either fully or partially.', 'Worship the nine forms of Durga each day.', 'Perform Kanya Pujan on Ashtami or Navami.'],
-        dos: ['Maintain purity and cleanliness.', 'Read Durga Saptashati.', 'Eat satvik food.'],
-        donts: ['Avoid consuming onion, garlic, and non-vegetarian food.', 'Do not cut hair or nails.', 'Refrain from using foul language.'],
-        mantra: {
-            id: 'mantra-4',
-            name: 'Durga Mantra',
-            mantra: 'ॐ सर्वमंगल मांगल्ये शिवे सर्वार्थ साधिके। शरण्ये त्र्यंबके गौरी नारायणि नमोऽस्तुते॥',
-            translation: 'Salutations to the auspicious one who is the source of all auspiciousness, the consort of Shiva, the accomplisher of all desires, the refuge, the three-eyed one, Gauri, Narayani.',
-            audioUrl: 'https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3', // Placeholder
-        }
-    }
   },
 ];
 
@@ -405,12 +342,9 @@ export const matrimonyProfiles: MatrimonyProfile[] = [
 ];
 
 export const cartoonEpisodes: CartoonEpisode[] = [
-  { id: 'jjc-01', videoId: '-O_-J0fkhg', title: 'The Story of Lord Jagannath\'s Birth', thumbnail: 'https://i.ytimg.com/vi/-O_-J0fkhg/mqdefault.jpg' },
-  { id: 'jjc-02', videoId: 'iY41n34-a-k', title: 'The Divine Nabakalebara Ceremony', thumbnail: 'https://i.ytimg.com/vi/iY41n34-a-k/mqdefault.jpg' },
-  { id: 'jjc-03', videoId: 'q-F9Q058U6c', title: 'Rath Yatra: The Festival of Chariots', thumbnail: 'https://i.ytimg.com/vi/q-F9Q058U6c/mqdefault.jpg' },
-  { id: 'jjc-04', videoId: 'Kz1s4L8rC-A', title: 'The Legend of Kanchi Abhijan', thumbnail: 'https://i.ytimg.com/vi/Kz1s4L8rC-A/mqdefault.jpg' },
-  { id: 'jjc-05', videoId: 'h5I5R8n-p9U', title: 'Mahaprasad: The Holy Food of Jagannath', thumbnail: 'https://i.ytimg.com/vi/h5I5R8n-p9U/mqdefault.jpg' },
-  { id: 'jjc-06', videoId: 'y-h_sJzH-wA', title: 'The Story of Bhakta Salabega', thumbnail: 'https://i.ytimg.com/vi/y-h_sJzH-wA/mqdefault.jpg' },
+  { id: 'jjc-01', videoId: '-O_-J0fkhg', title: 'The Story of Lord Jagannath\'s Birth', thumbnail: 'https://i.ytimg.com/vi/-O_-J0fkhg/mqdefault.jpg', description: 'Discover the divine story of how Lord Jagannath, Balabhadra, and Subhadra appeared in their unique forms.' },
+  { id: 'jjc-02', videoId: 'iY41n34-a-k', title: 'The Divine Nabakalebara Ceremony', thumbnail: 'https://i.ytimg.com/vi/iY41n34-a-k/mqdefault.jpg', description: 'Learn about the sacred ritual of Nabakalebara, the recreation of the deities, which happens once in many years.' },
+  { id: 'jjc-03', videoId: 'q-F9Q058U6c', title: 'Rath Yatra: The Festival of Chariots', thumbnail: 'https://i.ytimg.com/vi/q-F9Q058U6c/mqdefault.jpg', description: 'Experience the world-famous Rath Yatra, where the deities travel to their aunt\'s temple on grand chariots.' },
 ];
 
 
@@ -423,7 +357,6 @@ export const CATEGORIES: Category[] = [
   { id: 'matrimony', title: 'Matrimony', icon: HeartHandshake },
   { id: 'travel', title: 'Travel & Darshan', icon: Map },
   { id: 'yoga-meditation', title: 'Yoga & Meditation', icon: Sprout },
-  { id: 'learning', title: 'Learning & Content', icon: BookOpen },
   { id: 'community', title: 'Community & Social', icon: Users },
   { id: 'ecommerce', title: 'E-commerce Add-ons', icon: ShoppingBag },
   { id: 'premium', title: 'Premium Features', icon: Gem },
@@ -457,13 +390,6 @@ export const SUB_CATEGORIES: Record<string, SubCategory[]> = {
     { id: 'gau-seva', title: 'Gau Seva', icon: Heart },
     { id: 'hundi', title: 'Hundi/Offerings', icon: Gem },
     { id: 'prasad', title: 'Prasad Delivery', icon: GanttChartSquare },
-  ],
-  learning: [
-    { id: 'guides', title: 'Vidhi Guides', icon: BookOpen },
-    { id: 'mantras', title: 'Mantras & Stotras', icon: Sparkle },
-    { id: 'blogs', title: 'Blogs & Articles', icon: Pen },
-    { id: 'videos', title: 'Video Classes', icon: Video },
-    { id: 'kids', title: 'Kids\' Corner', icon: Smile },
   ],
   festivals: [
     { id: 'panchang', title: 'Panchang', icon: Calendar },
@@ -675,3 +601,25 @@ export const mantras: Mantra[] = [
     audioUrl: 'https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3', // Placeholder
   },
 ];
+
+// New Learning & Content Data
+export const learningContent: LearningContent = {
+  scriptures: [
+    { id: 'gita', title: 'Bhagavad Gita', description: 'The divine discourse between Lord Krishna and Arjuna.', access: 'free', imageUrl: 'https://picsum.photos/400/500', hint: 'gita book' },
+    { id: 'ramayana', title: 'Ramayana', description: 'The epic journey of Lord Rama.', access: 'premium', imageUrl: 'https://picsum.photos/400/500', hint: 'ramayana manuscript' },
+  ],
+  videoAudio: [
+    { id: 'bhajan1', title: 'Achyutam Keshavam', type: 'Bhajan', access: 'free', source: 'youtube', sourceId: 'dQw4w9WgXcQ', imageUrl: 'https://picsum.photos/600/400', hint: 'krishna art' },
+    { id: 'aarti1', title: 'Ganga Aarti Live', type: 'Live Aarti', access: 'free', source: 'youtube', sourceId: 'dQw4w9WgXcQ', imageUrl: 'https://picsum.photos/600/400', hint: 'ganga aarti' },
+    { id: 'podcast1', title: 'Swami Chinmayananda', type: 'Podcast', access: 'premium', source: 'custom', sourceId: 'podcast_123', imageUrl: 'https://picsum.photos/600/400', hint: 'spiritual leader' },
+  ],
+  courses: [
+    { id: 'course_gita', title: 'Basics of Gita', level: 'Beginner', access: 'free', modules: 5, duration: '2 hours', imageUrl: 'https://picsum.photos/600/400', hint: 'ancient scroll' },
+    { id: 'course_vedanta', title: 'Intro to Vedanta', level: 'Intermediate', access: 'premium', modules: 10, duration: '5 hours', imageUrl: 'https://picsum.photos/600/400', hint: 'meditation' },
+  ],
+  kidsFamily: [
+    { id: 'kids_gita', title: 'Cartoon Gita', type: 'Animation', access: 'free', episodes: 10, imageUrl: 'https://picsum.photos/600/400', hint: 'krishna cartoon' },
+    { id: 'kids_quiz', title: 'Ramayana Quiz', type: 'Quiz', access: 'free', episodes: 5, imageUrl: 'https://picsum.photos/600/400', hint: 'rama cartoon' },
+    { id: 'kids_krishna', title: 'Makhan Chor', type: 'Story', access: 'free', episodes: 1, imageUrl: 'https://picsum.photos/600/400', hint: 'baby krishna' },
+  ],
+};
