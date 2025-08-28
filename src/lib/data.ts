@@ -538,6 +538,9 @@ export const travelPackages: TravelPackage[] = [
       addons: [{ id: "vip_darshan", name: "VIP Darshan", price: 1500 }, { id: "palki", name: "Palki Service", price: 5000 }],
       operator: { id: "op_001", name: "Shiv Yatra Pvt Ltd", verified: true },
       rating: 4.8,
+      difficulty: 'Hard',
+      bestTime: 'May-Jun, Sep-Oct',
+      highlights: ["Himalayan Views", "Sacred Temple", "Trekking"],
       imageUrl: "https://picsum.photos/800/600"
     },
     {
@@ -553,6 +556,9 @@ export const travelPackages: TravelPackage[] = [
       addons: [{ id: "special_aarti", name: "Attka Aarti", price: 2100 }],
       operator: { id: "op_002", name: "Mata Darshan Tours", verified: true },
       rating: 4.9,
+      difficulty: 'Moderate',
+      bestTime: 'Mar-Oct',
+      highlights: ["Helicopter Ride", "Cave Darshan", "Mountain Views"],
       imageUrl: "https://picsum.photos/800/600"
     },
     {
@@ -568,6 +574,9 @@ export const travelPackages: TravelPackage[] = [
       addons: [{ id: "special_pooja_kashi", name: "Special Pooja at Kashi Vishwanath", price: 2500 }],
       operator: { id: "op_003", name: "Ganga Journeys", verified: false },
       rating: 4.5,
+      difficulty: 'Easy',
+      bestTime: 'Oct-Mar',
+      highlights: ["Ganga Aarti", "Boat Ride", "Temple Tour"],
       imageUrl: "https://picsum.photos/800/600"
     }
 ];

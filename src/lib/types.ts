@@ -187,6 +187,9 @@ export interface TravelPackage {
   operator: { id: string; name: string; verified: boolean };
   rating: number;
   imageUrl: string;
+  difficulty: 'Easy' | 'Moderate' | 'Hard';
+  bestTime: string;
+  highlights: string[];
 }
 
 export interface Booking {
