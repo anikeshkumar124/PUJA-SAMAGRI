@@ -10,6 +10,7 @@ import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 
 const customLinks: Record<string, string> = {
+  'panchang': '/panchang',
   'matrimony': '/matrimony',
   'kids-family': '/kids-family',
   'ayurveda': '/ayurveda',

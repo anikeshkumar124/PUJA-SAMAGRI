@@ -383,6 +383,7 @@ export const CATEGORIES: Category[] = [
   { id: 'samagri', title: 'Samagri & Kits', icon: ShoppingBasket },
   { id: 'priests', title: 'Priests & Experts', icon: BookUser },
   { id: 'donations', title: 'Donations & Temple Services', icon: HeartHandshake },
+  { id: 'panchang', title: 'Panchang', icon: Calendar },
   { id: 'matrimony', title: 'Matrimony', icon: HeartHandshake },
   { id: 'travel', title: 'Travel & Darshan', icon: Map },
   { id: 'yoga-meditation', title: 'Yoga & Meditation', icon: Sprout },
