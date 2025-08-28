@@ -1,4 +1,5 @@
 
+
 import { type LucideIcon } from 'lucide-react';
 
 export interface Pooja {
@@ -320,4 +321,18 @@ export interface MeditationTool {
     type: 'Guided' | 'Timer' | 'Soundscape';
     icon: LucideIcon;
     description: string;
+}
+
+// AYURVEDA KIT STORE TYPES
+export interface AyurvedaKit {
+  id: string;
+  title: string;
+  priceINR: number;
+  shortUse: string;
+  ingredients: string[];
+  doshaTags: string[];
+  directions: string[];
+  routine: string[];
+  cautions: string[];
+  imageUrl: string;
 }
