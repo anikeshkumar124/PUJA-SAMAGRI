@@ -31,36 +31,22 @@ interface BhaktAIProps {
 }
 
 const AssistantMessage = ({ response }: { response: BhaktAIOutput }) => {
-    const { toast } = useToast();
-
-    const handleAction = (text: string, href: string) => {
-        toast({
-            title: "Action Link Clicked",
-            description: `Navigating to ${text}...`,
-        });
-        // In a real app, you would use Next.js's router to navigate
-        // router.push(href);
-    }
-    
     return (
         <div className="space-y-4">
-            <p className="whitespace-pre-wrap">{response.response}</p>
-            
-            {response.actionableLink && (
-                 <Button onClick={() => handleAction(response.actionableLink!.text, response.actionableLink!.href)}>
-                    {response.actionableLink.text}
-                 </Button>
-            )}
-
-            {response.followUp && response.followUp.length > 0 && (
-                <div className="flex flex-wrap gap-2 pt-2">
-                    {response.followUp.map((q, i) => (
-                        <Button key={i} variant="outline" size="sm" className="text-xs h-auto py-1 px-2">
-                            {q}
-                        </Button>
-                    ))}
-                </div>
-            )}
+            <h3 className="font-headline text-lg font-bold">{response.title}</h3>
+            <div className="space-y-4">
+            {response.days.map((day, index) => (
+                <Card key={index} className="bg-background/50">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-lg">{day.day}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                         <h4 className="font-semibold">{day.title}</h4>
+                         <p className="text-sm text-muted-foreground">{day.description}</p>
+                    </CardContent>
+                </Card>
+            ))}
+            </div>
         </div>
     );
 };
@@ -160,10 +146,7 @@ export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpen
                             <div className="text-center text-muted-foreground pt-12 space-y-4">
                                 <div>
                                     <p>How can I assist you on your spiritual journey today?</p>
-                                    <p className="text-sm">e.g., "Find a good time for Grih Pravesh next week."</p>
-                                </div>
-                                <div className="text-xs text-muted-foreground/80">
-                                    You can also ask me to book a pooja, find a priest, or even play a mantra!
+                                    <p className="text-sm">e.g., "Plan a 3-day trip to Varanasi"</p>
                                 </div>
                             </div>
                         )}

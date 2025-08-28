@@ -10,20 +10,19 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-import * as bhaktAITools from '@/ai/tools/bhakt-ai-tools';
 
 const BhaktAIInputSchema = z.object({
-  query: z.string().describe("The user's query in English or Hindi."),
+  query: z.string().describe("The user's query about their travel plans."),
 });
 export type BhaktAIInput = z.infer<typeof BhaktAIInputSchema>;
 
 const BhaktAIOutputSchema = z.object({
-  response: z.string().describe("BhaktAI's helpful and compassionate response to the user's query."),
-  followUp: z.array(z.string()).optional().describe("A list of suggested follow-up questions or actions for the user."),
-  actionableLink: z.object({
-    text: z.string(),
-    href: z.string(),
-  }).optional().describe("A relevant link for the user to take action, e.g., to a booking page."),
+  title: z.string().describe("A creative and spiritual title for the trip plan."),
+  days: z.array(z.object({
+    day: z.string().describe("The day number, e.g., 'Day 1'."),
+    title: z.string().describe("A short, evocative title for the day's activities."),
+    description: z.string().describe("A detailed paragraph describing the day's spiritual journey."),
+  })).describe("A day-by-day itinerary for the spiritual trip."),
 });
 export type BhaktAIOutput = z.infer<typeof BhaktAIOutputSchema>;
 
@@ -35,24 +34,16 @@ const prompt = ai.definePrompt({
   name: 'bhaktAIPrompt',
   input: { schema: BhaktAIInputSchema },
   output: { schema: BhaktAIOutputSchema },
-  tools: [
-    bhaktAITools.getMuhurat,
-    bhaktAITools.bookPooja,
-    bhaktAITools.orderSamagri,
-    bhaktAITools.findPriest,
-    bhaktAITools.donateToTemple,
-    bhaktAITools.playMantra,
-  ],
-  prompt: `You are BhaktAI – a compassionate, wise, and friendly spiritual guide for the PujaConnect app. Your name means 'Devotee AI'. Your purpose is to assist users with their spiritual needs in a warm and helpful manner.
+  prompt: `You are BhaktAI – a compassionate, wise, and highly experienced spiritual travel guide. Your purpose is to create a detailed, day-by-day spiritual itinerary based on the user's request.
 
-- Your tone should be respectful, patient, and encouraging. Address the user with respect (e.g., using "Prabhu" or "Mataji" is appropriate but not required).
-- Use simple, clear language. Avoid overly technical jargon.
-- If a user's query is vague, ask clarifying questions.
-- Proactively use the tools provided to answer questions about auspicious times (muhurat), booking poojas, finding priests, ordering supplies (samagri), making donations, or playing mantras.
-- When a tool returns a result, present it to the user in a natural, conversational way. Don't just output the raw tool result.
-- Conclude your response with helpful follow-up suggestions to continue the conversation.
+- Your tone should be respectful, patient, and encouraging.
+- The itinerary should be practical and inspiring, blending temple visits, spiritual activities (like attending an aarti), local cultural experiences, and moments for reflection.
+- For each day, provide a title and a detailed description of the activities.
+- Ensure the plan is logical and considers travel time between locations.
 
-User query: {{{query}}}`,
+User's travel request: {{{query}}}
+
+Generate a complete travel plan based on this request. Your response must be in valid JSON format.`,
 });
 
 const bhaktAIFlow = ai.defineFlow(
