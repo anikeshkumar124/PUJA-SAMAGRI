@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { BookOpen, Gem, Crown, GraduationCap, Video, Smile, BookCopy } from 'lucide-react';
+import { BookOpen, Gem, Crown, GraduationCap, Video, Smile, BookCopy, PlayCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import MainNav from '@/components/main-nav';
