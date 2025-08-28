@@ -22,7 +22,6 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
-import { pujaDurationAssistant } from '@/app/actions';
 
 // Mock data for a single pooja's details
 const poojaDetailsData: { [key: string]: any } = {
@@ -49,9 +48,7 @@ export default function BookingPage() {
   const [location, setLocation] = useState<'home' | 'online' | 'temple'>('home');
   const [isBooked, setIsBooked] = useState(false);
   const [samagri, setSamagri] = useState<string[]>([]);
-  const [duration, setDuration] = useState<string>('');
   const [loadingSamagri, setLoadingSamagri] = useState(true);
-  const [loadingDuration, setLoadingDuration] = useState(true);
 
   useEffect(() => {
     // Set the initial date only on the client-side to avoid hydration mismatch
@@ -63,25 +60,8 @@ export default function BookingPage() {
       const localSamagri = samagriByPoojaId[pooja.id] || [];
       setSamagri(localSamagri);
       setLoadingSamagri(false);
-
-      setLoadingDuration(true);
-      pujaDurationAssistant({ ritualName: pooja.title })
-        .then(response => {
-            setDuration(response.duration);
-        })
-        .catch(error => {
-            console.error("Error fetching duration:", error);
-            toast({
-                variant: "destructive",
-                title: "Error",
-                description: "Could not load the duration for this pooja.",
-            });
-        })
-        .finally(() => {
-            setLoadingDuration(false);
-        });
     }
-  }, [pooja?.id, pooja?.title, toast]);
+  }, [pooja?.id]);
 
   if (!pooja) {
     notFound();
@@ -164,13 +144,8 @@ export default function BookingPage() {
                             <ul className="list-disc list-inside space-y-1 text-sm">
                                 {details.benefits.map((benefit: string) => <li key={benefit}>{benefit}</li>)}
                             </ul>
-                            {loadingDuration ? (
-                                <div className="flex items-center gap-2 text-muted-foreground text-sm">
-                                    <Loader2 className="h-4 w-4 animate-spin"/>
-                                    <span>Estimating duration...</span>
-                                </div>
-                            ) : (
-                                <Badge variant="outline"><Clock className="h-3 w-3 mr-1" />{duration}</Badge>
+                            {pooja.duration && (
+                                <Badge variant="outline"><Clock className="h-3 w-3 mr-1" />{pooja.duration}</Badge>
                             )}
                         </CardContent>
                     </Card>

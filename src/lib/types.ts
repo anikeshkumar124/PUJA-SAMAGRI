@@ -155,6 +155,7 @@ export interface SubSubCategory {
   icon: LucideIcon;
   description?: string;
   price?: string;
+  duration?: string;
   imageUrl?: string;
   imageHint?: string;
   rating?: number;
