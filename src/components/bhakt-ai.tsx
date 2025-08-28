@@ -34,7 +34,7 @@ interface BhaktAIProps {
 
 const StopCard = ({ stop }: { stop: BhaktAIOutput['dayParts'][0]['stops'][0] }) => {
     return (
-        <Card className="bg-background/80">
+        <Card className="bg-background">
             <CardHeader>
                 <CardTitle className="font-headline">{stop.stopTitle}</CardTitle>
                 {stop.bestTime && <CardDescription>Best Time: {stop.bestTime}</CardDescription>}
@@ -107,7 +107,7 @@ const AssistantMessage = ({ response }: { response: BhaktAIOutput }) => {
                 ))}
             </div>
             {response.finalReflection && (
-                 <Card className="bg-primary/10 border-primary/20 mt-8">
+                 <Card className="bg-muted border-primary/20 mt-8">
                     <CardHeader>
                         <CardTitle className="font-headline text-lg">{response.finalReflection.title}</CardTitle>
                     </CardHeader>
@@ -202,7 +202,7 @@ export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpen
             )}
 
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
-                <SheetContent side="bottom" className="h-[85%] flex flex-col bg-muted/40">
+                <SheetContent side="bottom" className="h-[85%] flex flex-col bg-muted">
                     <SheetHeader className="text-left">
                         <SheetTitle className="flex items-center gap-2 font-headline text-2xl">
                             <Sparkles className="h-6 w-6 text-primary" />
