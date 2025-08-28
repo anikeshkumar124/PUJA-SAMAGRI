@@ -1,3 +1,4 @@
+
 "use client";
 
 import { CATEGORIES, SUB_CATEGORIES } from '@/lib/data';
@@ -15,6 +16,7 @@ const customLinks: Record<string, string> = {
   'reels': '/reels',
   'travel': '/travel',
   'learning': '/learn',
+  'yoga-meditation': '/yoga-meditation',
 };
 
 const subCategoryCustomLinks: Record<string, Record<string, string>> = {
