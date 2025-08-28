@@ -353,13 +353,12 @@ export const CATEGORIES: Category[] = [
   { id: 'priests', title: 'Priests & Experts', icon: BookUser },
   { id: 'donations', title: 'Donations & Temple Services', icon: HeartHandshake },
   { id: 'festivals', title: 'Festivals & Calendar', icon: CalendarDays },
+  { id: 'learning', title: 'Learning & Content', icon: BookOpen },
   { id: 'matrimony', title: 'Matrimony', icon: HeartHandshake },
   { id: 'travel', title: 'Travel & Darshan', icon: Map },
   { id: 'yoga-meditation', title: 'Yoga & Meditation', icon: Sprout },
-  { id: 'learning', title: 'Learning & Content', icon: BookOpen },
   { id: 'kids-family', title: 'Kids & Family', icon: Users },
   { id: 'ayurveda', title: 'Ayurveda & Wellness', icon: Leaf },
-  { id: 'reels', title: 'Reels & Videos', icon: Video },
 ];
 
 export const SUB_CATEGORIES: Record<string, SubCategory[]> = {
@@ -620,3 +619,5 @@ export const learningContent: LearningContent = {
     { id: 'kids_krishna', title: 'Makhan Chor', type: 'Story', access: 'free', episodes: 1, imageUrl: 'https://picsum.photos/600/400', hint: 'baby krishna' },
   ],
 };
+
+    
