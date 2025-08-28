@@ -20,8 +20,7 @@ import { Card, CardContent } from './ui/card';
 
 interface Message {
     role: 'user' | 'assistant';
-    content: string;
-    actions?: { label: string; action: string }[];
+    content: string | BhaktAIOutput;
 }
 
 interface BhaktAIProps {
@@ -29,6 +28,38 @@ interface BhaktAIProps {
   isOpen?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
 }
+
+const AssistantMessage = ({ response }: { response: BhaktAIOutput }) => {
+    return (
+        <div className="space-y-4">
+            <h2 className="text-xl font-bold text-primary font-headline">{response.tripTitle}</h2>
+            {response.days.map((day, index) => (
+                <Card key={index} className="bg-background/50">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-lg">{day.day}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                        {day.places.map((place, pIndex) => (
+                            <div key={pIndex} className="border-b last:border-0 pb-3 last:pb-0">
+                                <h3 className="font-semibold">📍 {place.name}</h3>
+                                <p className="text-sm"><strong>✨ Why:</strong> {place.why}</p>
+                                <p className="text-sm"><strong>🎶 Experience:</strong> {place.experience}</p>
+                                <p className="text-sm"><strong>🍲 Prasad:</strong> {place.prasad}</p>
+                            </div>
+                        ))}
+                        {day.nextStop && <p className="text-sm italic text-muted-foreground pt-2">➡️ Next Stop: {day.nextStop}</p>}
+                    </CardContent>
+                </Card>
+            ))}
+            <div className="flex flex-wrap gap-2 pt-4">
+                {response.options.map((option, oIndex) => (
+                    <Button key={oIndex} variant="outline">{option}</Button>
+                ))}
+            </div>
+        </div>
+    );
+};
+
 
 export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpenChange }: BhaktAIProps) {
     const [internalIsOpen, setInternalIsOpen] = useState(false);
@@ -60,8 +91,7 @@ export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpen
             const response: BhaktAIOutput = await bhaktAI({ query });
             const assistantMessage: Message = {
                 role: 'assistant',
-                content: response.response,
-                actions: response.actions,
+                content: response,
             };
             setMessages(prev => [...prev, assistantMessage]);
         } catch (error) {
@@ -124,7 +154,7 @@ export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpen
                         {messages.length === 0 && !isLoading && (
                             <div className="text-center text-muted-foreground pt-12">
                                 <p>How can I assist you on your spiritual journey today?</p>
-                                <p className="text-sm">e.g., "Grih Pravesh ka shubh muhurat?"</p>
+                                <p className="text-sm">e.g., "Plan a 3-day trip to Varanasi"</p>
                             </div>
                         )}
                         {messages.map((msg, index) => (
@@ -136,15 +166,10 @@ export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpen
                                     </Avatar>
                                 )}
                                 <div className={`max-w-xs md:max-w-md rounded-lg p-3 ${msg.role === 'user' ? 'bg-primary/10' : 'bg-muted'}`}>
-                                    <p className="text-sm">{msg.content}</p>
-                                    {msg.role === 'assistant' && msg.actions && (
-                                        <div className="mt-4 flex flex-wrap gap-2">
-                                            {msg.actions.map((action, i) => (
-                                                <Button key={i} size="sm" variant="outline" onClick={() => handleActionClick(action.action)}>
-                                                    {action.label}
-                                                </Button>
-                                            ))}
-                                        </div>
+                                    {typeof msg.content === 'string' ? (
+                                        <p className="text-sm">{msg.content}</p>
+                                    ) : (
+                                        <AssistantMessage response={msg.content} />
                                     )}
                                 </div>
                             </div>
@@ -157,7 +182,7 @@ export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpen
                                 </Avatar>
                                 <div className="max-w-xs md:max-w-md rounded-lg p-3 bg-muted flex items-center gap-2">
                                     <Loader2 className="h-4 w-4 animate-spin text-primary" />
-                                    <p className="text-sm text-muted-foreground">Thinking...</p>
+                                    <p className="text-sm text-muted-foreground">Crafting your journey...</p>
                                 </div>
                             </div>
                         )}
