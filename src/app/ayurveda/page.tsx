@@ -21,54 +21,75 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 
 const ayurvedaCategories = [
   {
+    id: 'mind-consciousness',
     icon: BrainCircuit,
     title: 'Mind & Consciousness',
     description: 'Mental clarity, stress relief, sleep, focus, meditation & pranayama.',
+    href: '/ayurveda/mind-consciousness',
+    comingSoon: false,
   },
   {
+    id: 'digestive-health',
     icon: UtensilsCrossed,
     title: 'Digestive Health',
     description: 'Remedies for acidity, indigestion, constipation, liver wellness.',
+    comingSoon: true,
   },
   {
+    id: 'bones-joints',
     icon: Bone,
     title: 'Bones, Joints & Muscles',
     description: 'Arthritis, joint pain, bone strength, mobility & massage oils.',
+    comingSoon: true,
   },
   {
+    id: 'skin-beauty',
     icon: Flower2,
     title: 'Skin & Beauty',
     description: 'Natural glow, acne care, rashes, Ayurvedic skincare rituals.',
+    comingSoon: true,
   },
   {
+    id: 'hair-scalp',
     icon: User,
     title: 'Hair & Scalp',
     description: 'Hair fall, dandruff, premature greying, nourishing oils & herbs.',
+    comingSoon: true,
   },
   {
+    id: 'respiratory-health',
     icon: Wind,
     title: 'Respiratory Health',
     description: 'Cold, cough, asthma, sinus relief with herbs & breathing practices.',
+    comingSoon: true,
   },
   {
+    id: 'heart-circulatory',
     icon: Heart,
     title: 'Heart & Circulatory System',
     description: 'Heart strength, blood pressure, cholesterol balance, Arjuna remedies.',
+    comingSoon: true,
   },
   {
+    id: 'reproductive-health',
     icon: Sprout,
     title: 'Reproductive Health',
     description: 'Men’s vitality, women’s balance (menstrual, PCOS), fertility support.',
+    comingSoon: true,
   },
   {
+    id: 'immunity-energy',
     icon: Shield,
     title: 'Immunity & Energy',
     description: 'Seasonal immunity, energy boosters, Rasayana therapy (Chyawanprash, Giloy).',
+    comingSoon: true,
   },
   {
+    id: 'detox-purification',
     icon: Droplets,
     title: 'Detox & Purification',
     description: 'Panchakarma therapies, liver cleansing, natural detox practices.',
+    comingSoon: true,
   },
 ];
 
@@ -101,8 +122,8 @@ export default function AyurvedaPage() {
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {ayurvedaCategories.map((category, index) => (
-                    <Card key={index} className="flex flex-col">
+                {ayurvedaCategories.map((category) => (
+                    <Card key={category.id} className="flex flex-col">
                         <CardHeader className="flex-row items-center gap-4">
                             <div className="p-3 bg-primary/10 rounded-full">
                                 <category.icon className="h-8 w-8 text-primary" />
@@ -115,7 +136,13 @@ export default function AyurvedaPage() {
                             <CardDescription>{category.description}</CardDescription>
                         </CardContent>
                         <div className="p-4 pt-0">
-                             <Button className="w-full" disabled>Coming Soon</Button>
+                            {category.comingSoon ? (
+                                <Button className="w-full" disabled>Coming Soon</Button>
+                            ) : (
+                                <Button asChild className="w-full">
+                                    <Link href={category.href!}>Explore</Link>
+                                </Button>
+                            )}
                         </div>
                     </Card>
                 ))}
