@@ -16,7 +16,7 @@ import { bhaktAI } from '@/app/actions';
 import type { BhaktAIOutput } from '@/ai/flows/bhakt-ai-flow';
 import { useToast } from '@/hooks/use-toast';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
-import { Card, CardContent } from './ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 
 interface Message {
     role: 'user' | 'assistant';
