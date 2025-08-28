@@ -1,4 +1,3 @@
-
 "use client";
 
 import { CATEGORIES, SUB_CATEGORIES } from '@/lib/data';

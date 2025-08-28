@@ -1,4 +1,3 @@
-
 import type { ComponentType } from 'react';
 import { 
   Home, 
@@ -19,7 +18,6 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home', icon: Home, href: '/' },
-  { id: 'learn', label: 'Learn', icon: BookOpen, href: '/learn' },
   { id: 'jaap', label: 'Naam Jaap', icon: Icons.mala, href: '/jaap' },
   { id: 'profile', label: 'Profile', icon: User, href: '/profile' },
 ];

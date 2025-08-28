@@ -1,4 +1,3 @@
-
 import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation, MatrimonyProfile, Reel, Destination, TravelPackage, Booking, CartoonEpisode, Scripture, AudioVideoContent, Course, LearningContent } from './types';
 import { 
   Sparkles, 
@@ -357,9 +356,7 @@ export const CATEGORIES: Category[] = [
   { id: 'matrimony', title: 'Matrimony', icon: HeartHandshake },
   { id: 'travel', title: 'Travel & Darshan', icon: Map },
   { id: 'yoga-meditation', title: 'Yoga & Meditation', icon: Sprout },
-  { id: 'community', title: 'Community & Social', icon: Users },
-  { id: 'ecommerce', title: 'E-commerce Add-ons', icon: ShoppingBag },
-  { id: 'premium', title: 'Premium Features', icon: Gem },
+  { id: 'learning', title: 'Learning & Content', icon: BookOpen },
   { id: 'kids-family', title: 'Kids & Family', icon: Users },
   { id: 'ayurveda', title: 'Ayurveda & Wellness', icon: Leaf },
   { id: 'reels', title: 'Reels & Videos', icon: Video },
