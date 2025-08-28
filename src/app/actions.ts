@@ -12,6 +12,8 @@ import { panchangAssistant as originalPanchangAssistant } from "@/ai/flows/panch
 import type { PanchangAssistantInput, PanchangAssistantOutput } from "@/ai/flows/panchang-assistant";
 import { festivalGenerator as originalFestivalGenerator } from "@/ai/flows/festival-generator";
 import type { FestivalGeneratorInput, FestivalGeneratorOutput } from "@/ai/flows/festival-generator";
+import { suggestDestinations as originalSuggestDestinations } from "@/ai/flows/travel-suggester";
+import type { SuggestDestinationsInput, SuggestDestinationsOutput } from "@/ai/flows/travel-suggester";
 
 
 export async function aiRitualAssistant(input: AIRitualAssistantInput): Promise<AIRitualAssistantOutput> {
@@ -36,4 +38,8 @@ export async function panchangAssistant(input: PanchangAssistantInput): Promise<
 
 export async function festivalGenerator(input: FestivalGeneratorInput): Promise<FestivalGeneratorOutput> {
     return originalFestivalGenerator(input);
+}
+
+export async function suggestDestinations(input: SuggestDestinationsInput): Promise<SuggestDestinationsOutput> {
+    return originalSuggestDestinations(input);
 }

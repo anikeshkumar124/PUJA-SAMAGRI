@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { 
   ArrowLeft, 
@@ -9,10 +9,9 @@ import {
   Search, 
   Star, 
   Bot, 
-  Calendar, 
+  Calendar as CalendarIcon, 
   IndianRupee, 
   ShieldCheck, 
-  BadgeCheck, 
   HeartHandshake, 
   HandPlatter,
   Clock,
@@ -29,9 +28,23 @@ import {
   Phone,
   Wifi,
   Car,
-  Utensils
+  Utensils,
+  Loader2,
+  Building,
 } from 'lucide-react';
+import { format } from 'date-fns';
 import BhaktAI from '@/components/bhakt-ai';
+import { Button } from '@/components/ui/button';
+import { suggestDestinations } from '@/app/actions';
+import { useDebounce } from '@/hooks/use-debounce';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { cn } from '@/lib/utils';
+
 
 // Mock data for travel packages
 const travelPackages = [
@@ -186,11 +199,46 @@ export default function EnhancedDevoteeTravel() {
   const [fontSize, setFontSize] = useState('normal');
   const [bhaktAIQuery, setBhaktAIQuery] = useState('');
   const [isBhaktAIOpen, setIsBhaktAIOpen] = useState(false);
+  const [date, setDate] = useState<Date | undefined>(undefined);
+
+  const [searchQuery, setSearchQuery] = useState('');
+  const [suggestions, setSuggestions] = useState<string[]>([]);
+  const [isSuggestionLoading, setIsSuggestionLoading] = useState(false);
+  const [isSuggestionsOpen, setIsSuggestionsOpen] = useState(false);
+  const debouncedSearchQuery = useDebounce(searchQuery, 300);
   
   const handleCreatePlan = () => {
     // This will open BhaktAI with the pre-filled query
     setIsBhaktAIOpen(true);
   }
+
+  useEffect(() => {
+    const fetchSuggestions = async () => {
+        if (debouncedSearchQuery.length < 2) {
+            setSuggestions([]);
+            setIsSuggestionsOpen(false);
+            return;
+        }
+        setIsSuggestionLoading(true);
+        try {
+            const response = await suggestDestinations({ query: debouncedSearchQuery });
+            setSuggestions(response.suggestions);
+            setIsSuggestionsOpen(response.suggestions.length > 0);
+        } catch (error) {
+            console.error("Failed to fetch suggestions:", error);
+            setSuggestions([]);
+            setIsSuggestionsOpen(false);
+        } finally {
+            setIsSuggestionLoading(false);
+        }
+    };
+    fetchSuggestions();
+  }, [debouncedSearchQuery]);
+
+  const handleSuggestionClick = (suggestion: string) => {
+    setSearchQuery(suggestion);
+    setIsSuggestionsOpen(false);
+  };
 
   return (
     <div className={`min-h-screen bg-gradient-to-br from-orange-50 via-yellow-50 to-red-50 ${fontSize === 'large' ? 'text-lg' : fontSize === 'xl' ? 'text-xl' : 'text-base'}`}>
@@ -252,26 +300,60 @@ export default function EnhancedDevoteeTravel() {
           <div className="max-w-5xl mx-auto bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl border border-orange-200 p-6">
             <div className="grid md:grid-cols-3 gap-4 mb-6">
               <div className="relative">
-                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                <Building className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
                 <input
                   type="text"
-                  placeholder="🏛️ Temple or City (e.g., Kedarnath, Varanasi)"
+                  placeholder="Temple or City (e.g., Kedarnath)"
                   className="w-full h-14 pl-12 pr-4 border-2 border-orange-200 rounded-xl focus:border-orange-500 focus:outline-none text-lg"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onFocus={() => setIsSuggestionsOpen(true)}
+                  onBlur={() => setTimeout(() => setIsSuggestionsOpen(false), 200)}
                 />
+                 {isSuggestionsOpen && (
+                    <div className="absolute top-full mt-2 w-full bg-white rounded-lg shadow-lg border z-10 text-left">
+                       {isSuggestionLoading ? (
+                            <div className="p-4 text-center text-gray-500 flex items-center justify-center"><Loader2 className="mr-2 h-4 w-4 animate-spin"/>Loading...</div>
+                       ) : suggestions.length > 0 ? (
+                           suggestions.map(suggestion => (
+                            <div key={suggestion} onMouseDown={() => handleSuggestionClick(suggestion)} className="p-3 hover:bg-orange-50 cursor-pointer">
+                                {suggestion}
+                            </div>
+                           ))
+                       ) : (
+                           debouncedSearchQuery.length > 1 && <div className="p-4 text-center text-gray-500">No suggestions found.</div>
+                       )}
+                    </div>
+                )}
               </div>
               <div className="relative">
-                <Calendar className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                <input
-                  type="text"
-                  placeholder="📅 Journey Date"
-                  className="w-full h-14 pl-12 pr-4 border-2 border-orange-200 rounded-xl focus:border-orange-500 focus:outline-none text-lg"
-                />
+                 <Popover>
+                    <PopoverTrigger asChild>
+                    <button
+                        className={cn(
+                        "w-full h-14 pl-12 pr-4 border-2 border-orange-200 rounded-xl text-lg text-left flex items-center",
+                        !date && "text-gray-400"
+                        )}
+                    >
+                         <CalendarIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                         {date ? format(date, "PPP") : <span>Journey Date</span>}
+                    </button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0">
+                    <Calendar
+                        mode="single"
+                        selected={date}
+                        onSelect={setDate}
+                        initialFocus
+                    />
+                    </PopoverContent>
+                </Popover>
               </div>
               <div className="relative">
                 <Users className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
                 <input
                   type="text"
-                  placeholder="👥 Devotees (2 Adults)"
+                  placeholder="Devotees (2 Adults)"
                   className="w-full h-14 pl-12 pr-4 border-2 border-orange-200 rounded-xl focus:border-orange-500 focus:outline-none text-lg"
                 />
               </div>
