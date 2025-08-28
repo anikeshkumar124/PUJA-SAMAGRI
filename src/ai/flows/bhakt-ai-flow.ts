@@ -51,7 +51,7 @@ const prompt = ai.definePrompt({
   ],
   prompt: `You are BhaktAI – a personal spiritual guide. 
 When a user enters a place, generate a structured itinerary in JSON. 
-Follow this format strictly.
+Follow the specified JSON output format strictly.
 
 User query: {{{query}}}`,
 });
