@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { Bot, Loader2, Mic, Send, Sparkles, X } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -30,32 +31,36 @@ interface BhaktAIProps {
 }
 
 const AssistantMessage = ({ response }: { response: BhaktAIOutput }) => {
+    const { toast } = useToast();
+
+    const handleAction = (text: string, href: string) => {
+        toast({
+            title: "Action Link Clicked",
+            description: `Navigating to ${text}...`,
+        });
+        // In a real app, you would use Next.js's router to navigate
+        // router.push(href);
+    }
+    
     return (
         <div className="space-y-4">
-            <h2 className="text-xl font-bold text-primary font-headline">{response.tripTitle}</h2>
-            {response.days.map((day, index) => (
-                <Card key={index} className="bg-background/50">
-                    <CardHeader>
-                        <CardTitle className="font-headline text-lg">{day.day}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                        {day.places.map((place, pIndex) => (
-                            <div key={pIndex} className="border-b last:border-0 pb-3 last:pb-0">
-                                <h3 className="font-semibold">📍 {place.name}</h3>
-                                <p className="text-sm"><strong>✨ Why:</strong> {place.why}</p>
-                                <p className="text-sm"><strong>🎶 Experience:</strong> {place.experience}</p>
-                                <p className="text-sm"><strong>🍲 Prasad:</strong> {place.prasad}</p>
-                            </div>
-                        ))}
-                        {day.nextStop && <p className="text-sm italic text-muted-foreground pt-2">➡️ Next Stop: {day.nextStop}</p>}
-                    </CardContent>
-                </Card>
-            ))}
-            <div className="flex flex-wrap gap-2 pt-4">
-                {response.options.map((option, oIndex) => (
-                    <Button key={oIndex} variant="outline">{option}</Button>
-                ))}
-            </div>
+            <p className="whitespace-pre-wrap">{response.response}</p>
+            
+            {response.actionableLink && (
+                 <Button onClick={() => handleAction(response.actionableLink!.text, response.actionableLink!.href)}>
+                    {response.actionableLink.text}
+                 </Button>
+            )}
+
+            {response.followUp && response.followUp.length > 0 && (
+                <div className="flex flex-wrap gap-2 pt-2">
+                    {response.followUp.map((q, i) => (
+                        <Button key={i} variant="outline" size="sm" className="text-xs h-auto py-1 px-2">
+                            {q}
+                        </Button>
+                    ))}
+                </div>
+            )}
         </div>
     );
 };
@@ -68,17 +73,17 @@ export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpen
     const [isLoading, setIsLoading] = useState(false);
     const { toast } = useToast();
     const hasProcessedInitialQuery = useRef(false);
+    const scrollRef = useRef<HTMLDivElement>(null);
 
     const isOpen = controlledIsOpen ?? internalIsOpen;
     const setIsOpen = onOpenChange ?? setInternalIsOpen;
 
-    const handleActionClick = (action: string) => {
-        toast({
-            title: "Action Triggered",
-            description: `Executing: ${action}`,
-        });
-        // In a real app, you would navigate or perform the action here.
-    };
+    useEffect(() => {
+        if (scrollRef.current) {
+            scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+        }
+    }, [messages, isLoading]);
+
 
     const callBhaktAI = async (query: string) => {
         if (!query.trim()) return;
@@ -150,11 +155,16 @@ export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpen
                         </SheetTitle>
                     </SheetHeader>
                     
-                    <div className="flex-1 overflow-y-auto p-4 space-y-6">
+                    <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-6">
                         {messages.length === 0 && !isLoading && (
-                            <div className="text-center text-muted-foreground pt-12">
-                                <p>How can I assist you on your spiritual journey today?</p>
-                                <p className="text-sm">e.g., "Plan a 3-day trip to Varanasi"</p>
+                            <div className="text-center text-muted-foreground pt-12 space-y-4">
+                                <div>
+                                    <p>How can I assist you on your spiritual journey today?</p>
+                                    <p className="text-sm">e.g., "Find a good time for Grih Pravesh next week."</p>
+                                </div>
+                                <div className="text-xs text-muted-foreground/80">
+                                    You can also ask me to book a pooja, find a priest, or even play a mantra!
+                                </div>
                             </div>
                         )}
                         {messages.map((msg, index) => (
@@ -165,9 +175,9 @@ export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpen
                                         <AvatarFallback className="bg-primary text-primary-foreground"><Bot size={20}/></AvatarFallback>
                                     </Avatar>
                                 )}
-                                <div className={`max-w-xs md:max-w-md rounded-lg p-3 ${msg.role === 'user' ? 'bg-primary/10' : 'bg-muted'}`}>
+                                <div className={`max-w-xs md:max-w-md rounded-lg p-3 text-sm ${msg.role === 'user' ? 'bg-primary/10' : 'bg-muted'}`}>
                                     {typeof msg.content === 'string' ? (
-                                        <p className="text-sm">{msg.content}</p>
+                                        <p>{msg.content}</p>
                                     ) : (
                                         <AssistantMessage response={msg.content} />
                                     )}
@@ -182,7 +192,7 @@ export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpen
                                 </Avatar>
                                 <div className="max-w-xs md:max-w-md rounded-lg p-3 bg-muted flex items-center gap-2">
                                     <Loader2 className="h-4 w-4 animate-spin text-primary" />
-                                    <p className="text-sm text-muted-foreground">Crafting your journey...</p>
+                                    <p className="text-sm text-muted-foreground">Thinking...</p>
                                 </div>
                             </div>
                         )}
@@ -193,7 +203,7 @@ export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpen
                             <Input
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
-                                placeholder="Ask me anything..."
+                                placeholder="Ask BhaktAI..."
                                 className="flex-1"
                                 disabled={isLoading}
                             />

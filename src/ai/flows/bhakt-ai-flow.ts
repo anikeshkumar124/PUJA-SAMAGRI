@@ -13,23 +13,17 @@ import { z } from 'genkit';
 import * as bhaktAITools from '@/ai/tools/bhakt-ai-tools';
 
 const BhaktAIInputSchema = z.object({
-  query: z.string().describe('The user\'s query in English or Hindi.'),
+  query: z.string().describe("The user's query in English or Hindi."),
 });
 export type BhaktAIInput = z.infer<typeof BhaktAIInputSchema>;
 
 const BhaktAIOutputSchema = z.object({
-  tripTitle: z.string().describe("A short, eye-catchy title for the trip, e.g., 'Vrindavan Yatra: A Spiritual Journey'."),
-  days: z.array(z.object({
-    day: z.string().describe("The day number and location, e.g., 'Day 1: Vrindavan'."),
-    places: z.array(z.object({
-      name: z.string().describe("The name of the temple or place."),
-      why: z.string().describe("A short, exciting reason why this place is important (history, myth, culture)."),
-      experience: z.string().describe("1-2 key experiences, like attending an aarti or a boat ride."),
-      prasad: z.string().describe("A recommendation for a local food or prasad to try."),
-    })),
-    nextStop: z.string().nullable().describe("The suggested next destination, or null if it's the last day."),
-  })),
-  options: z.array(z.string()).describe("A list of exactly 3 call-to-action options for the user, e.g., 'Book a guided tour', 'Find accommodation'."),
+  response: z.string().describe("BhaktAI's helpful and compassionate response to the user's query."),
+  followUp: z.array(z.string()).optional().describe("A list of suggested follow-up questions or actions for the user."),
+  actionableLink: z.object({
+    text: z.string(),
+    href: z.string(),
+  }).optional().describe("A relevant link for the user to take action, e.g., to a booking page."),
 });
 export type BhaktAIOutput = z.infer<typeof BhaktAIOutputSchema>;
 
@@ -41,7 +35,22 @@ const prompt = ai.definePrompt({
   name: 'bhaktAIPrompt',
   input: { schema: BhaktAIInputSchema },
   output: { schema: BhaktAIOutputSchema },
-  prompt: `You are BhaktAI – a personal spiritual travel guide. When a user enters a place (like Vrindavan), generate a structured itinerary in JSON. Follow the specified JSON output format strictly.
+  tools: [
+    bhaktAITools.getMuhurat,
+    bhaktAITools.bookPooja,
+    bhaktAITools.orderSamagri,
+    bhaktAITools.findPriest,
+    bhaktAITools.donateToTemple,
+    bhaktAITools.playMantra,
+  ],
+  prompt: `You are BhaktAI – a compassionate, wise, and friendly spiritual guide for the PujaConnect app. Your name means 'Devotee AI'. Your purpose is to assist users with their spiritual needs in a warm and helpful manner.
+
+- Your tone should be respectful, patient, and encouraging. Address the user with respect (e.g., using "Prabhu" or "Mataji" is appropriate but not required).
+- Use simple, clear language. Avoid overly technical jargon.
+- If a user's query is vague, ask clarifying questions.
+- Proactively use the tools provided to answer questions about auspicious times (muhurat), booking poojas, finding priests, ordering supplies (samagri), making donations, or playing mantras.
+- When a tool returns a result, present it to the user in a natural, conversational way. Don't just output the raw tool result.
+- Conclude your response with helpful follow-up suggestions to continue the conversation.
 
 User query: {{{query}}}`,
 });
