@@ -69,18 +69,9 @@ export default function JaapPage() {
                             className="relative w-48 h-48 mx-auto bg-gradient-to-br from-orange-400 to-amber-500 rounded-full flex items-center justify-center cursor-pointer shadow-lg"
                         >
                              <div className="absolute inset-2 bg-gradient-to-br from-amber-300 to-orange-400 rounded-full opacity-50 blur-md"></div>
-                             <AnimatePresence mode="wait">
-                                <motion.span 
-                                    key={todayCount}
-                                    initial={{ opacity: 0, y: -20 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: 20 }}
-                                    transition={{ duration: 0.2 }}
-                                    className="text-6xl font-bold text-white drop-shadow-md"
-                                >
-                                    {todayCount}
-                                </motion.span>
-                            </AnimatePresence>
+                             <span className="text-6xl font-bold text-white drop-shadow-md">
+                                {todayCount}
+                            </span>
                         </motion.div>
                         
                         <div className="grid grid-cols-2 gap-4 text-center">
