@@ -1,4 +1,5 @@
-import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation, MatrimonyProfile, Reel, Destination, TravelPackage, Booking, CartoonEpisode, Scripture, AudioVideoContent, Course, LearningContent } from './types';
+
+import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation, MatrimonyProfile, Reel, Destination, TravelPackage, Booking, CartoonEpisode, Scripture, AudioVideoContent, Course, LearningContent, YogaPractice, YogaCourse, LiveClass, Retreat, MeditationTool } from './types';
 import { 
   Sparkles, 
   ShoppingBasket, 
@@ -56,6 +57,11 @@ import {
   Circle,
   PlayCircle,
   Map,
+  Wind,
+  Waves,
+  Feather,
+  Mic2,
+  Music,
 } from 'lucide-react';
 
 export const dailyPoojas: Pooja[] = [
@@ -620,4 +626,36 @@ export const learningContent: LearningContent = {
   ],
 };
 
+// YOGA & MEDITATION SEED CONTENT
+
+export const yogaPractices: YogaPractice[] = [
+    { id: 'practice_surya_15', type: 'video', title: 'Surya Namaskar – 15 min', durationMin: 15, level: 'Beginner', tags: ['morning', 'yoga', 'flexibility'], mediaUrl: '', thumbnailUrl: 'https://picsum.photos/seed/surya/600/400', isPremium: false, category: 'yoga' },
+    { id: 'practice_breath_5', type: 'audio', title: 'Mid-day Stress Relief Breath', durationMin: 5, level: 'All Levels', tags: ['breathwork', 'stress'], mediaUrl: '', thumbnailUrl: 'https://picsum.photos/seed/breath/600/400', isPremium: false, category: 'breathwork' },
+    { id: 'practice_meditation_10', type: 'audio', title: 'Evening Mindfulness', durationMin: 10, level: 'All Levels', tags: ['meditation', 'sleep'], mediaUrl: '', thumbnailUrl: 'https://picsum.photos/seed/mindful/600/400', isPremium: false, category: 'meditation' },
+];
+
+export const yogaCourses: YogaCourse[] = [
+    { id: 'course_surya_7days', title: '7 Days to Learn Surya Namaskar', level: 'Beginner', category: 'beginner', durationDays: 7, isPremium: false, instructor: { name: 'Yogi Adityanath', org: 'Gorakhnath Math' }, syllabus: [], languages: ['en', 'hi'], imageUrl: 'https://picsum.photos/seed/course1/600/400' },
+    { id: 'course_meditation_intro', title: 'Intro to Meditation', level: 'Beginner', category: 'beginner', durationDays: 5, isPremium: false, instructor: { name: 'Sadhvi Bhagawati', org: 'Parmarth Niketan' }, syllabus: [], languages: ['en', 'hi'], imageUrl: 'https://picsum.photos/seed/course2/600/400' },
+    { id: 'course_chakra_basics', title: 'Chakra Basics', level: 'Intermediate', category: 'advanced', durationDays: 7, isPremium: true, instructor: { name: 'Gurudev Sri Sri', org: 'Art of Living' }, syllabus: [], languages: ['en'], imageUrl: 'https://picsum.photos/seed/course3/600/400' },
+];
+
+export const liveClasses: LiveClass[] = [
+    { id: 'live_ashtanga_1', title: 'Ashtanga Primary – Led Class', startTimeUtc: '2025-09-05T01:00:00Z', durationMin: 60, priceInr: 199, platform: 'zoom', instructor: { name: 'Kino MacGregor', rating: 4.9, imageUrl: 'https://picsum.photos/seed/kino/100/100' }, isPremiumIncluded: true },
+    { id: 'live_bhramari_1', title: 'Bhramari Workshop', startTimeUtc: '2025-09-06T12:30:00Z', durationMin: 45, priceInr: 299, platform: 'youtube', instructor: { name: 'Yogi Ashwini', rating: 4.8, imageUrl: 'https://picsum.photos/seed/ashwini/100/100' }, isPremiumIncluded: false },
+    { id: 'live_kartik_1', title: 'Kartik Special Meditation', startTimeUtc: '2025-09-07T02:00:00Z', durationMin: 30, priceInr: 399, platform: 'zoom', instructor: { name: 'Swami Purnachaitanya', rating: 4.9, imageUrl: 'https://picsum.photos/seed/swami/100/100' }, isPremiumIncluded: true },
+];
+
+export const retreats: Retreat[] = [
+    { id: 'retreat_isha_1', title: 'Isha Yoga Center Weekend', location: { name: 'Isha Foundation', city: 'Coimbatore' }, dates: { start: '2025-10-10', end: '2025-10-12' }, priceInr: 9500, imageUrl: 'https://picsum.photos/seed/isha/600/400' },
+    { id: 'retreat_parmarth_1', title: 'Parmarth Niketan 3-Day', location: { name: 'Parmarth Niketan', city: 'Rishikesh' }, dates: { start: '2025-11-01', end: '2025-11-03' }, priceInr: 8999, imageUrl: 'https://picsum.photos/seed/parmarth/600/400' },
+    { id: 'retreat_kerala_1', title: 'Kerala Panchakarma 7-Day', location: { name: 'Somatheeram', city: 'Kovalam' }, dates: { start: '2025-12-05', end: '2025-12-12' }, priceInr: 25000, imageUrl: 'https://picsum.photos/seed/kerala/600/400' },
+];
+
+export const meditationTools: MeditationTool[] = [
+    { id: 'tool_guided', title: 'Guided Meditations', type: 'Guided', icon: Sparkles, description: 'Follow voice-guided sessions for various goals.' },
+    { id: 'tool_pranayama', title: 'Pranayama Timers', type: 'Timer', icon: Wind, description: 'Practice various breathing exercises with timers.' },
+    { id: 'tool_japa', title: 'Japa Mala Counter', type: 'Timer', icon: Repeat, description: 'A digital mala for your chanting practice.' },
+    { id: 'tool_soundscapes', title: 'Soundscapes', type: 'Soundscape', icon: Waves, description: 'Relaxing sounds of nature, bhajans, and flute.' },
+];
     

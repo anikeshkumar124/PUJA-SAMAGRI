@@ -261,3 +261,59 @@ export interface LearningContent {
   courses: Course[];
   kidsFamily: KidsContent[];
 }
+
+// YOGA & MEDITATION MODULE TYPES
+
+export interface YogaPractice {
+  id: string;
+  type: 'video' | 'audio';
+  title: string;
+  durationMin: number;
+  level: 'Beginner' | 'Intermediate' | 'Advanced' | 'All Levels';
+  tags: string[];
+  mediaUrl: string;
+  thumbnailUrl: string;
+  isPremium: boolean;
+  category: 'yoga' | 'meditation' | 'breathwork';
+}
+
+export interface YogaCourse {
+    id: string;
+    title: string;
+    level: 'Beginner' | 'Intermediate' | 'Advanced';
+    category: 'beginner' | 'advanced' | 'lifestyle';
+    durationDays: number;
+    isPremium: boolean;
+    instructor: { name: string; org: string };
+    syllabus: { day: number; lesson_id: string }[];
+    languages: string[];
+    imageUrl: string;
+}
+
+export interface LiveClass {
+    id: string;
+    title: string;
+    startTimeUtc: string;
+    durationMin: number;
+    priceInr: number;
+    platform: 'zoom' | 'youtube';
+    instructor: { name: string; rating: number, imageUrl: string };
+    isPremiumIncluded: boolean;
+}
+
+export interface Retreat {
+    id: string;
+    title: string;
+    location: { name: string; city: string; };
+    dates: { start: string; end: string };
+    priceInr: number;
+    imageUrl: string;
+}
+
+export interface MeditationTool {
+    id: string;
+    title: string;
+    type: 'Guided' | 'Timer' | 'Soundscape';
+    icon: LucideIcon;
+    description: string;
+}

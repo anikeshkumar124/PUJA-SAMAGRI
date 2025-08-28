@@ -1,10 +1,22 @@
 
+"use client";
+
+import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Sprout } from 'lucide-react';
+
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import TodayTab from '@/components/yoga/today-tab';
+import CoursesTab from '@/components/yoga/courses-tab';
+import LiveTab from '@/components/yoga/live-tab';
+import RetreatsTab from '@/components/yoga/retreats-tab';
+import ToolsTab from '@/components/yoga/tools-tab';
+
 
 export default function YogaMeditationPage() {
+    const [activeTab, setActiveTab] = useState('today');
+    
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur-sm">
@@ -23,21 +35,36 @@ export default function YogaMeditationPage() {
           </div>
         </div>
       </header>
-      <main className="flex-1 p-4">
-        <div className="container py-6 max-w-4xl mx-auto">
-          <Card className="text-center">
-            <CardHeader>
-              <CardTitle className="text-3xl font-headline">Balance Mind, Body & Spirit</CardTitle>
-              <CardDescription>
-                Join live classes, book trainers, or access guided sessions. This section is coming soon!
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">We are preparing a serene space for your wellness journey. Please check back later.</p>
-               <Button className="mt-6" disabled>Coming Soon</Button>
-            </CardContent>
-          </Card>
-        </div>
+      <main className="flex-1">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <div className="sticky top-16 z-30 bg-background/95 backdrop-blur-sm border-b">
+                <TabsList className="container grid w-full grid-cols-5 h-12 rounded-none bg-transparent border-0 p-0">
+                    <TabsTrigger value="today" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:bg-transparent">Today</TabsTrigger>
+                    <TabsTrigger value="courses" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:bg-transparent">Courses</TabsTrigger>
+                    <TabsTrigger value="live" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:bg-transparent">Live</TabsTrigger>
+                    <TabsTrigger value="retreats" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:bg-transparent">Retreats</TabsTrigger>
+                    <TabsTrigger value="tools" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:bg-transparent">Tools</TabsTrigger>
+                </TabsList>
+            </div>
+          
+            <div className="container py-6">
+                <TabsContent value="today">
+                    <TodayTab />
+                </TabsContent>
+                <TabsContent value="courses">
+                    <CoursesTab />
+                </TabsContent>
+                <TabsContent value="live">
+                    <LiveTab />
+                </TabsContent>
+                <TabsContent value="retreats">
+                    <RetreatsTab />
+                </TabsContent>
+                <TabsContent value="tools">
+                    <ToolsTab />
+                </TabsContent>
+            </div>
+        </Tabs>
       </main>
     </div>
   );
