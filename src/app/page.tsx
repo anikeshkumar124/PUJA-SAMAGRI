@@ -35,10 +35,11 @@ import { NAV_ITEMS } from '@/lib/nav';
 import AIPoojaAssistant from '@/components/ai-pooja-assistant';
 import Autoplay from "embla-carousel-autoplay"
 import BhaktAI from '@/components/bhakt-ai';
+import YouTube from 'react-youtube';
 
 const festivalBanners = [
   { id: 'banner-1', title: 'Sacred Temple Darshan', subtitle: 'Experience divine presence from the holiest temples.', imageUrl: 'https://picsum.photos/1080/600', hint: 'temple india', href: '/category/donations' },
-  { id: 'banner-2', title: 'Ganga Aarti Live', subtitle: 'Witness the serene and divine Ganga Aarti from Varanasi.', imageUrl: 'https://picsum.photos/1080/600', hint: 'ganga aarti', href: '/category/rituals' },
+  { id: 'banner-2', title: 'Ganga Aarti Live', subtitle: 'Witness the serene and divine Ganga Aarti from Varanasi.', videoId: 'cnv39rzWGpY', hint: 'ganga aarti', href: '/category/rituals' },
   { id: 'banner-3', title: 'Himalayan Meditation', subtitle: 'Find your inner peace with our guided sessions.', imageUrl: 'https://picsum.photos/1080/600', hint: 'himalayas meditation', href: '/category/yoga-meditation' },
   { id: 'banner-4', title: 'Authentic Pooja Samagri', subtitle: 'Everything you need for your home rituals and daily pooja.', imageUrl: 'https://picsum.photos/1080/600', hint: 'pooja items', href: '/category/samagri' },
   { id: 'banner-5', title: 'Ayurvedic Wellness', subtitle: 'Discover holistic healing and natural remedies for a balanced life.', imageUrl: 'https://picsum.photos/1080/600', hint: 'ayurveda wellness', href: '/category/ayurveda' },
@@ -54,6 +55,91 @@ const SacredPattern = ({ className }: { className?: string }) => (
     <path d="M50 10 L65 35 L90 35 L72.5 50 L80 75 L50 60 L20 75 L27.5 50 L10 35 L35 35 Z" stroke="currentColor" strokeWidth="0.5" opacity="0.4" fill="none" />
   </svg>
 );
+
+const BannerCard = ({ banner }: { banner: any }) => {
+    const [playVideo, setPlayVideo] = useState(false);
+    const playerRef = useRef<any>(null);
+
+    const onReady = (event: any) => {
+        playerRef.current = event.target;
+        if (playVideo) {
+            event.target.playVideo();
+        }
+    };
+    
+    const handlePlay = (e: React.MouseEvent) => {
+        e.preventDefault(); // prevent navigation
+        e.stopPropagation();
+        setPlayVideo(true);
+        playerRef.current?.playVideo();
+    };
+
+    return (
+        <Card className="overflow-hidden border-2 border-orange-300/50 shadow-2xl">
+            <CardContent className="p-0">
+                <div className="relative aspect-video sm:aspect-[21/9] w-full">
+                    {banner.videoId ? (
+                        <>
+                             <YouTube
+                                videoId={banner.videoId}
+                                onReady={onReady}
+                                className="absolute inset-0 w-full h-full"
+                                iframeClassName="w-full h-full"
+                                opts={{
+                                    playerVars: {
+                                        autoplay: playVideo ? 1 : 0,
+                                        controls: 0,
+                                        rel: 0,
+                                        showinfo: 0,
+                                        modestbranding: 1,
+                                        loop: 1,
+                                        playlist: banner.videoId,
+                                        fs: 0,
+                                        iv_load_policy: 3,
+                                        mute: 1, // Start muted
+                                    },
+                                }}
+                            />
+                            {!playVideo && (
+                                <div onClick={handlePlay} className="absolute inset-0 bg-black/30 flex items-center justify-center cursor-pointer">
+                                    <Play className="h-16 w-16 text-white/80" />
+                                </div>
+                            )}
+                        </>
+                    ) : (
+                         <Image
+                            src={banner.imageUrl}
+                            alt={banner.title}
+                            fill
+                            className="object-cover"
+                            data-ai-hint={banner.hint}
+                        />
+                    )}
+                   
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-8 text-white">
+                        <h3 className="text-xl sm:text-3xl font-bold font-serif mb-1 sm:mb-2 drop-shadow-lg">
+                            {banner.title}
+                        </h3>
+                        <p className="text-xs sm:text-base text-white/90 mb-3 sm:mb-4 max-w-lg drop-shadow">
+                            {banner.subtitle}
+                        </p>
+                        <Button
+                            asChild
+                            size="sm"
+                            className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white font-bold py-2 px-4 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300 border-2 border-white/20 text-xs sm:text-sm h-8 sm:h-9"
+                        >
+                            <Link href={banner.href}>
+                                <span>दर्शन करें</span>
+                                <Crown className="h-3 w-3 sm:h-4 sm:w-4 ml-2" />
+                            </Link>
+                        </Button>
+                    </div>
+                </div>
+            </CardContent>
+        </Card>
+    );
+};
 
 export default function PujaConnectApp() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -200,38 +286,7 @@ export default function PujaConnectApp() {
               <CarouselContent>
                 {festivalBanners.map((banner, index) => (
                   <CarouselItem key={banner.id}>
-                    <Card className="overflow-hidden border-2 border-orange-300/50 shadow-2xl">
-                      <CardContent className="p-0">
-                        <div className="relative aspect-video sm:aspect-[21/9] w-full">
-                          <Image
-                            src={banner.imageUrl}
-                            alt={banner.title}
-                            fill
-                            className="object-cover"
-                            data-ai-hint={banner.hint}
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                          <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-8 text-white">
-                            <h3 className="text-xl sm:text-3xl font-bold font-serif mb-1 sm:mb-2 drop-shadow-lg">
-                              {banner.title}
-                            </h3>
-                            <p className="text-xs sm:text-base text-white/90 mb-3 sm:mb-4 max-w-lg drop-shadow">
-                              {banner.subtitle}
-                            </p>
-                            <Button 
-                              asChild 
-                              size="sm"
-                              className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white font-bold py-2 px-4 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300 border-2 border-white/20 text-xs sm:text-sm h-8 sm:h-9"
-                            >
-                              <Link href={banner.href}>
-                                <span>दर्शन करें</span>
-                                <Crown className="h-3 w-3 sm:h-4 sm:w-4 ml-2" />
-                              </Link>
-                            </Button>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
+                    <BannerCard banner={banner} />
                   </CarouselItem>
                 ))}
               </CarouselContent>
