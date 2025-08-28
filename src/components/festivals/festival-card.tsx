@@ -6,12 +6,15 @@ import type { Festival } from '@/lib/types';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { format, parseISO } from 'date-fns';
 
 interface FestivalCardProps {
     festival: Festival;
 }
 
 export default function FestivalCard({ festival }: FestivalCardProps) {
+    const festivalDate = parseISO(festival.fullDate);
+    
     return (
         <Card className="flex flex-col">
             <CardHeader>
@@ -22,7 +25,10 @@ export default function FestivalCard({ festival }: FestivalCardProps) {
                         </div>
                         <div>
                             <CardTitle className="font-headline text-lg">{festival.name}</CardTitle>
-                            <CardDescription>{festival.gregorianDate} • {festival.hinduDate}</CardDescription>
+                            <CardDescription>
+                                {format(festivalDate, 'MMMM d, yyyy')}
+                                {festival.hinduDate && ` • ${festival.hinduDate}`}
+                            </CardDescription>
                         </div>
                     </div>
                     <Badge variant="outline">Upcoming</Badge>
@@ -32,10 +38,11 @@ export default function FestivalCard({ festival }: FestivalCardProps) {
                 <p className="text-sm text-muted-foreground line-clamp-2">{festival.description}</p>
             </CardContent>
             <CardFooter className="flex justify-end">
-                <Button asChild variant="outline">
-                    <Link href={`/festivals/${festival.id}`}>
+                <Button asChild variant="outline" disabled>
+                    {/* The detail pages are not yet dynamic, disabling this for now */}
+                    {/* <Link href={`/festivals/${festival.id}`}> */}
                         View Details
-                    </Link>
+                    {/* </Link> */}
                 </Button>
             </CardFooter>
         </Card>

@@ -86,6 +86,8 @@ export const dailyPoojas: Pooja[] = [
   },
 ];
 
+// This static festival data is now replaced by the AI generator.
+// It's kept here for type reference and potential fallback, but is not actively used by the UI.
 export const festivals: Festival[] = [
   {
     id: 'festival-1',

@@ -10,6 +10,8 @@ import { bhaktAI as originalBhaktAI } from "@/ai/flows/bhakt-ai-flow";
 import type { BhaktAIInput, BhaktAIOutput } from "@/ai/flows/bhakt-ai-flow";
 import { panchangAssistant as originalPanchangAssistant } from "@/ai/flows/panchang-assistant";
 import type { PanchangAssistantInput, PanchangAssistantOutput } from "@/ai/flows/panchang-assistant";
+import { festivalGenerator as originalFestivalGenerator } from "@/ai/flows/festival-generator";
+import type { FestivalGeneratorInput, FestivalGeneratorOutput } from "@/ai/flows/festival-generator";
 
 
 export async function aiRitualAssistant(input: AIRitualAssistantInput): Promise<AIRitualAssistantOutput> {
@@ -30,4 +32,8 @@ export async function bhaktAI(input: BhaktAIInput): Promise<BhaktAIOutput> {
 
 export async function panchangAssistant(input: PanchangAssistantInput): Promise<PanchangAssistantOutput> {
     return originalPanchangAssistant(input);
+}
+
+export async function festivalGenerator(input: FestivalGeneratorInput): Promise<FestivalGeneratorOutput> {
+    return originalFestivalGenerator(input);
 }
