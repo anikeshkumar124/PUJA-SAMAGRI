@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -7,33 +8,22 @@ import {
   ArrowLeft,
   Users,
   Search,
-  Filter,
-  Grid,
-  List,
-  RefreshCw,
-  Sparkles,
   BookOpen,
   Play,
   ChevronRight,
-  ChevronLeft,
-  Volume2,
-  Share2,
+  Music,
   Heart,
-  Shuffle,
+  User,
+  Book,
+  Sparkles,
+  RefreshCw,
   Clock,
+  Share2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 
 // YouTube Playlists Data - Replace with your actual playlist data
 const youtubePlaylists = [
@@ -206,7 +196,7 @@ const youtubePlaylists = [
 ];
 
 // Playlist Card Component
-function PlaylistCard({ playlist, onSelect }) {
+function PlaylistCard({ playlist, onSelect }: { playlist: any, onSelect: (p: any) => void }) {
   return (
     <motion.div
       whileHover={{ scale: 1.02 }}
@@ -246,7 +236,7 @@ function PlaylistCard({ playlist, onSelect }) {
 }
 
 // Video Card Component for playlist view
-function VideoCard({ video, index, isActive, onPlay }) {
+function VideoCard({ video, index, isActive, onPlay }: { video: any, index: number, isActive: boolean, onPlay: (v: any, i: number) => void }) {
   return (
     <motion.div
       whileHover={{ scale: 1.02 }}
@@ -300,7 +290,7 @@ function VideoCard({ video, index, isActive, onPlay }) {
 }
 
 // Main Video Player Component
-function VideoPlayer({ video, playlist, currentIndex, onNext, onPrevious }) {
+function VideoPlayer({ video, playlist, currentIndex, onNext, onPrevious }: { video: any, playlist: any, currentIndex: number, onNext: () => void, onPrevious: () => void }) {
   if (!video) return null;
 
   const hasNext = currentIndex < playlist.videos.length - 1;
@@ -356,7 +346,7 @@ function VideoPlayer({ video, playlist, currentIndex, onNext, onPrevious }) {
               size="sm"
               className="gap-2"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4" />
               Previous
             </Button>
             <Button
@@ -383,21 +373,25 @@ function VideoPlayer({ video, playlist, currentIndex, onNext, onPrevious }) {
 }
 
 export default function KidsFamilyPage() {
-  const [selectedPlaylist, setSelectedPlaylist] = useState(null);
+  const [selectedPlaylist, setSelectedPlaylist] = useState<any>(null);
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
   const [query, setQuery] = useState("");
-  const [layout, setLayout] = useState("grid");
-  const [ageFilter, setAgeFilter] = useState("All ages");
-  const [tagFilter, setTagFilter] = useState(null);
+  const [tagFilter, setTagFilter] = useState<string | null>(null);
 
-  const tags = ["Stories", "Songs", "Heroes", "Prayers", "Learning"];
+  const tags = [
+      { name: "Stories", icon: BookOpen, color: "bg-blue-100 text-blue-800" },
+      { name: "Songs", icon: Music, color: "bg-pink-100 text-pink-800" },
+      { name: "Heroes", icon: User, color: "bg-green-100 text-green-800" },
+      { name: "Prayers", icon: Heart, color: "bg-purple-100 text-purple-800" },
+      { name: "Learning", icon: Book, color: "bg-yellow-100 text-yellow-800" },
+  ];
 
-  const selectPlaylist = (playlist) => {
+  const selectPlaylist = (playlist: any) => {
     setSelectedPlaylist(playlist);
     setCurrentVideoIndex(0);
   };
 
-  const playVideo = (video, index) => {
+  const playVideo = (video: any, index: number) => {
     setCurrentVideoIndex(index);
   };
 
@@ -420,8 +414,9 @@ export default function KidsFamilyPage() {
 
   const currentVideo = selectedPlaylist?.videos[currentVideoIndex];
   const filteredPlaylists = youtubePlaylists.filter(playlist => 
-    playlist.title.toLowerCase().includes(query.toLowerCase()) ||
-    playlist.description.toLowerCase().includes(query.toLowerCase())
+    (playlist.title.toLowerCase().includes(query.toLowerCase()) ||
+    playlist.description.toLowerCase().includes(query.toLowerCase())) &&
+    (!tagFilter || playlist.title.toLowerCase().includes(tagFilter.toLowerCase()) || playlist.description.toLowerCase().includes(tagFilter.toLowerCase()))
   );
 
   return (
@@ -472,53 +467,61 @@ export default function KidsFamilyPage() {
       {!selectedPlaylist ? (
         // Playlist Selection View
         <>
-          {/* Hero / Intro */}
-          <section className="border-b bg-muted/40">
-            <div className="container py-8 md:py-10">
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35 }}
-                className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
-              >
-                <div className="max-w-2xl">
-                  <p className="text-sm text-muted-foreground">Curated YouTube Playlists</p>
-                  <h2 className="font-headline text-2xl font-bold tracking-tight md:text-3xl">
-                    Spiritual Adventures for Kids
-                  </h2>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    Explore our carefully selected YouTube playlists featuring Bible stories, worship songs, and educational content for children.
-                  </p>
-                </div>
-                <div className="flex w-full flex-col gap-2 md:w-auto md:flex-row md:items-center">
-                  <div className="relative w-full md:w-80">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      className="pl-9"
-                      placeholder="Search playlists..."
-                      value={query}
-                      onChange={(e) => setQuery(e.target.value)}
-                      aria-label="Search playlists"
-                    />
-                  </div>
-                </div>
-              </motion.div>
+          {/* Hero Section */}
+            <section className="border-b">
+                <div className="container py-8 md:py-12">
+                    <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5 }}
+                        className="p-8 rounded-2xl bg-gradient-to-br from-yellow-50 via-peach-50 to-orange-50 text-center"
+                    >
+                        <h2 className="text-3xl md:text-4xl font-bold font-headline bg-gradient-to-r from-amber-600 to-orange-500 bg-clip-text text-transparent mb-2">
+                            Spiritual Adventures for Kids
+                        </h2>
+                        <p className="text-muted-foreground mb-6">
+                           ✨ Explore our carefully selected playlists for young hearts.
+                        </p>
 
-              {/* Quick tags */}
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                {tags.map((t) => (
-                  <Badge
-                    key={t}
-                    variant={tagFilter === t ? "default" : "outline"}
-                    className="cursor-pointer"
-                    onClick={() => setTagFilter(tagFilter === t ? null : t)}
-                  >
-                    {t}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-          </section>
+                        <div className="max-w-xl mx-auto mb-6">
+                            <div className="relative">
+                                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                <Input
+                                    className="pl-12 h-12 rounded-full shadow-sm hover:bg-gray-50 transition-colors"
+                                    placeholder="🔍 Search kids’ playlists..."
+                                    value={query}
+                                    onChange={(e) => setQuery(e.target.value)}
+                                    aria-label="Search kids playlists"
+                                />
+                            </div>
+                        </div>
+
+                        <motion.div 
+                            className="flex flex-wrap items-center justify-center gap-3"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.2, duration: 0.5 }}
+                        >
+                            {tags.map((tag) => (
+                                <motion.button
+                                    key={tag.name}
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
+                                    onClick={() => setTagFilter(tagFilter === tag.name ? null : tag.name)}
+                                    className={`flex items-center gap-2 px-4 py-2 rounded-full font-semibold transition-all duration-200 shadow-sm border-2 ${
+                                        tagFilter === tag.name 
+                                        ? `${tag.color} border-current` 
+                                        : 'bg-white hover:shadow-md'
+                                    }`}
+                                >
+                                    <tag.icon className="h-4 w-4" />
+                                    {tag.name}
+                                </motion.button>
+                            ))}
+                        </motion.div>
+                    </motion.div>
+                </div>
+            </section>
 
           <main className="flex-1">
             <div className="container py-8">
@@ -572,15 +575,12 @@ export default function KidsFamilyPage() {
                         <BookOpen className="w-5 h-5" />
                         Playlist
                       </h3>
-                      <Button size="sm" className="bg-white/20 hover:bg-white/30 text-white" variant="ghost">
-                        <Shuffle className="w-4 h-4" />
-                      </Button>
                     </div>
                     <p className="text-sm opacity-90">{selectedPlaylist.videos.length} videos</p>
                   </div>
 
                   <div className="max-h-96 overflow-y-auto p-4 space-y-3">
-                    {selectedPlaylist.videos.map((video, index) => (
+                    {selectedPlaylist.videos.map((video: any, index: number) => (
                       <VideoCard
                         key={video.id}
                         video={video}
