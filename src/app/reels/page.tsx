@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, useCallback, useMemo, useRef } from "react";
@@ -15,16 +16,14 @@ function YouTubeShort({
   short,
   isActive,
   soundEnabled,
-  onUserInteractOnce,
 }: {
   short: Short;
   isActive: boolean;
   soundEnabled: boolean;
-  onUserInteractOnce: () => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Build iframe URL: hide all UI, autoplay if active, mute until first interaction.
+  // Build iframe URL: hide all UI, autoplay if active, mute based on soundEnabled.
   const src = useMemo(() => {
     if (!isActive) return "";
     const base = `https://www.youtube.com/embed/${short.id}`;
@@ -44,15 +43,6 @@ function YouTubeShort({
     });
     return `${base}?${params.toString()}`;
   }, [short.id, isActive, soundEnabled]);
-
-  // First tap anywhere counts as interaction to enable audio
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const handleTap = () => onUserInteractOnce();
-    el.addEventListener("pointerdown", handleTap, { passive: true });
-    return () => el.removeEventListener("pointerdown", handleTap);
-  }, [onUserInteractOnce]);
 
   return (
     <div
@@ -123,13 +113,11 @@ function ShortItem({
   onInView,
   isActive,
   soundEnabled,
-  onUserInteractOnce,
 }: {
   short: Short;
   onInView: (id: string) => void;
   isActive: boolean;
   soundEnabled: boolean;
-  onUserInteractOnce: () => void;
 }) {
   const { ref } = useInView({
     threshold: 0.7,
@@ -144,7 +132,6 @@ function ShortItem({
         short={short}
         isActive={isActive}
         soundEnabled={soundEnabled}
-        onUserInteractOnce={onUserInteractOnce}
       />
     </div>
   );
@@ -157,8 +144,7 @@ export default function ReelsPage() {
   const [error, setError] = useState<string | null>(null);
   const [nextPageToken, setNextPageToken] = useState<string | undefined>(undefined);
   const [activeShortId, setActiveShortId] = useState<string | null>(null);
-  const [soundEnabled, setSoundEnabled] = useState(false);
-  const hasInteracted = useRef(false);
+  const [soundEnabled, setSoundEnabled] = useState(true);
 
   const fetchShorts = useCallback(
     async (token?: string) => {
@@ -200,31 +186,6 @@ export default function ReelsPage() {
     fetchShorts();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Enable sound after FIRST user interaction (no visible button)
-  useEffect(() => {
-    const enableSound = () => {
-      if (!hasInteracted.current) {
-        setSoundEnabled(true);
-        hasInteracted.current = true;
-      }
-      window.removeEventListener("click", enableSound);
-      window.removeEventListener("touchstart", enableSound);
-    };
-    window.addEventListener("click", enableSound, { passive: true });
-    window.addEventListener("touchstart", enableSound, { passive: true });
-    return () => {
-      window.removeEventListener("click", enableSound);
-      window.removeEventListener("touchstart", enableSound);
-    };
-  }, []);
-
-  const onUserInteractOnce = () => {
-    if (!hasInteracted.current) {
-      setSoundEnabled(true);
-      hasInteracted.current = true;
-    }
-  };
-
   // Infinite scroll: load more when sentinel is fully visible
   const { ref: loadMoreRef, inView: loadMoreInView } = useInView({ threshold: 1 });
 
@@ -245,7 +206,6 @@ export default function ReelsPage() {
             onInView={setActiveShortId}
             isActive={activeShortId === short.id}
             soundEnabled={soundEnabled}
-            onUserInteractOnce={onUserInteractOnce}
           />
         ))}
 
