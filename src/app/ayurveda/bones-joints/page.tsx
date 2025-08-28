@@ -2,7 +2,8 @@
 "use client";
 
 import Link from 'next/link';
-import { ArrowLeft, Bone, Leaf, Droplets, Pill, Wheat, Bike, Lightbulb } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowLeft, Bone, Leaf, Droplets, Pill, Wheat, Bike, Lightbulb, ShoppingCart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -113,6 +114,26 @@ export default function BonesJointsPage() {
               </AccordionItem>
             ))}
           </Accordion>
+
+          <Card>
+            <CardHeader>
+                <CardTitle className="font-headline">Buy the Joint Wellness Kit</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-col md:flex-row items-center gap-6">
+                <div className="relative w-48 h-48 flex-shrink-0">
+                    <Image src="https://picsum.photos/200/200" alt="Joint Wellness Kit" fill className="object-cover rounded-lg" data-ai-hint="wellness kit product" />
+                </div>
+                <div>
+                    <CardDescription className="mb-4">
+                        A curated kit with Mahanarayan Oil, Yograj Guggulu, and Hadjod capsules to support joint mobility and reduce stiffness.
+                    </CardDescription>
+                    <div className="flex items-center justify-between">
+                        <p className="text-2xl font-bold">₹1199</p>
+                        <Button><ShoppingCart className="mr-2 h-4 w-4" /> Buy Now</Button>
+                    </div>
+                </div>
+            </CardContent>
+          </Card>
 
           <Card className="bg-gradient-to-br from-blue-50 to-orange-100 border-blue-300">
             <CardHeader className="flex-row items-center gap-4">

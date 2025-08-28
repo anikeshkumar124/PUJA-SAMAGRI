@@ -2,7 +2,8 @@
 "use client";
 
 import Link from 'next/link';
-import { ArrowLeft, Droplets, Leaf, Pill, Wheat, Bike, Lightbulb } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowLeft, Droplets, Leaf, Pill, Wheat, Bike, Lightbulb, ShoppingCart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -92,6 +93,26 @@ export default function DetoxPurificationPage() {
               </AccordionItem>
             ))}
           </Accordion>
+
+          <Card>
+            <CardHeader>
+                <CardTitle className="font-headline">Buy the Detox Kit</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-col md:flex-row items-center gap-6">
+                <div className="relative w-48 h-48 flex-shrink-0">
+                    <Image src="https://picsum.photos/200/200" alt="Detox Kit" fill className="object-cover rounded-lg" data-ai-hint="wellness kit product" />
+                </div>
+                <div>
+                    <CardDescription className="mb-4">
+                        Includes Triphala Churna, Neem tablets, and Kutki powder to support natural detoxification and liver health.
+                    </CardDescription>
+                    <div className="flex items-center justify-between">
+                        <p className="text-2xl font-bold">₹999</p>
+                        <Button><ShoppingCart className="mr-2 h-4 w-4" /> Buy Now</Button>
+                    </div>
+                </div>
+            </CardContent>
+          </Card>
 
           <Card className="bg-gradient-to-br from-indigo-50 to-orange-100 border-indigo-300">
             <CardHeader className="flex-row items-center gap-4">

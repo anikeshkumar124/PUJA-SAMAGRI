@@ -2,7 +2,8 @@
 "use client";
 
 import Link from 'next/link';
-import { ArrowLeft, BrainCircuit, Leaf, Droplets, Sprout, Wheat, Wind, Lightbulb, Zap } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowLeft, BrainCircuit, Leaf, Droplets, Sprout, Wheat, Wind, Lightbulb, Zap, ShoppingCart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -110,6 +111,26 @@ export default function MindConsciousnessPage() {
               </AccordionItem>
             ))}
           </Accordion>
+
+          <Card>
+            <CardHeader>
+                <CardTitle className="font-headline">Buy the Mental Clarity Kit</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-col md:flex-row items-center gap-6">
+                <div className="relative w-48 h-48 flex-shrink-0">
+                    <Image src="https://picsum.photos/200/200" alt="Mental Clarity Kit" fill className="object-cover rounded-lg" data-ai-hint="wellness kit product" />
+                </div>
+                <div>
+                    <CardDescription className="mb-4">
+                        Enhance focus and calm your mind with our curated kit containing Brahmi tablets, Shankhpushpi syrup, and Ashwagandha powder.
+                    </CardDescription>
+                    <div className="flex items-center justify-between">
+                        <p className="text-2xl font-bold">₹1299</p>
+                        <Button><ShoppingCart className="mr-2 h-4 w-4" /> Buy Now</Button>
+                    </div>
+                </div>
+            </CardContent>
+          </Card>
 
           <Card className="bg-gradient-to-br from-amber-50 to-orange-100 border-amber-300">
             <CardHeader className="flex-row items-center gap-4">
