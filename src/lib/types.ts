@@ -328,10 +328,10 @@ export interface AyurvedaKit {
   id: string;
   title: string;
   priceINR: number;
-  shortUse: string;
+  shortBenefit: string;
   ingredients: string[];
   doshaTags: string[];
-  directions: string[];
+  howToUse: string[];
   routine: string[];
   cautions: string[];
   imageUrl: string;

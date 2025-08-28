@@ -1,5 +1,5 @@
 
-import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation, MatrimonyProfile, Reel, Destination, TravelPackage, Booking, CartoonEpisode, Scripture, AudioVideoContent, Course, LearningContent, YogaPractice, YogaCourse, LiveClass, Retreat, MeditationTool } from './types';
+import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation, MatrimonyProfile, Reel, Destination, TravelPackage, Booking, CartoonEpisode, Scripture, AudioVideoContent, Course, LearningContent, YogaPractice, YogaCourse, LiveClass, Retreat, MeditationTool, AyurvedaKit } from './types';
 import { 
   Sparkles, 
   ShoppingBasket, 
@@ -62,6 +62,12 @@ import {
   Feather,
   Mic2,
   Music,
+  Bone,
+  UtensilsCrossed,
+  Flower2 as SkinBeautyIcon,
+  User as HairScalpIcon,
+  BrainCircuit,
+  Droplets
 } from 'lucide-react';
 
 export const dailyPoojas: Pooja[] = [
@@ -685,4 +691,183 @@ export const meditationTools: MeditationTool[] = [
     { id: 'tool_japa', title: 'Japa Mala Counter', type: 'Timer', icon: Repeat, description: 'A digital mala for your chanting practice.' },
     { id: 'tool_soundscapes', title: 'Soundscapes', type: 'Soundscape', icon: Waves, description: 'Relaxing sounds of nature, bhajans, and flute.' },
 ];
+    
+export const ayurvedaKits: Record<string, AyurvedaKit[]> = {
+  'bones-joints': [
+    {
+      "id": "joint-relief-kit", "title": "Joint Relief Kit", "priceINR": 899,
+      "shortBenefit": "For arthritis, stiffness, joint pain.",
+      "ingredients": ["Yograj Guggulu (60 tabs)", "Mahanarayan Taila (100 ml)", "Turmeric Capsules (30 caps)"],
+      "doshaTags": ["Vata↑", "Vata-Pitta"],
+      "howToUse": ["Yograj Guggulu: 1 tab, 2× daily after meals with warm water for 8 weeks.", "Turmeric: 1 cap, 1× daily with breakfast.", "Mahanarayan Taila: warm 1–2 tsp, massage joints 10 min; apply warm compress."],
+      "routine": ["Sip warm water through the day.", "Evening sesame-oil foot massage 3–5 min.", "Gentle Surya Namaskar."],
+      "cautions": ["Gastric ulcers or on anticoagulants: consult practitioner.", "Discontinue before surgery."],
+      "imageUrl": "https://picsum.photos/400/400"
+    },
+    {
+      "id": "bone-strength-kit", "title": "Bone Strength Kit", "priceINR": 1199,
+      "shortBenefit": "For bone healing & strength.",
+      "ingredients": ["Lakshadi Guggulu (60 tabs)", "Hadjod Capsules (30 caps)", "Almond & Sesame mix (250 g)"],
+      "doshaTags": ["Vata↑", "All"],
+      "howToUse": ["Lakshadi Guggulu: 1 tab, 2× daily after meals.", "Hadjod: 1 cap, 1× daily after breakfast.", "Almond & Sesame mix: 2 tbsp in warm milk at night."],
+      "routine": ["15 min morning sunlight.", "Tadasana & Vrikshasana daily.", "Golden milk at bedtime."],
+      "cautions": ["Pregnancy/lactation: seek medical advice first."],
+      "imageUrl": "https://picsum.photos/400/400"
+    }
+  ],
+  'skin-beauty': [
+      {
+        "id": "clear-skin-kit", "title": "Clear Skin Kit", "priceINR": 799,
+        "shortBenefit": "For acne, pimples, glow.",
+        "ingredients": ["Neem Caps (60)", "Khadirarishta (200 ml)", "Herbal Ubtan (100 g)"],
+        "doshaTags": ["Pitta↑", "Kapha-Pitta"],
+        "howToUse": ["Neem 1 cap morning;", "Khadirarishta 15 ml + equal water after lunch & dinner;", "Ubtan paste 3×/week."],
+        "routine": ["Eat bitter greens.", "Get 7–8 h sleep.", "Practice Sheetali pranayama 5 min."],
+        "cautions": ["Low BP/diabetics—monitor;", "Avoid during pregnancy."],
+        "imageUrl": "https://picsum.photos/400/400"
+      },
+      {
+        "id": "glow-radiance-kit", "title": "Glow & Radiance Kit", "priceINR": 1299,
+        "shortBenefit": "For glow & pigmentation.",
+        "ingredients": ["Kumkumadi Taila (10 ml)", "Manjistha Churna (50 g)", "Aloe Gel (100 g)"],
+        "doshaTags": ["Pitta↑", "All"],
+        "howToUse": ["Manjistha ½ tsp at night with warm water;", "Kumkumadi 2–3 drops night facial massage;", "Aloe Gel AM hydrator."],
+        "routine": ["Hydrate well.", "Avoid very spicy/oily food.", "Do gentle face yoga."],
+        "cautions": ["Patch-test oils;", "Avoid sun immediately after application."],
+        "imageUrl": "https://picsum.photos/400/400"
+      }
+  ],
+  'hair-scalp': [
+       {
+        "id": "anti-hairfall-kit", "title": "Anti-Hairfall Kit", "priceINR": 999,
+        "shortBenefit": "For hair fall, dandruff.",
+        "ingredients": ["Bhringraj Oil (100 ml)", "Amla Caps (60)", "Hibiscus Powder (100 g)"],
+        "doshaTags": ["Pitta↑", "Vata-Pitta"],
+        "howToUse": ["Oil massage 3×/week overnight;", "Amla 1 cap 2× daily;", "Hibiscus mask weekly."],
+        "routine": ["Sleep early.", "Eat an iron-rich diet.", "Practice Brahmari pranayama 3 min."],
+        "cautions": ["Avoid oiling scalp with wounds until healed."],
+        "imageUrl": "https://picsum.photos/400/400"
+      },
+      {
+        "id": "healthy-hair-growth-kit", "title": "Healthy Hair Growth Kit", "priceINR": 1499,
+        "shortBenefit": "For thinning, premature greying.",
+        "ingredients": ["Neelibhringadi Oil (100 ml)", "Brahmi Caps (60)", "Amalaki Rasayana (100 g)"],
+        "doshaTags": ["Pitta↑", "All"],
+        "howToUse": ["Oil nightly 3×/week;", "Brahmi 1 cap morning;", "Amalaki 1 tsp with honey AM."],
+        "routine": ["Reduce heat/spicy foods.", "Use lukewarm water for weekly head-bath."],
+        "cautions": ["Monitor with hypotension meds."],
+        "imageUrl": "https://picsum.photos/400/400"
+      }
+  ],
+  'respiratory-health': [
+      {
+        "id": "cold-cough-relief-kit", "title": "Cold & Cough Relief Kit", "priceINR": 749,
+        "shortBenefit": "For colds, sore throat, congestion.",
+        "ingredients": ["Sitopaladi Churna (50 g)", "Mulethi Powder (100 g)", "Tulsi Drops (30 ml)"],
+        "doshaTags": ["Kapha↑", "Vata-Kapha"],
+        "howToUse": ["Sitopaladi ¼ tsp + honey 3× daily;", "Mulethi tea 1–2× daily;", "Tulsi 3–5 drops in warm water AM/PM."],
+        "routine": ["Steam inhalation with ajwain.", "Avoid cold foods.", "Sleep early."],
+        "cautions": ["Limit licorice with hypertension;", "Diabetics watch honey intake."],
+        "imageUrl": "https://picsum.photos/400/400"
+      },
+      {
+        "id": "lung-wellness-kit", "title": "Lung Wellness Kit", "priceINR": 1199,
+        "shortBenefit": "For weak lungs, recurrent infections.",
+        "ingredients": ["Chyawanprash (500 g)", "Vasaka Syrup (200 ml)", "Pippali Caps (60)"],
+        "doshaTags": ["Kapha↑", "All"],
+        "howToUse": ["Chyawanprash 1 tsp AM;", "Vasaka 10 ml 2× daily;", "Pippali 1 cap after lunch."],
+        "routine": ["Anulom-Vilom 5–7 min.", "Brisk walk.", "Morning sun exposure."],
+        "cautions": ["Avoid Pippali during pregnancy unless advised."],
+        "imageUrl": "https://picsum.photos/400/400"
+      }
+  ],
+  'heart-circulatory': [
+       {
+        "id": "heart-care-kit", "title": "Heart Care Kit", "priceINR": 999,
+        "shortBenefit": "For BP & cholesterol balance.",
+        "ingredients": ["Arjuna Caps (60)", "Garlic Pearls (30)", "Pomegranate Extract (100 ml)"],
+        "doshaTags": ["Pitta↑", "Kapha-Pitta"],
+        "howToUse": ["Arjuna 1 cap 2× daily;", "Garlic 1 pearl with lunch;", "Pom extract 10 ml 1× daily."],
+        "routine": ["30-min walk.", "10-min meditation.", "Reduce salt & fried foods."],
+        "cautions": ["Consult if on anticoagulants;", "Stop pre-surgery."],
+        "imageUrl": "https://picsum.photos/400/400"
+      },
+      {
+        "id": "circulation-booster-kit", "title": "Circulation Booster Kit", "priceINR": 1499,
+        "shortBenefit": "For low energy, poor circulation.",
+        "ingredients": ["Arjunarishta (200 ml)", "Ashwagandha Caps (60)", "Walnuts (250 g)"],
+        "doshaTags": ["Vata-Pitta", "All"],
+        "howToUse": ["Arjunarishta 15 ml after meals;", "Ashwagandha 1 cap at bedtime;", "4–6 soaked walnuts daily."],
+        "routine": ["Gentle backbends (Bhujangasana).", "Deep nasal breathing."],
+        "cautions": ["Monitor with thyroid meds;", "Avoid mixing arishtas with alcohol."],
+        "imageUrl": "https://picsum.photos/400/400"
+      }
+  ],
+  'reproductive-health': [
+       {
+        "id": "womens-wellness-kit", "title": "Women’s Wellness Kit", "priceINR": 1199,
+        "shortBenefit": "For cycle balance, fertility support.",
+        "ingredients": ["Shatavari Caps (60)", "Chandraprabha Vati (60)", "Saffron Milk Mix (50 g)"],
+        "doshaTags": ["Vata-Pitta imbalance"],
+        "howToUse": ["Shatavari 1 cap 2× daily;", "Chandraprabha 1 tab after dinner;", "Milk Mix ½ tsp in warm milk at night."],
+        "routine": ["Eat warm cooked meals.", "Abhyanga 2×/week.", "Restorative yoga."],
+        "cautions": ["Use only with practitioner guidance during pregnancy."],
+        "imageUrl": "https://picsum.photos/400/400"
+      },
+      {
+        "id": "mens-vitality-kit", "title": "Men’s Vitality Kit", "priceINR": 1399,
+        "shortBenefit": "For stamina, reproductive strength.",
+        "ingredients": ["Ashwagandha Caps (60)", "Safed Musli Powder (50 g)", "Gokshura Tabs (60)"],
+        "doshaTags": ["Vata↑", "All"],
+        "howToUse": ["Ashwagandha 1 cap bedtime;", "Musli ½ tsp with milk AM;", "Gokshura 1 tab after lunch."],
+        "routine": ["Strength yoga 20 min.", "Sleep early.", "Avoid alcohol/smoking."],
+        "cautions": ["Consult with BP meds;", "Avoid with active kidney disease without advice."],
+        "imageUrl": "https://picsum.photos/400/400"
+      }
+  ],
+  'immunity-energy': [
+      {
+        "id": "daily-immunity-kit", "title": "Daily Immunity Kit", "priceINR": 799,
+        "shortBenefit": "For everyday resistance & energy.",
+        "ingredients": ["Giloy Caps (60)", "Amla Juice (500 ml)", "Tulsi Drops (30 ml)"],
+        "doshaTags": ["All", "esp. Kapha-Pitta"],
+        "howToUse": ["Giloy 1 cap AM;", "Amla Juice 20 ml + water AM;", "Tulsi 3–5 drops PM."],
+        "routine": ["Eat regular meals.", "7–8 h sleep.", "10-min sunlight exposure."],
+        "cautions": ["Consult before Giloy with autoimmune conditions."],
+        "imageUrl": "https://picsum.photos/400/400"
+      },
+      {
+        "id": "rasayana-energy-kit", "title": "Rasayana Energy Kit", "priceINR": 1499,
+        "shortBenefit": "For rejuvenation, convalescence.",
+        "ingredients": ["Chyawanprash (500 g)", "Brahma Rasayana (100 g)", "Guduchi Tabs (60)"],
+        "doshaTags": ["Vata↑", "All"],
+        "howToUse": ["Chyawanprash 1 tsp AM;", "Brahma Rasayana 1 tsp at 4 pm;", "Guduchi 1 tab after dinner."],
+        "routine": ["Gentle walks.", "Screen-time breaks.", "Evening meditation."],
+        "cautions": ["Diabetic patients—monitor sugars (sweet rasayanas)."],
+        "imageUrl": "https://picsum.photos/400/400"
+      }
+  ],
+  'detox-purification': [
+       {
+        "id": "liver-detox-kit", "title": "Liver Detox Kit", "priceINR": 999,
+        "shortBenefit": "For fatty liver, sluggish digestion, skin dullness.",
+        "ingredients": ["Kutki Churna (50 g)", "Triphala Caps (60)", "Manjistha Powder (50 g)"],
+        "doshaTags": ["Pitta-Kapha"],
+        "howToUse": ["Triphala 1 cap at night;", "Kutki ¼ tsp after lunch 5 days/week;", "Manjistha ½ tsp PM."],
+        "routine": ["Eat light khichdi dinner.", "Drink warm water.", "No late nights."],
+        "cautions": ["Use Kutki sparingly if very underweight;", "Avoid during pregnancy."],
+        "imageUrl": "https://picsum.photos/400/400"
+      },
+      {
+        "id": "panchakarma-support-kit", "title": "Panchakarma Support Kit", "priceINR": 1799,
+        "shortBenefit": "For seasonal cleanse, sinus/lax Vata support.",
+        "ingredients": ["Triphala Churna (100 g)", "Dashamoola Tabs (60)", "Anu Taila (15 ml)"],
+        "doshaTags": ["Vata↑", "Kapha↑"],
+        "howToUse": ["Triphala ½ tsp at night;", "Dashamoola 1 tab 2× daily;", "Anu Taila Nasya 2–3 drops/nostril AM (trained guidance preferred)."],
+        "routine": ["Gentle yoga twists.", "Early dinners.", "Digital detox evenings."],
+        "cautions": ["Avoid Nasya during active cold/fever;", "Not for pregnancy."],
+        "imageUrl": "https://picsum.photos/400/400"
+      }
+  ]
+};
     

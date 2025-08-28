@@ -136,7 +136,7 @@ export default function AyurvedaPage() {
                         </CardContent>
                         <div className="p-4 pt-0">
                             <Button asChild className="w-full">
-                                <Link href={category.href!}>Explore Kits</Link>
+                                <Link href={category.href!}>Explore / Buy Kit</Link>
                             </Button>
                         </div>
                     </Card>
