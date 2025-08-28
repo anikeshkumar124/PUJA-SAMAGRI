@@ -2,8 +2,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
-import { Bot, Loader2, Mic, Send, Sparkles, X } from 'lucide-react';
+import { Bot, Loader2, Mic, Send, Sparkles, X, CheckCircle, XCircle, Star, Utensils, VenetianMask } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -16,8 +15,11 @@ import { Input } from '@/components/ui/input';
 import { bhaktAI } from '@/app/actions';
 import type { BhaktAIOutput } from '@/ai/flows/bhakt-ai-flow';
 import { useToast } from '@/hooks/use-toast';
-import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { Avatar, AvatarFallback } from './ui/avatar';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './ui/accordion';
+import { Badge } from './ui/badge';
+import { Separator } from './ui/separator';
 
 interface Message {
     role: 'user' | 'assistant';
@@ -30,23 +32,90 @@ interface BhaktAIProps {
   onOpenChange?: (isOpen: boolean) => void;
 }
 
+const StopCard = ({ stop }: { stop: BhaktAIOutput['dayParts'][0]['stops'][0] }) => {
+    return (
+        <Card className="bg-background/80">
+            <CardHeader>
+                <CardTitle className="font-headline">{stop.stopTitle}</CardTitle>
+                {stop.bestTime && <CardDescription>Best Time: {stop.bestTime}</CardDescription>}
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <p className="text-sm">{stop.experience}</p>
+                
+                <Accordion type="single" collapsible className="w-full">
+                    {stop.proTip && (
+                        <AccordionItem value="pro-tip">
+                            <AccordionTrigger className="text-primary font-semibold text-sm">
+                                <div className="flex items-center gap-2"><Star className="h-4 w-4"/>Pandit Ji's Pro Tip</div>
+                            </AccordionTrigger>
+                            <AccordionContent className="text-sm">
+                                {stop.proTip}
+                            </AccordionContent>
+                        </AccordionItem>
+                    )}
+                    {stop.localExperience && (
+                        <AccordionItem value="local-experience">
+                            <AccordionTrigger className="text-accent font-semibold text-sm">
+                               <div className="flex items-center gap-2"><Utensils className="h-4 w-4"/>Local Experience</div>
+                            </AccordionTrigger>
+                            <AccordionContent className="text-sm">
+                                {stop.localExperience}
+                            </AccordionContent>
+                        </AccordionItem>
+                    )}
+                </Accordion>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    {stop.dos && stop.dos.length > 0 && (
+                        <div className="space-y-2">
+                            <h4 className="font-semibold flex items-center gap-2"><CheckCircle className="h-4 w-4 text-green-600"/>Do's</h4>
+                            <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+                                {stop.dos.map((item, i) => <li key={i}>{item}</li>)}
+                            </ul>
+                        </div>
+                    )}
+                    {stop.donts && stop.donts.length > 0 && (
+                        <div className="space-y-2">
+                             <h4 className="font-semibold flex items-center gap-2"><XCircle className="h-4 w-4 text-red-600"/>Don'ts</h4>
+                             <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+                                {stop.donts.map((item, i) => <li key={i}>{item}</li>)}
+                            </ul>
+                        </div>
+                    )}
+                </div>
+
+            </CardContent>
+        </Card>
+    );
+}
+
+
 const AssistantMessage = ({ response }: { response: BhaktAIOutput }) => {
     return (
-        <div className="space-y-4">
-            <h3 className="font-headline text-lg font-bold">{response.title}</h3>
-            <div className="space-y-4">
-            {response.days.map((day, index) => (
-                <Card key={index} className="bg-background/50">
+        <div className="space-y-6">
+            <h3 className="font-headline text-2xl font-bold text-center">{response.title}</h3>
+            <div className="space-y-8">
+                {response.dayParts.map((part, index) => (
+                    <div key={index}>
+                        <h4 className="text-lg font-bold font-headline mb-4 text-primary">{part.title}</h4>
+                        <div className="space-y-4">
+                            {part.stops.map((stop, stopIndex) => (
+                                <StopCard key={stopIndex} stop={stop} />
+                            ))}
+                        </div>
+                    </div>
+                ))}
+            </div>
+            {response.finalReflection && (
+                 <Card className="bg-primary/10 border-primary/20 mt-8">
                     <CardHeader>
-                        <CardTitle className="font-headline text-lg">{day.day}</CardTitle>
+                        <CardTitle className="font-headline text-lg">{response.finalReflection.title}</CardTitle>
                     </CardHeader>
-                    <CardContent className="space-y-3">
-                         <h4 className="font-semibold">{day.title}</h4>
-                         <p className="text-sm text-muted-foreground">{day.description}</p>
+                    <CardContent className="space-y-2 text-sm text-muted-foreground">
+                        {response.finalReflection.notes.map((note, i) => <p key={i}>- {note}</p>)}
                     </CardContent>
                 </Card>
-            ))}
-            </div>
+            )}
         </div>
     );
 };
@@ -133,7 +202,7 @@ export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpen
             )}
 
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
-                <SheetContent side="bottom" className="h-[85%] flex flex-col">
+                <SheetContent side="bottom" className="h-[85%] flex flex-col bg-muted/40">
                     <SheetHeader className="text-left">
                         <SheetTitle className="flex items-center gap-2 font-headline text-2xl">
                             <Sparkles className="h-6 w-6 text-primary" />
@@ -154,11 +223,10 @@ export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpen
                             <div key={index} className={`flex items-start gap-3 ${msg.role === 'user' ? 'justify-end' : ''}`}>
                                 {msg.role === 'assistant' && (
                                     <Avatar className="h-8 w-8">
-                                        <AvatarImage src="" alt="BhaktAI" />
                                         <AvatarFallback className="bg-primary text-primary-foreground"><Bot size={20}/></AvatarFallback>
                                     </Avatar>
                                 )}
-                                <div className={`max-w-xs md:max-w-md rounded-lg p-3 text-sm ${msg.role === 'user' ? 'bg-primary/10' : 'bg-muted'}`}>
+                                <div className={`w-full max-w-lg rounded-lg p-3 text-sm ${msg.role === 'user' ? 'bg-primary/10' : 'bg-background'}`}>
                                     {typeof msg.content === 'string' ? (
                                         <p>{msg.content}</p>
                                     ) : (
@@ -170,18 +238,17 @@ export default function BhaktAI({ initialQuery, isOpen: controlledIsOpen, onOpen
                          {isLoading && (
                             <div className="flex items-start gap-3">
                                 <Avatar className="h-8 w-8">
-                                    <AvatarImage src="" alt="BhaktAI" />
                                     <AvatarFallback className="bg-primary text-primary-foreground"><Bot size={20}/></AvatarFallback>
                                 </Avatar>
-                                <div className="max-w-xs md:max-w-md rounded-lg p-3 bg-muted flex items-center gap-2">
+                                <div className="max-w-xs md:max-w-md rounded-lg p-3 bg-background flex items-center gap-2">
                                     <Loader2 className="h-4 w-4 animate-spin text-primary" />
-                                    <p className="text-sm text-muted-foreground">Thinking...</p>
+                                    <p className="text-sm text-muted-foreground">Crafting your spiritual journey...</p>
                                 </div>
                             </div>
                         )}
                     </div>
 
-                    <div className="p-4 border-t">
+                    <div className="p-4 border-t bg-background">
                         <form onSubmit={handleSubmit} className="flex items-center gap-2">
                             <Input
                                 value={input}
