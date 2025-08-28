@@ -1,5 +1,5 @@
 
-'use client';
+"use client";
 
 import React, { useState } from 'react';
 import { 
@@ -30,6 +30,7 @@ import {
   Car,
   Utensils
 } from 'lucide-react';
+import BhaktAI from '@/components/bhakt-ai';
 
 // Mock data for travel packages
 const travelPackages = [
@@ -184,7 +185,7 @@ export default function EnhancedDevoteeTravel() {
   const [fontSize, setFontSize] = useState('normal');
   
   return (
-    <div className={`min-h-screen bg-gradient-to-br from-orange-50 via-yellow-50 to-red-50 ${fontSize === 'large' ? 'text-lg' : fontSize === 'xl' ? 'text-xl' : 'text-base'}`}>
+    <div className={`min-h-screen bg-gradient-to-br from-orange-50 via-yellow-50 to-red-50 ${fontSize === 'large' ? 'text-lg' : fontSize === 'large' ? 'text-xl' : 'text-base'}`}>
       {/* Enhanced Header */}
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/80 border-b border-orange-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -386,6 +387,7 @@ export default function EnhancedDevoteeTravel() {
           </div>
         </section>
       </div>
+      <BhaktAI />
     </div>
   );
 }
