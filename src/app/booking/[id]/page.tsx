@@ -6,7 +6,7 @@ import { notFound, useParams } from 'next/navigation';
 import { ArrowLeft, Calendar as CalendarIcon, CheckCircle, Flame, Home, Video, Shield, Building, Info, Package, Sparkles, Loader2, Clock } from 'lucide-react';
 import { format } from "date-fns";
 
-import { SUB_SUB_CATEGORIES } from '@/lib/data';
+import { SUB_SUB_CATEGORIES, samagriByPoojaId } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
@@ -22,7 +22,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
-import { samagriAssistant, pujaDurationAssistant } from '@/app/actions';
+import { pujaDurationAssistant } from '@/app/actions';
 
 // Mock data for a single pooja's details
 const poojaDetailsData: { [key: string]: any } = {
@@ -59,21 +59,10 @@ export default function BookingPage() {
 
     if (pooja) {
       setLoadingSamagri(true);
-      samagriAssistant({ ritualName: pooja.title })
-        .then(response => {
-          setSamagri(response.samagri);
-        })
-        .catch(error => {
-          console.error("Error fetching samagri:", error);
-          toast({
-            variant: "destructive",
-            title: "Error",
-            description: "Could not load the required items for this pooja.",
-          });
-        })
-        .finally(() => {
-          setLoadingSamagri(false);
-        });
+      // Fetch samagri from local data instead of AI
+      const localSamagri = samagriByPoojaId[pooja.id] || [];
+      setSamagri(localSamagri);
+      setLoadingSamagri(false);
 
       setLoadingDuration(true);
       pujaDurationAssistant({ ritualName: pooja.title })
@@ -92,7 +81,7 @@ export default function BookingPage() {
             setLoadingDuration(false);
         });
     }
-  }, [pooja?.title, toast]);
+  }, [pooja?.id, pooja?.title, toast]);
 
   if (!pooja) {
     notFound();

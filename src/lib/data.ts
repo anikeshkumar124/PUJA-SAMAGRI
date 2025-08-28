@@ -491,6 +491,24 @@ export const SUB_SUB_CATEGORIES: Record<string, Record<string, SubSubCategory[]>
   }
 };
 
+export const samagriByPoojaId: Record<string, string[]> = {
+  'shiv-abhishek': [
+    "Shiva Lingam", "Water (Gangajal)", "Milk", "Curd", "Ghee", "Honey", "Sugar", "Sandalwood Paste", "Bael (Bilva) Leaves", "Dhatura Flowers", "Akshat (Rice)", "Incense Sticks", "Diya (Lamp)", "Fruits", "Sweets (Prasad)"
+  ],
+  'morning-aarti': [
+    "Diya (Lamp)", "Ghee or Oil", "Cotton Wicks", "Camphor (Kapur)", "Incense Sticks (Agarbatti)", "Flowers", "Bell (Ghanti)", "Matchbox"
+  ],
+  'hanuman-chalisa': [
+    "Hanuman Idol or Photo", "Red Cloth", "Diya with Ghee", "Incense Sticks", "Flowers (preferably red)", "Sindoor (Vermilion)", "Sweets (Boondi or Ladoo)", "Tulsi Leaves"
+  ],
+  'evening-aarti': [
+    "Diya (Lamp)", "Ghee or Oil", "Cotton Wicks", "Camphor (Kapur)", "Incense Sticks (Agarbatti)", "Flowers", "Bell (Ghanti)", "Matchbox"
+  ],
+  'vishnu-sahasranama': [
+    "Vishnu Idol or Photo", "Yellow Cloth", "Diya with Ghee", "Yellow Flowers", "Tulsi Leaves", "Fruits", "Sweets (especially yellow ones)"
+  ]
+};
+
 export const destinations: Destination[] = [
     {
       slug: "kedarnath",
