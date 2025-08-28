@@ -12,7 +12,24 @@ export interface Festival {
   id: string;
   name: string;
   date: string;
+  fullDate: string; // YYYY-MM-DD for date-fns
+  gregorianDate: string;
+  hinduDate: string;
   description: string;
+  icon: LucideIcon;
+  timings: {
+      sunrise: string;
+      muhurat: string;
+      rahuKaal: string;
+      tithiEnd: string;
+  };
+  details: {
+      significance: string;
+      rituals: string[];
+      dos: string[];
+      donts: string[];
+      mantra?: Mantra;
+  };
 }
 
 export interface Temple {
@@ -199,4 +216,13 @@ export interface Booking {
   payment: { mode: string; status: string; txnId: string };
   status: 'confirmed' | 'pending' | 'cancelled';
   qrPass: string;
+}
+
+
+export interface Mantra {
+  id: string;
+  name: string;
+  mantra: string;
+  translation: string;
+  audioUrl: string;
 }

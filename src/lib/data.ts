@@ -91,25 +91,59 @@ export const festivals: Festival[] = [
     id: 'festival-1',
     name: 'Diwali',
     date: 'November',
-    description: 'The festival of lights, celebrating the victory of good over evil. Homes are decorated with lights and Lakshmi Pooja is performed.',
+    fullDate: '2024-11-01',
+    gregorianDate: '1 November 2024',
+    hinduDate: 'Kartik Amavasya',
+    description: 'The festival of lights, celebrating the victory of good over evil.',
+    icon: Flame,
+    timings: {
+        sunrise: '06:33 AM',
+        muhurat: '06:00 PM - 08:00 PM',
+        rahuKaal: '10:42 AM - 12:05 PM',
+        tithiEnd: '03:42 AM, Nov 02',
+    },
+    details: {
+        significance: 'Diwali marks the return of Lord Rama to Ayodhya after 14 years of exile. It symbolizes the victory of light over darkness, good over evil, and knowledge over ignorance.',
+        rituals: ['Clean and decorate homes with lights and rangoli.', 'Perform Lakshmi Puja in the evening for prosperity.', 'Light diyas (lamps) and candles.', 'Share sweets and gifts with family and friends.'],
+        dos: ['Worship Goddess Lakshmi and Lord Ganesha.', 'Wear new clothes.', 'Keep the main door open to welcome prosperity.'],
+        donts: ['Avoid arguments and negativity.', 'Do not use illegal fireworks.', 'Refrain from gambling.'],
+        mantra: {
+            id: 'mantra-3',
+            name: 'Lakshmi Beej Mantra',
+            mantra: 'ॐ ह्रीं श्रीं लक्ष्मीभयो नमः॥',
+            translation: 'Om Hreem Shreem Lakshmibhayo Namah॥ - Salutations to Goddess Lakshmi.',
+            audioUrl: 'https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3', // Placeholder
+        }
+    }
   },
   {
     id: 'festival-2',
     name: 'Navratri',
     date: 'October',
+    fullDate: '2024-10-03',
+    gregorianDate: '3-11 October 2024',
+    hinduDate: 'Ashwin Shukla Paksha',
     description: 'A nine-night festival dedicated to the worship of Goddess Durga in her nine forms.',
-  },
-  {
-    id: 'festival-3',
-    name: 'Ganesh Chaturthi',
-    date: 'September',
-    description: 'Celebrates the birth of Lord Ganesha. Idols are brought home and worshipped for several days.',
-  },
-  {
-    id: 'festival-4',
-    name: 'Janmashtami',
-    date: 'August',
-    description: 'The celebration of the birth of Lord Krishna, observed with fasting, prayers, and special sweets.',
+    icon: Crown,
+    timings: {
+        sunrise: '06:15 AM',
+        muhurat: 'Ghatasthapana Muhurat - 06:15 AM to 07:18 AM',
+        rahuKaal: '01:30 PM - 03:00 PM',
+        tithiEnd: 'Varies daily',
+    },
+    details: {
+        significance: 'Navratri celebrates the victory of Goddess Durga over the demon Mahishasura. Each of the nine days is dedicated to a different form of the Goddess.',
+        rituals: ['Perform Ghatasthapana on the first day.', 'Observe fasting, either fully or partially.', 'Worship the nine forms of Durga each day.', 'Perform Kanya Pujan on Ashtami or Navami.'],
+        dos: ['Maintain purity and cleanliness.', 'Read Durga Saptashati.', 'Eat satvik food.'],
+        donts: ['Avoid consuming onion, garlic, and non-vegetarian food.', 'Do not cut hair or nails.', 'Refrain from using foul language.'],
+        mantra: {
+            id: 'mantra-4',
+            name: 'Durga Mantra',
+            mantra: 'ॐ सर्वमंगल मांगल्ये शिवे सर्वार्थ साधिके। शरण्ये त्र्यंबके गौरी नारायणि नमोऽस्तुते॥',
+            translation: 'Salutations to the auspicious one who is the source of all auspiciousness, the consort of Shiva, the accomplisher of all desires, the refuge, the three-eyed one, Gauri, Narayani.',
+            audioUrl: 'https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3', // Placeholder
+        }
+    }
   },
 ];
 

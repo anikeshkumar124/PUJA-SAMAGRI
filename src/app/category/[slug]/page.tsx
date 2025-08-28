@@ -33,6 +33,7 @@ const subCategoryCustomLinks: Record<string, Record<string, string>> = {
   },
   festivals: {
     panchang: '/panchang',
+    list: '/festivals',
   }
 };
 
