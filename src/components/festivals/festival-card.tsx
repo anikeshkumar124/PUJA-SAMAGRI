@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { format, parseISO } from 'date-fns';
+import { CalendarDays } from 'lucide-react';
 
 interface FestivalCardProps {
     festival: Festival;
@@ -21,13 +22,12 @@ export default function FestivalCard({ festival }: FestivalCardProps) {
                 <div className="flex justify-between items-start">
                     <div className="flex items-center gap-3">
                         <div className="p-3 bg-primary/10 rounded-lg">
-                           <festival.icon className="h-6 w-6 text-primary" />
+                           <CalendarDays className="h-6 w-6 text-primary" />
                         </div>
                         <div>
                             <CardTitle className="font-headline text-lg">{festival.name}</CardTitle>
                             <CardDescription>
                                 {format(festivalDate, 'MMMM d, yyyy')}
-                                {festival.hinduDate && ` • ${festival.hinduDate}`}
                             </CardDescription>
                         </div>
                     </div>
