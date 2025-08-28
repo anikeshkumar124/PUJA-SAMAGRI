@@ -30,7 +30,10 @@ export async function suggestDestinations(input: SuggestDestinationsInput): Prom
 
   const lowerCaseQuery = input.query.toLowerCase();
   const filtered = travelPackages
-    .filter(p => p.name.toLowerCase().includes(lowerCaseQuery))
+    .filter(p => 
+        p.name.toLowerCase().includes(lowerCaseQuery) ||
+        p.destination.toLowerCase().includes(lowerCaseQuery)
+    )
     .map(p => p.name)
     .slice(0, 5);
     
