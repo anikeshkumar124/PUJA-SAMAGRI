@@ -25,15 +25,19 @@ export default function YouTubeShort({ short, isActive, soundEnabled, onSoundTog
   const [isLoading, setIsLoading] = useState(true);
   const playerRef = useRef<any>(null);
   const playerContainerRef = useRef<HTMLDivElement>(null);
-  const lastTap = useRef(0);
 
   const onPlayerReady = useCallback((event: any) => {
     playerRef.current = event.target;
     setIsLoading(false);
     if (isActive) {
+      if (soundEnabled) {
+        playerRef.current.unMute();
+      } else {
+        playerRef.current.mute();
+      }
       playerRef.current.playVideo();
     }
-  }, [isActive]);
+  }, [isActive, soundEnabled]);
 
   const onPlayerStateChange = useCallback((event: any) => {
     const playerState = event.data;
@@ -66,10 +70,10 @@ export default function YouTubeShort({ short, isActive, soundEnabled, onSoundTog
           autoplay: 1,
           controls: 0,
           rel: 0,
-          loop: 0, // Looping handled by onPlayerStateChange
+          loop: 0, 
           playlist: short.id,
           playsinline: 1,
-          mute: 1, // Always start muted, control with API
+          mute: 1, 
         },
         events: {
           'onReady': onPlayerReady,
@@ -107,13 +111,15 @@ export default function YouTubeShort({ short, isActive, soundEnabled, onSoundTog
 
   useEffect(() => {
     if (playerRef.current && typeof playerRef.current.unMute === 'function') {
-      if (soundEnabled) {
-        playerRef.current.unMute();
-      } else {
-        playerRef.current.mute();
+      if (isActive) {
+        if (soundEnabled) {
+          playerRef.current.unMute();
+        } else {
+          playerRef.current.mute();
+        }
       }
     }
-  }, [soundEnabled]);
+  }, [soundEnabled, isActive]);
 
   const displayControls = (type: 'play' | 'pause') => {
     setShowControls(type);
