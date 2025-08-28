@@ -16,7 +16,7 @@ interface YouTubeShortProps {
 }
 
 export default function YouTubeShort({ short, isActive }: YouTubeShortProps) {
-  const [isMuted, setIsMuted] = useState(true); // Start muted to allow autoplay
+  const [isMuted, setIsMuted] = useState(false); // Start unmuted to allow autoplay with sound
   const [isPlaying, setIsPlaying] = useState(false);
   const [showControls, setShowControls] = useState<'play' | 'pause' | 'mute' | 'unmute' | null>(null);
   const [isLoading, setIsLoading] = useState(true);
