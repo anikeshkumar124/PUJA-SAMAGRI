@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { Icons } from '@/components/icons';
 
-export type NavID = 'home' | 'learn' | 'jaap' | 'profile';
+export type NavID = 'home' | 'learn' | 'jaap' | 'reels' | 'profile';
 
 export interface NavItem {
   id: NavID;
@@ -19,5 +19,6 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home', icon: Home, href: '/' },
   { id: 'jaap', label: 'Naam Jaap', icon: Icons.mala, href: '/jaap' },
+  { id: 'reels', label: 'Reels', icon: Video, href: '/reels' },
   { id: 'profile', label: 'Profile', icon: User, href: '/profile' },
 ];
