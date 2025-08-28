@@ -41,17 +41,7 @@ const prompt = ai.definePrompt({
   name: 'bhaktAIPrompt',
   input: { schema: BhaktAIInputSchema },
   output: { schema: BhaktAIOutputSchema },
-  tools: [
-    bhaktAITools.getMuhurat,
-    bhaktAITools.bookPooja,
-    bhaktAITools.orderSamagri,
-    bhaktAITools.findPriest,
-    bhaktAITools.donateToTemple,
-    bhaktAITools.playMantra
-  ],
-  prompt: `You are BhaktAI – a personal spiritual guide. 
-When a user enters a place, generate a structured itinerary in JSON. 
-Follow the specified JSON output format strictly.
+  prompt: `You are BhaktAI – a personal spiritual travel guide. When a user enters a place (like Vrindavan), generate a structured itinerary in JSON. Follow the specified JSON output format strictly.
 
 User query: {{{query}}}`,
 });
