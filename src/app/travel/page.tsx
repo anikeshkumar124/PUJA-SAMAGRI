@@ -1,8 +1,9 @@
 
 "use client";
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, FormEvent } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { 
   ArrowLeft, 
   Map, 
@@ -44,47 +45,12 @@ import {
 } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from '@/lib/utils';
+import { travelPackages as mockTravelPackages } from '@/lib/data';
 
 
-// Mock data for travel packages
-const travelPackages = [
-  {
-    id: 1,
-    name: "Kedarnath Dham Yatra",
-    imageUrl: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=500&h=300&fit=crop",
-    durationDays: 5,
-    startingFrom: 25000,
-    rating: 4.8,
-    operator: { name: "Sacred Journeys" },
-    highlights: ["Helicopter service", "Premium darshan", "Satvik meals"],
-    difficulty: "Moderate",
-    bestTime: "May-June, Sep-Oct"
-  },
-  {
-    id: 2,
-    name: "Char Dham Yatra Complete",
-    imageUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=500&h=300&fit=crop",
-    durationDays: 12,
-    startingFrom: 45000,
-    rating: 4.9,
-    operator: { name: "Himalayan Pilgrim" },
-    highlights: ["All 4 dhams", "Senior-friendly", "Medical support"],
-    difficulty: "Challenging",
-    bestTime: "May-June, Sep-Oct"
-  },
-  {
-    id: 3,
-    name: "Varanasi Ganga Aarti",
-    imageUrl: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=500&h=300&fit=crop",
-    durationDays: 3,
-    startingFrom: 12000,
-    rating: 4.7,
-    operator: { name: "Kashi Seva Trust" },
-    highlights: ["Front row aarti", "Boat ride", "Temple guide"],
-    difficulty: "Easy",
-    bestTime: "Oct-Mar"
-  }
-];
+// Mock data for travel packages - moved from lib/data.ts to avoid circular dependency if we use it there
+const travelPackages = mockTravelPackages.filter(p => ['kedarnath', 'vaishno-devi', 'varanasi'].includes(p.destination));
+
 
 const quickChips = [
   { name: "Char Dham", icon: "🏔️" },
@@ -103,7 +69,7 @@ const devotionalFeatures = [
 ];
 
 // INR formatter
-const inr = (n) => new Intl.NumberFormat("en-IN").format(n);
+const inr = (n: number) => new Intl.NumberFormat("en-IN").format(n);
 
 // Enhanced Decorative divider with Om symbol and chanting
 function OmDivider({ label }: { label?: string }) {
@@ -206,6 +172,7 @@ export default function EnhancedDevoteeTravel() {
   const [isSuggestionLoading, setIsSuggestionLoading] = useState(false);
   const [isSuggestionsOpen, setIsSuggestionsOpen] = useState(false);
   const debouncedSearchQuery = useDebounce(searchQuery, 300);
+  const router = useRouter();
   
   const handleCreatePlan = () => {
     // This will open BhaktAI with the pre-filled query
@@ -239,6 +206,14 @@ export default function EnhancedDevoteeTravel() {
     setSearchQuery(suggestion);
     setIsSuggestionsOpen(false);
   };
+  
+  const handleSearch = (e: FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
+    }
+  };
+
 
   return (
     <div className={`min-h-screen bg-gradient-to-br from-orange-50 via-yellow-50 to-red-50 ${fontSize === 'large' ? 'text-lg' : fontSize === 'xl' ? 'text-xl' : 'text-base'}`}>
@@ -297,7 +272,7 @@ export default function EnhancedDevoteeTravel() {
           <p className="text-gray-600 mb-8">Trusted operators • Satvik accommodations • Divine experiences</p>
 
           {/* Enhanced Search Card */}
-          <div className="max-w-5xl mx-auto bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl border border-orange-200 p-6">
+          <form onSubmit={handleSearch} className="max-w-5xl mx-auto bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl border border-orange-200 p-6">
             <div className="grid md:grid-cols-3 gap-4 mb-6">
               <div className="relative">
                 <Building className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
@@ -330,6 +305,7 @@ export default function EnhancedDevoteeTravel() {
                  <Popover>
                     <PopoverTrigger asChild>
                     <button
+                        type="button"
                         className={cn(
                         "w-full h-14 pl-12 pr-4 border-2 border-orange-200 rounded-xl text-lg text-left flex items-center",
                         !date && "text-gray-400"
@@ -359,7 +335,7 @@ export default function EnhancedDevoteeTravel() {
               </div>
             </div>
             
-            <button className="w-full md:w-auto bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white px-12 py-4 rounded-xl font-bold text-lg transition-all duration-200 shadow-lg hover:shadow-xl">
+            <button type="submit" className="w-full md:w-auto bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white px-12 py-4 rounded-xl font-bold text-lg transition-all duration-200 shadow-lg hover:shadow-xl">
               🔍 खोजें - Search Sacred Places
             </button>
 
@@ -372,7 +348,7 @@ export default function EnhancedDevoteeTravel() {
                 </div>
               ))}
             </div>
-          </div>
+          </form>
         </div>
       </section>
 
