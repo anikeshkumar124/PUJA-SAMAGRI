@@ -33,7 +33,8 @@ const ayurvedaCategories = [
     icon: UtensilsCrossed,
     title: 'Digestive Health',
     description: 'Remedies for acidity, indigestion, constipation, liver wellness.',
-    comingSoon: true,
+    href: '/ayurveda/digestive-health',
+    comingSoon: false,
   },
   {
     id: 'bones-joints',
