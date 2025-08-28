@@ -152,14 +152,14 @@ export default function PujaConnectApp() {
         </div>
       </header>
 
-      <main className="flex-1 pb-24 relative z-20">
-        <div className="container py-8 sm:py-12 space-y-12 sm:space-y-16">
+      <main className="flex-1 flex flex-col pb-24 relative z-20">
+        <div className="container flex-grow flex flex-col justify-center py-4 sm:py-6 space-y-4 sm:space-y-6">
           
           {/* Premium Search Experience */}
-          <div className="relative max-w-4xl mx-auto">
-            <div className="text-center mb-6 sm:mb-8">
-              <h2 className="text-xl sm:text-2xl font-bold text-orange-800 mb-2" style={{fontFamily: 'serif'}}>आपकी आध्यात्मिक यात्रा शुरू करें</h2>
-              <p className="text-orange-600">Begin Your Spiritual Journey</p>
+          <div className="relative max-w-4xl mx-auto w-full">
+            <div className="text-center mb-4 sm:mb-6">
+              <h2 className="text-xl sm:text-2xl font-bold text-orange-800 mb-1" style={{fontFamily: 'serif'}}>आपकी आध्यात्मिक यात्रा शुरू करें</h2>
+              <p className="text-orange-600 text-sm sm:text-base">Begin Your Spiritual Journey</p>
             </div>
             
             <form onSubmit={handleSearch} className="relative">
@@ -167,17 +167,17 @@ export default function PujaConnectApp() {
               <div className="relative bg-white/95 backdrop-blur-xl rounded-full border-2 border-orange-300/50 shadow-2xl overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-r from-orange-50/50 via-red-50/50 to-pink-50/50"></div>
                 <div className="relative flex items-center">
-                  <div className="pl-4 pr-2 sm:pl-8 sm:pr-4 py-2 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-l-full">
-                    <Search className="h-6 w-6 sm:h-7 sm:w-7" />
+                  <div className="pl-4 pr-2 sm:pl-6 sm:pr-3 py-2 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-l-full">
+                    <Search className="h-5 w-5 sm:h-6 sm:w-6" />
                   </div>
                   <Input
                     placeholder="Search for Temples, Poojas..."
-                    className="flex-1 px-3 sm:px-6 py-4 sm:py-6 bg-transparent border-none text-base sm:text-lg placeholder:text-orange-400/80 focus:ring-0 focus:outline-none font-medium"
+                    className="flex-1 px-3 sm:px-4 py-3 sm:py-4 bg-transparent border-none text-sm sm:text-base placeholder:text-orange-400/80 focus:ring-0 focus:outline-none font-medium"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                   />
-                  <div className="pr-4 sm:pr-8 py-2">
-                    <Button type="submit" size="lg" className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white rounded-full px-4 sm:px-8 font-semibold shadow-lg text-sm sm:text-base">
+                  <div className="pr-3 sm:pr-4 py-2">
+                    <Button type="submit" size="default" className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white rounded-full px-4 sm:px-6 font-semibold shadow-lg text-xs sm:text-sm h-8 sm:h-10">
                       Search
                     </Button>
                   </div>
@@ -187,14 +187,7 @@ export default function PujaConnectApp() {
           </div>
 
           {/* Luxurious Banner Carousel */}
-          <div className="space-y-6">
-            <div className="text-center">
-              <h3 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-orange-700 via-red-600 to-pink-600 bg-clip-text text-transparent mb-2" style={{fontFamily: 'serif'}}>
-                Divine Experiences
-              </h3>
-              <p className="text-orange-600 font-medium">पवित्र अनुभव</p>
-            </div>
-            
+          <div className="w-full flex-grow flex flex-col justify-center">
             <Carousel 
               className="w-full" 
               opts={{ loop: true }}
@@ -209,7 +202,7 @@ export default function PujaConnectApp() {
                   <CarouselItem key={banner.id}>
                     <Card className="overflow-hidden border-2 border-orange-300/50 shadow-2xl">
                       <CardContent className="p-0">
-                        <div className="relative aspect-video sm:aspect-[21/10] w-full">
+                        <div className="relative aspect-video sm:aspect-[21/9] w-full">
                           <Image
                             src={banner.imageUrl}
                             alt={banner.title}
@@ -217,49 +210,22 @@ export default function PujaConnectApp() {
                             className="object-cover"
                             data-ai-hint={banner.hint}
                           />
-                          
-                          {/* Premium overlay with sacred elements */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-orange-900/30 via-red-900/20 to-transparent" />
-                          
-                          {/* Divine corner decorations */}
-                          <div className="absolute top-4 right-4 sm:top-6 sm:right-6 text-yellow-300 text-4xl sm:text-6xl opacity-70 animate-pulse drop-shadow-2xl">🕉️</div>
-                          <div className="absolute top-4 left-4 sm:top-6 sm:left-6 text-orange-300 text-3xl sm:text-5xl opacity-60 animate-bounce">🪔</div>
-                          <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 text-pink-300 text-2xl sm:text-4xl opacity-50 animate-pulse delay-1000">🪷</div>
-                          
-                          {/* Sacred geometry overlay */}
-                          <div className="absolute top-10 right-10 sm:top-20 sm:right-20 opacity-20">
-                            <SacredPattern className="w-24 h-24 sm:w-32 sm:h-32 text-white animate-spin" style={{animationDuration: '30s'}} />
-                          </div>
-
-                          <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-10 text-white">
-                            {/* Premium indicator */}
-                            <div className="flex items-center space-x-3 mb-2 sm:mb-4">
-                              <div className="flex space-x-1">
-                                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-gradient-to-r from-orange-400 to-red-400 rounded-full animate-pulse"></div>
-                                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-gradient-to-r from-red-400 to-pink-400 rounded-full animate-pulse delay-300"></div>
-                                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-gradient-to-r from-pink-400 to-purple-400 rounded-full animate-pulse delay-600"></div>
-                              </div>
-                              <Badge className="bg-gradient-to-r from-orange-500 to-red-500 text-white border-0 px-3 py-1 font-semibold">
-                                PREMIUM
-                              </Badge>
-                            </div>
-                            
-                            <h3 className="text-2xl sm:text-5xl font-bold font-serif mb-2 sm:mb-3 drop-shadow-2xl">
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                          <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-8 text-white">
+                            <h3 className="text-xl sm:text-3xl font-bold font-serif mb-1 sm:mb-2 drop-shadow-lg">
                               {banner.title}
                             </h3>
-                            <p className="text-sm sm:text-xl text-yellow-100 mb-4 sm:mb-8 font-medium max-w-2xl drop-shadow-lg">
+                            <p className="text-xs sm:text-base text-white/90 mb-3 sm:mb-4 max-w-lg drop-shadow">
                               {banner.subtitle}
                             </p>
-                            
                             <Button 
                               asChild 
-                              size="lg"
-                              className="bg-gradient-to-r from-orange-600 via-red-600 to-pink-600 hover:from-orange-700 hover:via-red-700 hover:to-pink-700 text-white font-bold py-3 px-6 sm:py-4 sm:px-10 rounded-full shadow-2xl transform hover:scale-105 transition-all duration-300 border-2 border-white/20"
+                              size="sm"
+                              className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white font-bold py-2 px-4 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300 border-2 border-white/20 text-xs sm:text-sm h-8 sm:h-9"
                             >
                               <Link href={banner.href}>
-                                <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent rounded-full"></div>
-                                <span className="text-sm sm:text-lg">दर्शन करें</span>
-                                <Crown className="h-4 w-4 sm:h-5 sm:w-5 ml-2 sm:ml-3" />
+                                <span>दर्शन करें</span>
+                                <Crown className="h-3 w-3 sm:h-4 sm:w-4 ml-2" />
                               </Link>
                             </Button>
                           </div>
@@ -269,11 +235,13 @@ export default function PujaConnectApp() {
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <CarouselPrevious className="left-2 sm:left-6 bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white border-white/20 shadow-xl" />
-              <CarouselNext className="right-2 sm:right-6 bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white border-white/20 shadow-xl" />
+              <CarouselPrevious className="left-2 sm:left-4 bg-white/80 hover:bg-white text-primary border-primary/50 shadow-md" />
+              <CarouselNext className="right-2 sm:right-4 bg-white/80 hover:bg-white text-primary border-primary/50 shadow-md" />
             </Carousel>
           </div>
+        </div>
 
+        <div className="container py-8 sm:py-12 space-y-12 sm:space-y-16">
           {/* AI Assistant with Royal Treatment */}
           <div className="bg-gradient-to-r from-white via-orange-50 to-rose-50 rounded-3xl p-4 border-2 border-orange-300/50 shadow-2xl relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-orange-100/20 via-red-100/20 to-pink-100/20"></div>
