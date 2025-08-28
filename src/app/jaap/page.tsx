@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Minus, Plus, Repeat, History } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -21,6 +22,14 @@ export default function JaapPage() {
         malasCompleted,
         beadsTowardsNextMala
     } = useDailyMala();
+
+    const handleIncrement = () => {
+        // Haptic feedback for a more tactile feel
+        if (navigator.vibrate) {
+            navigator.vibrate(50);
+        }
+        increment();
+    };
 
     return (
         <div className="flex flex-col min-h-screen bg-background">
@@ -54,18 +63,25 @@ export default function JaapPage() {
                         <CardDescription>Tap the bead to count your chants.</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-6">
-                        <div 
-                            onClick={increment}
-                            className="relative w-48 h-48 mx-auto bg-gradient-to-br from-orange-400 to-amber-500 rounded-full flex items-center justify-center cursor-pointer shadow-lg transition-transform transform hover:scale-105 active:scale-95"
+                        <motion.div 
+                            whileTap={{ scale: 0.95 }}
+                            onClick={handleIncrement}
+                            className="relative w-48 h-48 mx-auto bg-gradient-to-br from-orange-400 to-amber-500 rounded-full flex items-center justify-center cursor-pointer shadow-lg"
                         >
                              <div className="absolute inset-2 bg-gradient-to-br from-amber-300 to-orange-400 rounded-full opacity-50 blur-md"></div>
-                            <span 
-                                className="text-6xl font-bold text-white drop-shadow-md transition-all duration-200"
-                                key={todayCount} // Remounts on change to trigger animation
-                            >
-                                {todayCount}
-                            </span>
-                        </div>
+                             <AnimatePresence mode="wait">
+                                <motion.span 
+                                    key={todayCount}
+                                    initial={{ opacity: 0, y: -20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: 20 }}
+                                    transition={{ duration: 0.2 }}
+                                    className="text-6xl font-bold text-white drop-shadow-md"
+                                >
+                                    {todayCount}
+                                </motion.span>
+                            </AnimatePresence>
+                        </motion.div>
                         
                         <div className="grid grid-cols-2 gap-4 text-center">
                             <div>
@@ -79,7 +95,7 @@ export default function JaapPage() {
                         </div>
 
                         <div className="flex items-center justify-center gap-4">
-                             <Button onClick={increment} size="lg" className="w-32">
+                             <Button onClick={handleIncrement} size="lg" className="w-32">
                                 <Plus className="mr-2 h-5 w-5" />
                                 Jaap
                             </Button>
