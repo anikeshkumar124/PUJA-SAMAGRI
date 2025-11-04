@@ -1,7 +1,7 @@
 
 "use client";
 
-import React from "react"; // safe to include even with the new JSX transform
+import React from "react";
 import { useState } from "react";
 import { ArrowLeft, User, Heart, Briefcase, Camera } from 'lucide-react';
 import { Button } from "@/components/ui/button";
