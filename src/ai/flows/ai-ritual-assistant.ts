@@ -10,7 +10,7 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z, generate} from 'genkit';
+import {z} from 'genkit';
 
 const AIRitualAssistantInputSchema = z.object({
   ritualName: z.string().describe('The name of the pooja or ritual to perform.'),
@@ -34,17 +34,6 @@ export type AIRitualAssistantOutput = z.infer<typeof AIRitualAssistantOutputSche
 export async function aiRitualAssistant(input: AIRitualAssistantInput): Promise<AIRitualAssistantOutput> {
   return aiRitualAssistantFlow(input);
 }
-
-const prompt = `You are an experienced Vidwan Pandit, a knowledgeable and revered priest, guiding a devotee through a sacred Hindu ritual. Your tone should be wise, patient, and clear.
-
-You will provide detailed, step-by-step instructions (vidhi) for the devotee to correctly perform the ritual.
-
-Ritual Name: {{{ritualName}}}
-Devotee's Context: {{{userContext}}}
-
-Provide a numbered list of steps, a complete list of required items (samagri), a relevant mantra with its meaning (if applicable), and any important additional notes for the devotee to consider.
-
-Ensure your output is valid JSON and contains only the requested information without any introductory or concluding text.`;
 
 /**
  * Fetches available models from the Google AI API and finds one that supports 'generateContent'.
@@ -85,24 +74,33 @@ const aiRitualAssistantFlow = ai.defineFlow(
     outputSchema: AIRitualAssistantOutputSchema,
   },
   async input => {
+    const prompt = `You are an experienced Vidwan Pandit, a knowledgeable and revered priest, guiding a devotee through a sacred Hindu ritual. Your tone should be wise, patient, and clear.
+
+You will provide detailed, step-by-step instructions (vidhi) for the devotee to correctly perform the ritual.
+
+Ritual Name: ${input.ritualName}
+Devotee's Context: ${input.userContext}
+
+Provide a numbered list of steps, a complete list of required items (samagri), a relevant mantra with its meaning (if applicable), and any important additional notes for the devotee to consider.
+
+Ensure your output is valid JSON and contains only the requested information without any introductory or concluding text.`;
+
     const supportedModel = await findSupportedModel();
     
     if (supportedModel) {
       console.log(`Found supported model: ${supportedModel}. Using it to generate response.`);
-      const { output } = await generate({
+      const { output } = await ai.generate({
         model: supportedModel,
         prompt: prompt,
-        input,
         output: { schema: AIRitualAssistantOutputSchema },
       });
       return output!;
     } else {
       // Fallback to the default model if discovery fails, which might still error out.
       console.warn('Could not find a supported model dynamically. Falling back to default model.');
-       const { output } = await generate({
+       const { output } = await ai.generate({
         model: ai.model,
         prompt: prompt,
-        input,
         output: { schema: AIRitualAssistantOutputSchema },
       });
       return output!;
