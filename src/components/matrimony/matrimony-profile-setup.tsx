@@ -3,7 +3,7 @@
 
 import React from "react";
 import { useState } from "react";
-import { ArrowLeft, User, Heart, Briefcase, Camera } from 'lucide-react';
+import { ArrowLeft, User, Briefcase, Camera } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -13,7 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 
 const steps = [
   { id: 1, title: "Basics", icon: User },
-  { id: 2, title: "Lifestyle", icon: Heart },
+  { id: 2, title: "Lifestyle", icon: Briefcase },
   { id: 3, title: "Career", icon: Briefcase },
   { id: 4, title: "Photos", icon: Camera },
 ];
