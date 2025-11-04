@@ -64,20 +64,6 @@ export async function panchangAssistant(input: PanchangAssistantInput): Promise<
   return panchangAssistantFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'panchangAssistantPrompt',
-  input: { schema: PanchangAssistantInputSchema },
-  output: { schema: PanchangAssistantOutputSchema },
-  prompt: `You are an expert Pandit with over 30 years of experience in astrology and Hindu rituals.
-  
-For the date {{{date}}}, generate a detailed and accurate daily Panchang. Your response must be in valid JSON format and cover all the required sections.
-Provide timings based on a standard location like Delhi, India.
-
-Your explanation should be natural and spiritually guiding, as if you are advising a devotee.
-
-Strictly adhere to the JSON output schema.`,
-});
-
 const panchangAssistantFlow = ai.defineFlow(
   {
     name: 'panchangAssistantFlow',
@@ -85,7 +71,20 @@ const panchangAssistantFlow = ai.defineFlow(
     outputSchema: PanchangAssistantOutputSchema,
   },
   async (input) => {
-    const { output } = await prompt(input);
+    const prompt = `You are an expert Pandit with over 30 years of experience in astrology and Hindu rituals.
+  
+For the date ${input.date}, generate a detailed and accurate daily Panchang. Your response must be in valid JSON format and cover all the required sections.
+Provide timings based on a standard location like Delhi, India.
+
+Your explanation should be natural and spiritually guiding, as if you are advising a devotee.
+
+Strictly adhere to the JSON output schema.`;
+
+    const { output } = await ai.generate({
+      prompt,
+      model: 'googleai/gemini-1.5-flash-latest',
+      output: { schema: PanchangAssistantOutputSchema },
+    });
     return output!;
   }
 );

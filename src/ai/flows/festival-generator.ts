@@ -32,18 +32,6 @@ export async function festivalGenerator(input: FestivalGeneratorInput): Promise<
   return festivalGeneratorFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'festivalGeneratorPrompt',
-  input: { schema: FestivalGeneratorInputSchema },
-  output: { schema: FestivalGeneratorOutputSchema },
-  prompt: `You are an expert Pandit with deep knowledge of the Hindu calendar and festivals.
-  
-For the month {{{month}}} of the year {{{year}}}, generate a list of all significant Hindu festivals, including fasting days like Ekadashi and Purnima.
-
-Provide a comprehensive list. Your response must be in valid JSON format.
-Strictly adhere to the JSON output schema.`,
-});
-
 const festivalGeneratorFlow = ai.defineFlow(
   {
     name: 'festivalGeneratorFlow',
@@ -51,7 +39,18 @@ const festivalGeneratorFlow = ai.defineFlow(
     outputSchema: FestivalGeneratorOutputSchema,
   },
   async (input) => {
-    const { output } = await prompt(input);
+    const prompt = `You are an expert Pandit with deep knowledge of the Hindu calendar and festivals.
+  
+For the month ${input.month} of the year ${input.year}, generate a list of all significant Hindu festivals, including fasting days like Ekadashi and Purnima.
+
+Provide a comprehensive list. Your response must be in valid JSON format.
+Strictly adhere to the JSON output schema.`;
+
+    const { output } = await ai.generate({
+      prompt,
+      model: 'googleai/gemini-1.5-flash-latest',
+      output: { schema: FestivalGeneratorOutputSchema },
+    });
     return output!;
   }
 );

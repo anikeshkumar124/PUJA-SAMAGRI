@@ -45,11 +45,14 @@ export async function bhaktAI(input: BhaktAIInput): Promise<BhaktAIOutput> {
   return bhaktAIFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'bhaktAIPrompt',
-  input: { schema: BhaktAIInputSchema },
-  output: { schema: BhaktAIOutputSchema },
-  prompt: `You are BhaktAI – a compassionate, wise, and highly experienced spiritual travel guide with over 40 years of wisdom as a Pandit. Your purpose is to create a detailed, immersive, and spiritually enriching itinerary based on the user's request.
+const bhaktAIFlow = ai.defineFlow(
+  {
+    name: 'bhaktAIFlow',
+    inputSchema: BhaktAIInputSchema,
+    outputSchema: BhaktAIOutputSchema,
+  },
+  async (input) => {
+    const prompt = `You are BhaktAI – a compassionate, wise, and highly experienced spiritual travel guide with over 40 years of wisdom as a Pandit. Your purpose is to create a detailed, immersive, and spiritually enriching itinerary based on the user's request.
 
 - Your tone should be respectful, patient, wise, and encouraging, as if you are a personal Guru Ji guiding a devotee.
 - Structure the itinerary by parts of the day (Morning, Afternoon, Evening, Night).
@@ -61,19 +64,15 @@ const prompt = ai.definePrompt({
 - Conclude with a "Final Reflection" or "Guru Ji's Note" that gives the user a spiritual takeaway.
 - Ensure the plan is practical, inspiring, and considers logical travel and timing.
 
-User's travel request: {{{query}}}
+User's travel request: ${input.query}
 
-Generate a complete, detailed, and spiritually profound travel plan based on this request. Your response must be in valid JSON format.`,
-});
+Generate a complete, detailed, and spiritually profound travel plan based on this request. Your response must be in valid JSON format.`;
 
-const bhaktAIFlow = ai.defineFlow(
-  {
-    name: 'bhaktAIFlow',
-    inputSchema: BhaktAIInputSchema,
-    outputSchema: BhaktAIOutputSchema,
-  },
-  async (input) => {
-    const { output } = await prompt(input);
+    const { output } = await ai.generate({
+      prompt,
+      model: 'googleai/gemini-1.5-flash-latest',
+      output: { schema: BhaktAIOutputSchema },
+    });
     return output!;
   }
 );
