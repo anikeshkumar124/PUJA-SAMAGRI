@@ -186,6 +186,24 @@ export interface Booking {
   qrPass: string;
 }
 
+export interface MatrimonyProfile {
+  uid: string;
+  name: string;
+  age: number;
+  height: string;
+  religion: string;
+  caste: string;
+  gotra: string;
+  education: string;
+  profession: string;
+  city: string;
+  state: string;
+  country: string;
+  bio: string;
+  imageUrl: string;
+  interests: string[];
+  verified: boolean;
+}
 
 export interface Mantra {
   id: string;
