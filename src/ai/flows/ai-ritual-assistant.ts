@@ -31,6 +31,39 @@ const AIRitualAssistantOutputSchema = z.object({
 });
 export type AIRitualAssistantOutput = z.infer<typeof AIRitualAssistantOutputSchema>;
 
+/**
+ * Dynamically finds a supported model that can generate content.
+ * This makes the application resilient to model name changes or deprecations.
+ * @returns {Promise<string>} The name of a supported model.
+ * @throws {Error} If no supported model can be found.
+ */
+async function pickWorkingModel(): Promise<string> {
+  const KEY = process.env.GG_API_KEY || process.env.GOOGLE_GENAI_API_KEY;
+  if (!KEY) throw new Error("Missing GOOGLE_GENAI_API_KEY environment variable.");
+  
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${KEY}`);
+    if (!res.ok) {
+        throw new Error(`Failed to list models: ${res.status} ${res.statusText}`);
+    }
+    const json = await res.json();
+    
+    const model = (json.models || []).find((m: any) => 
+        (m.supportedGenerationMethods || []).includes("generateContent")
+    );
+
+    if (!model) throw new Error("No model supporting generateContent available for this API key.");
+    
+    console.log(`Dynamically selected model: ${model.name}`);
+    return model.name; // e.g., "models/gemini-1.5-flash-latest"
+  } catch(e) {
+      console.error("Error dynamically picking a model, falling back to a default.", e);
+      // Fallback to a generally available model if the discovery fails.
+      return 'gemini-1.5-flash-latest';
+  }
+}
+
+
 export async function aiRitualAssistant(input: AIRitualAssistantInput): Promise<AIRitualAssistantOutput> {
   return aiRitualAssistantFlow(input);
 }
@@ -53,12 +86,30 @@ Provide a numbered list of steps, a complete list of required items (samagri), a
 
 Ensure your output is valid JSON and contains only the requested information without any introductory or concluding text.`;
 
-    const { output } = await ai.generate({
-      prompt: prompt,
-      model: 'googleai/gemini-1.5-flash-latest',
-      output: { schema: AIRitualAssistantOutputSchema },
-    });
-
-    return output!;
+    try {
+        const modelName = await pickWorkingModel();
+        const { output } = await ai.generate({
+            prompt: prompt,
+            model: modelName, 
+            output: { schema: AIRitualAssistantOutputSchema },
+        });
+        return output!;
+    } catch (err: any) {
+        const msg = String(err?.message || err);
+        console.error("Initial model call failed:", msg);
+        // If the error is a 404 or similar, retry once with a freshly discovered model.
+        if (msg.includes("not found") || msg.includes("404")) {
+            console.log("Retrying with a newly discovered model...");
+            const modelName = await pickWorkingModel(); // Re-discover the model
+            const { output } = await ai.generate({
+                prompt: prompt,
+                model: modelName,
+                output: { schema: AIRitualAssistantOutputSchema },
+            });
+            return output!;
+        }
+        // If it's a different error, re-throw it.
+        throw err;
+    }
   }
 );
