@@ -1,10 +1,10 @@
 
 "use client";
 
-import { useState } from 'react';
+import React from "react"; // safe to include even with the new JSX transform
+import { useState } from "react";
 import { ArrowLeft, User, Heart, Briefcase, Camera } from 'lucide-react';
-
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
