@@ -3,13 +3,14 @@
 
 import React from "react";
 import { useState } from "react";
-import { ArrowLeft, User, Briefcase, Camera } from 'lucide-react';
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Progress } from '@/components/ui/progress';
-import { useToast } from '@/hooks/use-toast';
+import { ArrowLeft } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { Progress } from "@/components/ui/progress";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { User, Briefcase, Camera } from 'lucide-react';
 
 const steps = [
   { id: 1, title: "Basics", icon: User },
@@ -22,10 +23,11 @@ interface MatrimonyProfileSetupProps {
     onProfileCreated: () => void;
 }
 
-export default function MatrimonyProfileSetup({ onProfileCreated }: MatrimonyProfileSetupProps) {
-    const [currentStep, setCurrentStep] = useState(1);
+export default function MatrimonyProfileSetup({ onProfileCreated }: MatrimonyProfileSetupProps): JSX.Element {
+    const [currentStep, setCurrentStep] = useState<number>(1);
     const { toast } = useToast();
-    
+
+    const handleBack = () => setCurrentStep((s) => Math.max(1, s - 1));
     const handleNext = () => {
         if (currentStep < steps.length) {
             setCurrentStep(currentStep + 1);
@@ -35,12 +37,6 @@ export default function MatrimonyProfileSetup({ onProfileCreated }: MatrimonyPro
                 description: "Welcome! You can now start discovering matches.",
             });
             onProfileCreated();
-        }
-    };
-
-    const handleBack = () => {
-        if (currentStep > 1) {
-            setCurrentStep(currentStep - 1);
         }
     };
     
