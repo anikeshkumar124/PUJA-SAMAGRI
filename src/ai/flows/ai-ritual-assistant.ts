@@ -9,7 +9,7 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {z, generate} from 'genkit';
 
 const AIRitualAssistantInputSchema = z.object({
   ritualName: z.string().describe('The name of the pooja or ritual to perform.'),
@@ -50,6 +50,38 @@ Provide a numbered list of steps, a complete list of required items (samagri), a
 Ensure your output is valid JSON and contains only the requested information without any introductory or concluding text.`,
 });
 
+/**
+ * Fetches available models from the Google AI API and finds one that supports 'generateContent'.
+ * @returns The name of a supported model, or null if none are found.
+ */
+async function findSupportedModel(): Promise<string | null> {
+  const apiKey = process.env.GOOGLE_GENAI_API_KEY;
+  if (!apiKey) {
+    console.error("API key is not available.");
+    return null;
+  }
+  
+  const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`;
+  
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      console.error(`Error fetching models: ${response.statusText}`);
+      return null;
+    }
+    
+    const data = await response.json();
+    const supportedModel = data.models.find((model: any) => 
+      model.supportedGenerationMethods?.includes('generateContent')
+    );
+    
+    return supportedModel ? supportedModel.name.replace('models/', 'googleai/') : null;
+  } catch (error) {
+    console.error("Failed to list models:", error);
+    return null;
+  }
+}
+
 const aiRitualAssistantFlow = ai.defineFlow(
   {
     name: 'aiRitualAssistantFlow',
@@ -57,7 +89,32 @@ const aiRitualAssistantFlow = ai.defineFlow(
     outputSchema: AIRitualAssistantOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    try {
+      // First, try with the default configured prompt
+      const { output } = await prompt(input);
+      return output!;
+    } catch (error: any) {
+      // If it fails with a 404 error, try to find a supported model and retry
+      if (error.message.includes('404')) {
+        console.warn('Default model failed. Attempting to find a supported model...');
+        const supportedModel = await findSupportedModel();
+        
+        if (supportedModel) {
+          console.log(`Found supported model: ${supportedModel}. Retrying...`);
+          const { output } = await generate({
+            model: supportedModel,
+            prompt: prompt.prompt,
+            input,
+            output: { schema: AIRitualAssistantOutputSchema },
+          });
+          return output!;
+        } else {
+          console.error('Could not find any supported models. Throwing original error.');
+          throw error;
+        }
+      }
+      // Re-throw other errors
+      throw error;
+    }
   }
 );
