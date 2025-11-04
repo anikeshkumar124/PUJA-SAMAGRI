@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -34,11 +35,7 @@ export async function aiRitualAssistant(input: AIRitualAssistantInput): Promise<
   return aiRitualAssistantFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'aiRitualAssistantPrompt',
-  input: {schema: AIRitualAssistantInputSchema},
-  output: {schema: AIRitualAssistantOutputSchema},
-  prompt: `You are an experienced Vidwan Pandit, a knowledgeable and revered priest, guiding a devotee through a sacred Hindu ritual. Your tone should be wise, patient, and clear.
+const prompt = `You are an experienced Vidwan Pandit, a knowledgeable and revered priest, guiding a devotee through a sacred Hindu ritual. Your tone should be wise, patient, and clear.
 
 You will provide detailed, step-by-step instructions (vidhi) for the devotee to correctly perform the ritual.
 
@@ -47,8 +44,7 @@ Devotee's Context: {{{userContext}}}
 
 Provide a numbered list of steps, a complete list of required items (samagri), a relevant mantra with its meaning (if applicable), and any important additional notes for the devotee to consider.
 
-Ensure your output is valid JSON and contains only the requested information without any introductory or concluding text.`,
-});
+Ensure your output is valid JSON and contains only the requested information without any introductory or concluding text.`;
 
 /**
  * Fetches available models from the Google AI API and finds one that supports 'generateContent'.
@@ -89,32 +85,27 @@ const aiRitualAssistantFlow = ai.defineFlow(
     outputSchema: AIRitualAssistantOutputSchema,
   },
   async input => {
-    try {
-      // First, try with the default configured prompt
-      const { output } = await prompt(input);
+    const supportedModel = await findSupportedModel();
+    
+    if (supportedModel) {
+      console.log(`Found supported model: ${supportedModel}. Using it to generate response.`);
+      const { output } = await generate({
+        model: supportedModel,
+        prompt: prompt,
+        input,
+        output: { schema: AIRitualAssistantOutputSchema },
+      });
       return output!;
-    } catch (error: any) {
-      // If it fails with a 404 error, try to find a supported model and retry
-      if (error.message.includes('404')) {
-        console.warn('Default model failed. Attempting to find a supported model...');
-        const supportedModel = await findSupportedModel();
-        
-        if (supportedModel) {
-          console.log(`Found supported model: ${supportedModel}. Retrying...`);
-          const { output } = await generate({
-            model: supportedModel,
-            prompt: prompt.prompt,
-            input,
-            output: { schema: AIRitualAssistantOutputSchema },
-          });
-          return output!;
-        } else {
-          console.error('Could not find any supported models. Throwing original error.');
-          throw error;
-        }
-      }
-      // Re-throw other errors
-      throw error;
+    } else {
+      // Fallback to the default model if discovery fails, which might still error out.
+      console.warn('Could not find a supported model dynamically. Falling back to default model.');
+       const { output } = await generate({
+        model: ai.model,
+        prompt: prompt,
+        input,
+        output: { schema: AIRitualAssistantOutputSchema },
+      });
+      return output!;
     }
   }
 );
