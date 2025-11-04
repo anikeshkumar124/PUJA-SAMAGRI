@@ -93,27 +93,6 @@ export interface Consultation {
   };
 }
 
-export interface MatrimonyProfile {
-    uid: string;
-    profile: {
-        name: string;
-        dob: string;
-        gender: 'male' | 'female';
-        city: string;
-        heightCm: number;
-        education: string;
-        profession: string;
-        diet: 'Vegetarian' | 'Vegan' | 'Other';
-        templeGoing: boolean;
-        yoga: boolean;
-        photos: string[];
-        verified: {
-            phone: boolean;
-            id: boolean;
-        };
-    };
-}
-
 export interface CartoonEpisode {
   id: string;
   videoId: string;

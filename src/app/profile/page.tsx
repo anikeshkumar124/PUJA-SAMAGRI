@@ -11,7 +11,6 @@ import {
     MessageSquare, 
     Map, 
     Sprout, 
-    HeartHandshake, 
     Star, 
     Settings, 
     LogOut,
@@ -32,7 +31,6 @@ const profileSections = [
     { title: 'My Trips', icon: Map, href: '/my-trips' },
     { title: 'Jaap History', icon: Repeat, href: '/jaap/history' },
     { title: 'My Wellness', icon: Sprout, href: '/my-wellness' },
-    { title: 'My Matches', icon: HeartHandshake, href: '/matrimony/matches' },
     { title: 'Karma Points', icon: Star, href: '/karma-points' },
     { title: 'Settings', icon: Settings, href: '/settings' },
 ];

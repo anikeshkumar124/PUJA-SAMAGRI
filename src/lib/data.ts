@@ -1,5 +1,5 @@
 
-import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation, MatrimonyProfile, Reel, Destination, TravelPackage, Booking, CartoonEpisode, Scripture, AudioVideoContent, Course, LearningContent, YogaPractice, YogaCourse, LiveClass, Retreat, MeditationTool, AyurvedaKit } from './types';
+import type { Pooja, Festival, Mantra, Temple, Category, SubCategory, SubSubCategory, Goshala, Prasad, Astrologer, Guide, Consultation, Reel, Destination, TravelPackage, Booking, CartoonEpisode, Scripture, AudioVideoContent, Course, LearningContent, YogaPractice, YogaCourse, LiveClass, Retreat, MeditationTool, AyurvedaKit } from './types';
 import { 
   Sparkles, 
   ShoppingBasket, 
@@ -317,41 +317,6 @@ export const guidanceServices = [
     }
 ];
 
-export const matrimonyProfiles: MatrimonyProfile[] = [
-    {
-        uid: 'mat_1',
-        profile: {
-            name: 'Aarohi', dob: '1996-05-04', gender: 'female', city: 'Pune', heightCm: 160,
-            education: 'MBA', profession: 'Analyst', diet: 'Vegetarian', templeGoing: true, yoga: true,
-            photos: ['https://placehold.co/400x600.png'], verified: { phone: true, id: true }
-        }
-    },
-    {
-        uid: 'mat_2',
-        profile: {
-            name: 'Rohan', dob: '1993-02-15', gender: 'male', city: 'Delhi', heightCm: 180,
-            education: 'M.Tech', profession: 'Software Engineer', diet: 'Vegetarian', templeGoing: true, yoga: false,
-            photos: ['https://placehold.co/400x600.png'], verified: { phone: true, id: false }
-        }
-    },
-    {
-        uid: 'mat_3',
-        profile: {
-            name: 'Priya', dob: '1998-11-20', gender: 'female', city: 'Bengaluru', heightCm: 165,
-            education: 'MBBS', profession: 'Doctor', diet: 'Vegetarian', templeGoing: true, yoga: true,
-            photos: ['https://placehold.co/400x600.png'], verified: { phone: true, id: true }
-        }
-    },
-    {
-        uid: 'mat_4',
-        profile: {
-            name: 'Siddharth', dob: '1995-07-30', gender: 'male', city: 'Mumbai', heightCm: 178,
-            education: 'CA', profession: 'Finance Manager', diet: 'Vegetarian', templeGoing: false, yoga: true,
-            photos: ['https://placehold.co/400x600.png'], verified: { phone: true, id: false }
-        }
-    },
-];
-
 export const cartoonEpisodes: CartoonEpisode[] = [
   { id: 'jjc-01', videoId: '-O_-J0fkhg', title: 'The Story of Lord Jagannath\'s Birth', thumbnail: 'https://i.ytimg.com/vi/-O_-J0fkhg/mqdefault.jpg', description: 'Discover the divine story of how Lord Jagannath, Balabhadra, and Subhadra appeared in their unique forms.' },
   { id: 'jjc-02', videoId: 'iY41n34-a-k', title: 'The Divine Nabakalebara Ceremony', thumbnail: 'https://i.ytimg.com/vi/iY41n34-a-k/mqdefault.jpg', description: 'Learn about the sacred ritual of Nabakalebara, the recreation of the deities, which happens once in many years.' },
@@ -366,7 +331,6 @@ export const CATEGORIES: Category[] = [
   { id: 'donations', title: 'Donations & Temple Services', icon: HeartHandshake },
   { id: 'festivals', title: 'Festivals & Calendar', icon: CalendarDays },
   { id: 'learning', title: 'Learning & Content', icon: BookOpen },
-  { id: 'matrimony', title: 'Matrimony', icon: HeartHandshake },
   { id: 'travel', title: 'Travel & Darshan', icon: Map },
   { id: 'yoga-meditation', title: 'Yoga & Meditation', icon: Sprout },
   { id: 'kids-family', title: 'Kids & Family', icon: Users },
