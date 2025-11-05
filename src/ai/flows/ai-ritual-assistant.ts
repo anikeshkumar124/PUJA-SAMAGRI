@@ -12,6 +12,37 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
+// server-only helpers (add near top of file)
+async function listModelsForKey(key: string) {
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+  if (!res.ok) {
+    const txt = await res.text();
+    throw new Error(`ListModels failed: ${res.status} ${txt}`);
+  }
+  return res.json();
+}
+
+function pickGenerateContentModel(models: any[]): string | null {
+  for (const m of models) {
+    const methods = m.supportedMethods || m.methods || [];
+    if (methods.includes("generateContent")) return m.name;
+  }
+  return null;
+}
+
+async function pickWorkingModel() {
+  const KEY =
+    process.env.GOOGLE_GENAI_API_KEY ||
+    process.env.GG_API_KEY ||
+    process.env.GEMINI_API_KEY;
+  if (!KEY) throw new Error("Missing Google GenAI API key in env. Set GOOGLE_GENAI_API_KEY or GG_API_KEY.");
+
+  const json = await listModelsForKey(KEY);
+  const modelName = pickGenerateContentModel(json.models || []);
+  if (!modelName) throw new Error("No model supporting generateContent available for this key.");
+  return modelName; // e.g. "models/gemini-2.5-flash"
+}
+
 
 const AIRitualAssistantInputSchema = z.object({
   ritualName: z.string().describe('The name of the pooja or ritual to perform.'),
@@ -55,11 +86,32 @@ Provide a numbered list of steps, a complete list of required items (samagri), a
 
 Ensure your output is valid JSON and contains only the requested information without any introductory or concluding text.`;
 
-    const { output } = await ai.generate({
+    try {
+      // First try with configured model (env override or default)
+      const configuredModel = process.env.GG_MODEL || 'models/gemini-1.5-flash-latest'; // kept for backward-compat
+      const modelToUse = configuredModel;
+      const { output } = await ai.generate({
         prompt: prompt,
-        model: 'googleai/gemini-1.5-flash-latest',
+        model: modelToUse,
         output: { schema: AIRitualAssistantOutputSchema },
-    });
-    return output!;
+      });
+      return output!;
+    } catch (error: any) {
+      const msg = String(error?.message || error);
+      // If it's a model-not-found / 404, pick a working model and retry once
+      if (msg.includes("not found") || msg.includes("not found for API version") || msg.includes("404") || msg.includes("Model") && msg.includes("not found")) {
+        const workingModel = await pickWorkingModel();
+        // Optionally set env for future runs (so you don't call ListModels every time)
+        // process.env.GG_MODEL = workingModel; // uncomment if safe in your runtime
+        const { output } = await ai.generate({
+          prompt: prompt,
+          model: workingModel,
+          output: { schema: AIRitualAssistantOutputSchema },
+        });
+        return output!;
+      }
+      // otherwise rethrow
+      throw error;
+    }
   }
 );
