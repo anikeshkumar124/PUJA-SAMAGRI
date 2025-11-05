@@ -56,7 +56,7 @@ Ensure your output is valid JSON and contains only the requested information wit
 
     const { output } = await ai.generate({
       prompt: prompt,
-      model: 'googleai/gemini-1.5-flash-latest',
+      model: 'googleai/gemini-1.5-pro-latest',
       output: { schema: AIRitualAssistantOutputSchema },
     });
     return output!;

@@ -49,7 +49,7 @@ Strictly adhere to the JSON output schema.`;
 
     const { output } = await ai.generate({
       prompt,
-      model: 'googleai/gemini-1.5-flash-latest',
+      model: 'googleai/gemini-1.5-pro-latest',
       output: { schema: FestivalGeneratorOutputSchema },
     });
     return output!;
