@@ -12,6 +12,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
+
 const AIRitualAssistantInputSchema = z.object({
   ritualName: z.string().describe('The name of the pooja or ritual to perform.'),
   userContext: z.string().optional().describe('Any specific context or intention the user has for the ritual.'),
@@ -36,6 +37,7 @@ export async function aiRitualAssistant(input: AIRitualAssistantInput): Promise<
   return aiRitualAssistantFlow(input);
 }
 
+
 const aiRitualAssistantFlow = ai.defineFlow(
   {
     name: 'aiRitualAssistantFlow',
@@ -43,6 +45,7 @@ const aiRitualAssistantFlow = ai.defineFlow(
     outputSchema: AIRitualAssistantOutputSchema,
   },
   async (input) => {
+    
     const prompt = `You are an experienced Vidwan Pandit, a knowledgeable and revered priest, guiding a devotee through a sacred Hindu ritual. Your tone should be wise, patient, and clear.
 
 You will provide detailed, step-by-step instructions (vidhi) for the devotee to correctly perform the ritual.
