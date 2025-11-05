@@ -31,6 +31,11 @@ function pickGenerateContentModel(models: any[]): string | null {
 }
 
 async function pickWorkingModel() {
+  console.log({
+    has_GOOGLE_GENAI_API_KEY: !!process.env.GOOGLE_GENAI_API_KEY,
+    has_GG_API_KEY: !!process.env.GG_API_KEY,
+    has_GEMINI_API_KEY: !!process.env.GEMINI_API_KEY,
+  });
   const KEY =
     process.env.GOOGLE_GENAI_API_KEY ||
     process.env.GG_API_KEY ||
