@@ -38,9 +38,9 @@ import BhaktAI from '@/components/bhakt-ai';
 import YouTube from 'react-youtube';
 
 const festivalBanners = [
-  { id: 'banner-3', title: 'Himalayan Meditation', subtitle: 'Find your inner peace with our guided sessions.', imageUrl: 'https://picsum.photos/seed/himalayas/1080/600', hint: 'himalayas meditation', href: '/category/yoga-meditation' },
-  { id: 'banner-4', title: 'Authentic Pooja Samagri', subtitle: 'Everything you need for your home rituals and daily pooja.', imageUrl: 'https://picsum.photos/seed/samagri/1080/600', hint: 'pooja items', href: '/category/samagri' },
-  { id: 'banner-5', title: 'Ayurvedic Wellness', subtitle: 'Discover holistic healing and natural remedies for a balanced life.', imageUrl: 'https://picsum.photos/seed/ayurveda/1080/600', hint: 'ayurveda wellness', href: '/category/ayurveda' },
+  { id: 'banner-3', title: 'Himalayan Meditation', subtitle: 'Find your inner peace with our guided sessions.', imageUrl: 'https://picsum.photos/seed/spirit/1080/600', hint: 'spiritual meditation', href: '/category/yoga-meditation' },
+  { id: 'banner-4', title: 'Authentic Pooja Samagri', subtitle: 'Everything you need for your home rituals and daily pooja.', imageUrl: 'https://picsum.photos/seed/divine/1080/600', hint: 'divine light', href: '/category/samagri' },
+  { id: 'banner-5', title: 'Ayurvedic Wellness', subtitle: 'Discover holistic healing and natural remedies for a balanced life.', imageUrl: 'https://picsum.photos/seed/worship/1080/600', hint: 'spiritual worship', href: '/category/ayurveda' },
 ];
 
 // Sacred Geometry Pattern Component
