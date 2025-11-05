@@ -32,37 +32,6 @@ const AIRitualAssistantOutputSchema = z.object({
 });
 export type AIRitualAssistantOutput = z.infer<typeof AIRitualAssistantOutputSchema>;
 
-/**
- * Dynamically finds a supported generative model from the Google AI API.
- * This function is for server-side use only.
- */
-async function pickWorkingModel(): Promise<string> {
-  const apiKey = process.env.GOOGLE_GENAI_API_KEY;
-  if (!apiKey) {
-    throw new Error("Missing GOOGLE_GENAI_API_KEY environment variable.");
-  }
-
-  try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
-    if (!res.ok) {
-      throw new Error(`API call failed with status: ${res.status}`);
-    }
-    const json = await res.json();
-    const model = (json.models || []).find((m: any) => 
-        (m.supportedGenerationMethods || []).includes("generateContent")
-    );
-    
-    if (!model) {
-      throw new Error("No model supporting 'generateContent' found for this API key.");
-    }
-    return model.name; // Returns the exact model name, e.g., "models/gemini-1.5-flash-latest"
-  } catch (error) {
-    console.error("Failed to discover a working model:", error);
-    // Fallback to a generally available model as a last resort
-    return 'gemini-pro';
-  }
-}
-
 export async function aiRitualAssistant(input: AIRitualAssistantInput): Promise<AIRitualAssistantOutput> {
   return aiRitualAssistantFlow(input);
 }
@@ -86,11 +55,9 @@ Provide a numbered list of steps, a complete list of required items (samagri), a
 
 Ensure your output is valid JSON and contains only the requested information without any introductory or concluding text.`;
 
-    const modelName = await pickWorkingModel();
-
     const { output } = await ai.generate({
         prompt: prompt,
-        model: modelName,
+        model: 'models/gemini-1.5-flash-latest',
         output: { schema: AIRitualAssistantOutputSchema },
     });
     return output!;
