@@ -1,13 +1,16 @@
+
 "use client";
 
 import { useEffect, useState, useCallback, useMemo, useRef } from "react";
 import { Loader2 } from "lucide-react";
 import { useInView } from "react-intersection-observer";
+import Image from 'next/image';
 
 /** Types */
 interface Short {
   id: string;
   title: string;
+  thumbnail: string;
 }
 
 /** Inline YouTubeShort component with enhanced Hindu devotee UI */
@@ -52,9 +55,9 @@ function YouTubeShort({
       {/* 9:16 frame with sacred border design */}
       <div className="relative w-[min(100vw,460px)] h-[calc(min(100vw,460px)*16/9)] md:w-[420px] md:h-[746px] rounded-3xl overflow-hidden shadow-2xl border-4 border-gradient-to-r from-amber-400 via-orange-500 to-red-500 bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 p-1">
         <div className="w-full h-full rounded-2xl overflow-hidden bg-black">
-          {/* Video */}
-          {src ? (
-            <iframe
+          {/* Video or Thumbnail */}
+          {isActive ? (
+             <iframe
               key={src} // cleanly flip mute on/off
               src={src}
               className="absolute inset-0 h-full w-full rounded-2xl"
@@ -65,7 +68,13 @@ function YouTubeShort({
               title={short.title || "Sacred Video"}
             />
           ) : (
-            <div className="absolute inset-0 bg-gradient-to-br from-orange-950 to-amber-900 rounded-2xl" />
+            <Image
+                src={short.thumbnail}
+                alt={short.title}
+                layout="fill"
+                objectFit="cover"
+                className="rounded-2xl"
+              />
           )}
 
           {/* Sacred Saffron Pattern Overlay */}

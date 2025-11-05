@@ -49,7 +49,7 @@ export async function GET(request: NextRequest) {
         });
     }
 
-    // 2. Fetch video details to filter by duration
+    // 2. Fetch video details to filter by duration and get thumbnails
     const videosResponse = await youtube.videos.list({
         part: ['snippet', 'contentDetails'],
         id: videoIds,
@@ -65,6 +65,7 @@ export async function GET(request: NextRequest) {
         .map(item => ({
             id: item.id!,
             title: item.snippet?.title || 'Untitled Short',
+            thumbnail: item.snippet?.thumbnails?.high?.url || item.snippet?.thumbnails?.default?.url || '',
         }));
 
     return NextResponse.json({
