@@ -38,7 +38,6 @@ import BhaktAI from '@/components/bhakt-ai';
 import YouTube from 'react-youtube';
 
 const festivalBanners = [
-  { id: 'banner-1', title: 'Sacred Temple Darshan', subtitle: 'Experience divine presence from the holiest temples.', imageUrl: 'https://images.unsplash.com/photo-1587580327328-988350356133?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=1080&fit=max&ixid=eyJhcHBfaWQiOjM5MTc5fQ', hint: 'hindu ceremony', href: '/category/donations' },
   { id: 'banner-2', title: 'Ganga Aarti Live', subtitle: 'Witness the serene and divine Ganga Aarti from Varanasi.', imageUrl: 'https://images.unsplash.com/photo-1530054546535-70781b49c71e?q=80&w=600', hint: 'ganga aarti', href: '/category/rituals' },
   { id: 'banner-3', title: 'Himalayan Meditation', subtitle: 'Find your inner peace with our guided sessions.', imageUrl: 'https://picsum.photos/seed/himalayas/1080/600', hint: 'himalayas meditation', href: '/category/yoga-meditation' },
   { id: 'banner-4', title: 'Authentic Pooja Samagri', subtitle: 'Everything you need for your home rituals and daily pooja.', imageUrl: 'https://picsum.photos/seed/samagri/1080/600', hint: 'pooja items', href: '/category/samagri' },
