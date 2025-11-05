@@ -83,7 +83,7 @@ Strictly adhere to the JSON output schema.`;
 
     const { output } = await ai.generate({
       prompt,
-      model: 'gemini-pro',
+      model: 'googleai/gemini-1.5-flash-latest',
       output: { schema: PanchangAssistantOutputSchema },
     });
     return output!;

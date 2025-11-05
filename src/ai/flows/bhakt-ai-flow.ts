@@ -70,7 +70,7 @@ Generate a complete, detailed, and spiritually profound travel plan based on thi
 
     const { output } = await ai.generate({
       prompt,
-      model: 'gemini-pro',
+      model: 'googleai/gemini-1.5-flash-latest',
       output: { schema: BhaktAIOutputSchema },
     });
     return output!;
